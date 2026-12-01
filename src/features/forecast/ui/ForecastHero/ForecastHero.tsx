@@ -62,6 +62,7 @@ const ForecastHero = ({ f, years, returnPct, spreadPct, inflationOn }: ForecastH
       label: t("forecast.freedom"),
       icon: "target",
       value: freedom,
+      still: true,
       hint:
         f.avgSpend > 0
           ? t("forecast.freedom.covers", { covered: formatPercent(f.coverNow, 0) })

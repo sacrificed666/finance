@@ -59,10 +59,10 @@ describe("ComingUpCard", () => {
     renderWithStore(<ComingUpCard />, { state });
     const rows = screen.getAllByRole("listitem");
     expect(rows[0]).toHaveTextContent(/Overdue since 20 Oct/u);
-    expect(rows[1]).toHaveTextContent(/^30Oct🤝OlehOwed to you\+2,500\s₴$/u);
-    expect(screen.getByText("Recurring")).toBeInTheDocument();
+    expect(rows[1]).toHaveTextContent(/^30Oct🤝Olehin 8 days · Owed to you\+2,500\s₴$/u);
+    expect(screen.getByText(/· Recurring$/u)).toBeInTheDocument();
     expect(screen.getByText("Netflix")).toBeInTheDocument();
-    expect(screen.getByText("Subscription")).toBeInTheDocument();
+    expect(screen.getByText(/· Subscription$/u)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Calendar/u })).toHaveAttribute("href", "/calendar");
   });
 
@@ -78,7 +78,7 @@ describe("ComingUpCard", () => {
     vi.setSystemTime(new Date("2026-10-26T12:00:00"));
     renderWithStore(<ComingUpCard />, { state: { ...DEFAULT_STATE, transactions: paid } });
     expect(screen.getByText("Freelance")).toBeInTheDocument();
-    expect(screen.getByText("Expected, comes every month")).toBeInTheDocument();
+    expect(screen.getByText("in 10 days · Expected, comes every month")).toBeInTheDocument();
     expect(screen.getByText("+3,000 ₴")).toBeInTheDocument();
   });
 

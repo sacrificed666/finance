@@ -22,8 +22,13 @@ describe("DebtSheet", () => {
     expect(onClose).toHaveBeenCalledOnce();
   });
 
-  it("asks for a name first", () => {
-    renderWithStore(<DebtSheet target="new" onClose={vi.fn<() => void>()} onDelete={vi.fn<(id: string) => void>()} />);
+  it("asks for a name once a save is tried, and takes the focus to it", async () => {
+    const { user } = renderWithStore(
+      <DebtSheet target="new" onClose={vi.fn<() => void>()} onDelete={vi.fn<(id: string) => void>()} />,
+    );
+    expect(screen.queryByText("Name the debt.")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Save" }));
     expect(screen.getByText("Name the debt.")).toBeInTheDocument();
+    expect(document.activeElement).toBeInstanceOf(HTMLInputElement);
   });
 });

@@ -31,7 +31,7 @@ export const REPORT_COMPARES: readonly ReportCompare[] = ["previous", "lastYear"
 export const PERIOD_MONTHS: Record<Exclude<ReportPeriod, "custom">, number> = { month: 1, quarter: 3, year: 12 };
 
 // The longest range a report covers, ten years of months
-export const MAX_RANGE_MONTHS = 120;
+const MAX_RANGE_MONTHS = 120;
 
 export interface MonthRange {
   from: string;
@@ -66,7 +66,7 @@ export const periodKey = (period: ReportPeriod, start: string, end = start): str
   return start;
 };
 
-export interface PeriodTotals {
+interface PeriodTotals {
   income: number;
   expense: number;
   net: number;
@@ -129,7 +129,7 @@ export const sameDayBefore = (start: string, prevStart: string, today: string): 
   return date < last ? date : last;
 };
 
-export interface ReportOptions {
+interface ReportOptions {
   compare?: ReportCompare;
   range?: MonthRange;
 }

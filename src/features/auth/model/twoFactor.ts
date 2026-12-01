@@ -6,7 +6,7 @@ import { ensureSchema, getPool } from "@/shared/api/db";
 import { isRecord, readString, readStrings } from "@/shared/lib/guards";
 import { openRecord, sealedIn, sealRecord } from "@/shared/lib/secrets";
 
-export interface TwoFactorRecord {
+interface TwoFactorRecord {
   secret?: string;
   pending?: string;
   recovery?: string[];

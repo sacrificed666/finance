@@ -5,7 +5,7 @@ import { convert } from "@/shared/lib/money";
 import { valuationOf } from "./kinds";
 import { oneYearFrom } from "./positions";
 
-export type DatedInvestment = Investment & { endDate: string };
+type DatedInvestment = Investment & { endDate: string };
 
 // Whether a position has an end date
 const isDated = (inv: Investment): inv is DatedInvestment => inv.endDate !== undefined;
@@ -19,7 +19,7 @@ const paidOverYear = (inv: Investment, today: string, yearOut: string) =>
     ? projectedSnapshot(inv, today, yearOut).paidOut
     : investmentAt(inv, yearOut).paidOut - investmentAt(inv, today).paidOut;
 
-export interface InvestmentSchedule {
+interface InvestmentSchedule {
   topUps: number;
   payoutsYear: number;
   maturing: DatedInvestment[];

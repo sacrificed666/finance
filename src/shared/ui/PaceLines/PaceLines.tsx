@@ -169,14 +169,7 @@ const PaceLines = ({
               </>
             )}
             {lastValue !== undefined && (
-              <circle
-                cx={x(last)}
-                cy={y(lastValue)}
-                r={4}
-                fill={color}
-                stroke="var(--glass-tint-strong)"
-                strokeWidth={2}
-              />
+              <circle cx={x(last)} cy={y(lastValue)} r={4} fill={color} stroke="var(--color-surface)" strokeWidth={2} />
             )}
             {hover !== null && (
               <line

@@ -52,6 +52,33 @@ describe("normalizeState", () => {
     expect(tx).not.toHaveProperty("toAmount");
   });
 
+  it("keeps a saved view's currency, trait and amount range only when they are valid", () => {
+    const base = {
+      id: "v",
+      name: "View",
+      kind: "all",
+      scope: "all",
+      query: "",
+      categoryId: "",
+      accountId: "",
+      tag: "",
+      timing: "all",
+    };
+    const views = normalizeState({
+      settings: {
+        ledgerViews: [
+          { ...base, id: "good", currency: "USD", trait: "receipt", least: "100", most: "2 000" },
+          { ...base, id: "bad", currency: "GBP", trait: "photo", least: "lots", most: 5 },
+        ],
+      },
+    }).settings.ledgerViews;
+    expect(views?.[0]).toMatchObject({ currency: "USD", trait: "receipt", least: "100", most: "2 000" });
+    expect(views?.[1]).not.toHaveProperty("currency");
+    expect(views?.[1]).not.toHaveProperty("trait");
+    expect(views?.[1]).not.toHaveProperty("least");
+    expect(views?.[1]).not.toHaveProperty("most");
+  });
+
   it("keeps an entry left out of reports only when it says so plainly", () => {
     const [kept, dropped] = normalizeState({
       transactions: [expense({ id: "a", excluded: true }), { ...expense({ id: "b" }), excluded: "yes" }],

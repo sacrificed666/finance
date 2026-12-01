@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatDateNumeric, parseDateInput } from "./date";
+import { formatDateNumeric, formatRelativeDay, parseDateInput } from "./date";
 
 describe("numeric dates", () => {
   it("writes a date in numbers in the page language's order", () => {
@@ -20,5 +20,15 @@ describe("numeric dates", () => {
     expect(parseDateInput("28/10/202")).toBeNull();
     expect(parseDateInput("28/10/1800")).toBeNull();
     expect(parseDateInput("28/10")).toBeNull();
+  });
+});
+
+describe("formatRelativeDay", () => {
+  it("says how a day stands to today in words", () => {
+    expect(formatRelativeDay("2026-10-17", "2026-10-17")).toBe("today");
+    expect(formatRelativeDay("2026-10-18", "2026-10-17")).toBe("tomorrow");
+    expect(formatRelativeDay("2026-10-27", "2026-10-17")).toBe("in 10 days");
+    expect(formatRelativeDay("2026-10-14", "2026-10-17")).toBe("3 days ago");
+    expect(formatRelativeDay("2027-01-17", "2026-10-17")).toBe("in 3 months");
   });
 });

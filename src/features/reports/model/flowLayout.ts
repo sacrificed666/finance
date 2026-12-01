@@ -8,13 +8,13 @@ export interface FlowBox {
   label: number;
 }
 
-export interface FlowBand {
+interface FlowBand {
   id: string;
   side: "in" | "out";
   path: string;
 }
 
-export interface FlowLayout {
+interface FlowLayout {
   sources: FlowBox[];
   uses: FlowBox[];
   middle: { top: number; height: number };

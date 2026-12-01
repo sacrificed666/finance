@@ -2,11 +2,11 @@
 
 import { useStore } from "@/app/hooks";
 import { monthlySeries, monthTotals } from "@/features/data/model/finmath";
-import { monthOf, todayISO } from "@/shared/lib/date";
+import { addMonths, daysInMonth, monthOf, todayISO } from "@/shared/lib/date";
 
 import type { MonthFigures } from "./summary";
 
-// This month and the eleven before it, and this month up to today
+// The last twelve months, this one up to today and last month to the same day
 export const useMonthSummary = () => {
   const { state } = useStore();
   const base = state.settings.baseCurrency;
@@ -16,5 +16,16 @@ export const useMonthSummary = () => {
   const current = series.at(-1) ?? { month, income: 0, expense: 0, net: 0 };
   const recorded = state.transactions.filter((tx) => tx.date <= today);
   const soFar: MonthFigures = { month, ...monthTotals(recorded, month, state.settings) };
-  return { state, base, month, today, series, current, soFar };
+  // Last month up to the same day, so this month can be held against it
+  const lastMonth = addMonths(month, -1);
+  const sameDay = `${lastMonth}-${String(Math.min(Number(today.slice(8)), daysInMonth(lastMonth))).padStart(2, "0")}`;
+  const before: MonthFigures = {
+    month: lastMonth,
+    ...monthTotals(
+      state.transactions.filter((tx) => tx.date <= sameDay),
+      lastMonth,
+      state.settings,
+    ),
+  };
+  return { state, base, month, today, series, current, soFar, before };
 };

@@ -1,0 +1,41 @@
+@use "@/shared/styles/mixins" as *;
+
+// A layer over the pressed control that clips the ring and breathes a halo
+.frame {
+  position: fixed;
+  z-index: 2147483000;
+  overflow: hidden;
+  pointer-events: none;
+  animation: halo 0.6s var(--ease-out) forwards;
+}
+
+// The ring of light, widening from the point of the press until it fades
+.ring {
+  position: absolute;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  margin: -0.375rem 0 0 -0.375rem;
+  border: 2.5px solid currentcolor;
+  border-radius: 50%;
+  // A breath of the same light inside the ring, so it reads on a tinted button too
+  background: radial-gradient(circle, color-mix(in srgb, currentcolor 30%, transparent), transparent 70%);
+  opacity: 0.95;
+  animation: ring 0.6s var(--ease-out) forwards;
+}
+
+@keyframes ring {
+  to {
+    scale: 16;
+    opacity: 0;
+  }
+}
+
+@keyframes halo {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentcolor 35%, transparent);
+  }
+
+  to {
+    box-shadow: 0 0 0 0.4375rem color-mix(in srgb, currentcolor 0%, transparent);
+  }
+}

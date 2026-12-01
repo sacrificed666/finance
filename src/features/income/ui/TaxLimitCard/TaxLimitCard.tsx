@@ -26,7 +26,7 @@ const TaxLimitCard = () => {
   const figures = taxYearValues(Number(year));
 
   return (
-    <Card title={t("tax.limit.title", { year })} subtitle={tp("tax.limit.regimes", limits.length)} icon="shield">
+    <Card title={t("tax.limit.title", { year })} note={tp("tax.limit.regimes", limits.length)} icon="shield">
       {!figures.known && <p className={styles.unknown}>{t("tax.yearUnknown", { year, used: figures.year })}</p>}
       <ul className={styles.limits}>
         {limits.map(({ regime, headroom }) => (

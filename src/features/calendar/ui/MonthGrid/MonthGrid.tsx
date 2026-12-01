@@ -42,7 +42,7 @@ const MonthGrid = ({ month, days, today, selected, currency, onPick }: MonthGrid
   };
 
   return (
-    <Card title={t("calendar.month")} subtitle={t("calendar.month.subtitle")} icon="calendar">
+    <Card title={t("calendar.month")} icon="calendar">
       <div className={styles.grid}>
         {WEEK.map((date) => (
           <span key={date} className={styles.weekday}>

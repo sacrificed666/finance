@@ -74,6 +74,13 @@ describe("parseAmount", () => {
     expect(parseAmount("*5")).toBeNaN();
   });
 
+  it("refuses more than a trillion, typed or worked out", () => {
+    expect(parseAmount("1 000 000 000 000")).toBe(1e12);
+    expect(parseAmount("99999999999999999999")).toBeNaN();
+    expect(parseAmount("1000000*1000000*2")).toBeNaN();
+    expect(parseAmount("-5000000000000")).toBeNaN();
+  });
+
   it("tells a sum from a plain amount", () => {
     expect(isSum("120+45")).toBe(true);
     expect(isSum("-120")).toBe(false);

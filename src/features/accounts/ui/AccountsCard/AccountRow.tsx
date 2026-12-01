@@ -11,7 +11,7 @@ import AccountMark from "@/features/accounts/ui/AccountMark/AccountMark";
 import { displayCurrencies } from "@/features/data/model/currencies";
 import type { SavingsAccount } from "@/features/data/model/types";
 import { useI18n } from "@/shared/i18n/useI18n";
-import { seriesColor } from "@/shared/lib/chart";
+import { seriesChannels, seriesColor } from "@/shared/lib/chart";
 import { cx } from "@/shared/lib/cx";
 import { formatDate, formatDateShort, formatDateTime, todayISO } from "@/shared/lib/date";
 import { convert, formatMoney, formatPercent } from "@/shared/lib/money";
@@ -37,6 +37,8 @@ const AccountRow = ({ account, balance, onEdit }: AccountRowProps) => {
   const crypto = account.kind === "crypto" && Boolean(account.holdings?.length);
   const trail = balanceTrail(account, state, todayISO());
   const moved = Math.max(...trail) - Math.min(...trail) > 0.5;
+  // What the balance did since the month began
+  const change = (trail.at(-1) ?? 0) - (trail.at(-2) ?? 0);
   // The tooltip of the goal: reached, or how far with the deadline
   const goalTitle = () => {
     if (!goal) return;
@@ -62,7 +64,7 @@ const AccountRow = ({ account, balance, onEdit }: AccountRowProps) => {
       type="button"
       onClick={() => onEdit(account)}
       className={cx(styles.card, account.archived && styles.archived)}
-      style={{ "--tint": seriesColor(slot) }}
+      style={{ "--tint": seriesColor(slot), "--tint-rgb": seriesChannels(slot) }}
     >
       <span className={styles.top}>
         <span className={styles.text}>
@@ -97,7 +99,14 @@ const AccountRow = ({ account, balance, onEdit }: AccountRowProps) => {
           <SparkArea values={trail} tone="accent" height={34} />
         </span>
       )}
-      <span className={styles.balance}>{formatMoney(balance, account.currency, { exact: true })}</span>
+      <span className={styles.balanceRow}>
+        <span className={styles.balance}>{formatMoney(balance, account.currency, { exact: true })}</span>
+        {Math.abs(change) >= 0.5 && (
+          <span className={cx(styles.change, change < 0 && styles.fell)}>
+            {t("balance.thisMonth", { amount: formatMoney(change, account.currency, { compact: true, sign: true }) })}
+          </span>
+        )}
+      </span>
       {others.length > 0 && (
         <span className={styles.others}>
           {others

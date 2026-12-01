@@ -19,14 +19,16 @@
   width: 2.25rem;
   height: 2.25rem;
   flex-shrink: 0;
-  border: 1px solid var(--color-separator);
+  background-color: var(--color-fill);
+  box-shadow: var(--edge);
   color: var(--color-text-secondary);
 }
 
 .arrows {
-  transition-property: transform, translate, scale, rotate;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 200ms;
+  transition:
+    translate var(--duration-hover) var(--ease-hover),
+    rotate var(--duration-base) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
 }
 
 // Ascending turns the arrows upside down

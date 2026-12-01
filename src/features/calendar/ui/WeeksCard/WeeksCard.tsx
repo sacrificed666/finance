@@ -27,7 +27,7 @@ const WeeksCard = ({ weeks, today, currency, onPick }: WeeksCardProps) => {
   const money = (amount: number, sign = false) => formatMoney(amount, currency, { compact: true, sign });
 
   return (
-    <Card title={t("calendar.weeks")} subtitle={t("calendar.weeks.subtitle")} icon="spend">
+    <Card title={t("calendar.weeks")} icon="spend">
       <ul className={styles.rows}>
         {weeks.map((week) => {
           const range = t("calendar.weekRange", { from: formatDateShort(week.from), to: formatDateShort(week.to) });

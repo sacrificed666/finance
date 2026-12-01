@@ -5,7 +5,7 @@ const PUSH_URL = "/api/push";
 
 export type PushStatus = "loading" | "unsupported" | "ios" | "dev" | "server" | "denied" | "off" | "on";
 
-export interface PushSetup {
+interface PushSetup {
   status: PushStatus;
   key: Uint8Array<ArrayBuffer> | null;
   hour: number;

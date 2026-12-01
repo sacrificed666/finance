@@ -52,7 +52,6 @@ const AllocationCard = () => {
   return (
     <Card
       title={t("allocation.title")}
-      subtitle={t("allocation.subtitle")}
       icon="pie"
       action={
         <div className={styles.controls}>

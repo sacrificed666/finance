@@ -20,6 +20,9 @@ import styles from "./AccountsHero.module.scss";
 // How many months back the trend of the accounts reaches
 const TRAIL_MONTHS = 6;
 
+// The months of spending a solid cushion covers, where its meter is full
+const CUSHION_MONTHS = 6;
+
 // The accounts headline: the money in them, the cushion, the goals and the debts
 const AccountsHero = () => {
   const { state } = useStore();
@@ -38,7 +41,7 @@ const AccountsHero = () => {
   // A short amount in the base currency
   const money = (amount: number) => formatMoney(amount, base, { compact: true });
   let cushion = t("accounts.cushion.low");
-  if (months >= 6) cushion = t("accounts.cushion.solid");
+  if (months >= CUSHION_MONTHS) cushion = t("accounts.cushion.solid");
   else if (months >= 3) cushion = t("accounts.cushion.ok");
   let debtHint: string | undefined = t("accounts.debts.none");
   if (worth.debts > 0) {
@@ -63,6 +66,7 @@ const AccountsHero = () => {
       hint: hasSpend
         ? t("accounts.cushion.hint", { spend: money(convert(facts.avgExpenseUAH, "UAH", base, settings.rates)) })
         : t("accounts.cushion.noSpend"),
+      meter: hasSpend ? { value: months, max: CUSHION_MONTHS } : undefined,
     },
   ];
   if (goals.goals.length > 0) {
@@ -71,6 +75,7 @@ const AccountsHero = () => {
       icon: "target",
       value: formatPercent((goals.haveTotal / goals.targetTotal) * 100, 0),
       hint: t("accounts.goals.hint", { have: money(goals.haveTotal), target: money(goals.targetTotal) }),
+      meter: { value: goals.haveTotal, max: goals.targetTotal },
     });
   }
   stats.push({

@@ -6,7 +6,7 @@ import { cx } from "@/shared/lib/cx";
 
 import styles from "./OptionChips.module.scss";
 
-export interface ChipOption<T extends string> {
+interface ChipOption<T extends string> {
   value: T;
   label: string;
   title?: string;

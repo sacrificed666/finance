@@ -11,10 +11,10 @@ import { addMonths, monthOf } from "@/shared/lib/date";
 import { convert, CURRENCIES, type Currency } from "@/shared/lib/money";
 
 // The yearly inflation each currency is expected to lose
-export const INFLATION_PCT: Record<Currency, number> = { UAH: 10, USD: 3, EUR: 2.5 };
+const INFLATION_PCT: Record<Currency, number> = { UAH: 10, USD: 3, EUR: 2.5 };
 
 // The share of savings that can be spent each year without running out
-export const SAFE_WITHDRAWAL_PCT = 4;
+const SAFE_WITHDRAWAL_PCT = 4;
 
 export interface ForecastControls {
   years: number;
@@ -30,7 +30,7 @@ export interface ForecastInputs extends ForecastControls {
   events: PlannedEvent[];
 }
 
-export interface InflationMix {
+interface InflationMix {
   pct: number;
   shares: { currency: Currency; share: number }[] | null;
 }
@@ -57,7 +57,7 @@ export const inflationMix = (state: AppState, today: string): InflationMix => {
   };
 };
 
-export interface KeptMoney {
+interface KeptMoney {
   average: number;
   topUps: number;
   toAccounts: number;
@@ -159,7 +159,7 @@ export const forecast = (state: AppState, today: string, inputs: ForecastInputs)
 
 export type Forecast = ReturnType<typeof forecast>;
 
-export interface YearRow {
+interface YearRow {
   month: string;
   index: number;
   savings: number;
@@ -177,7 +177,7 @@ export const yearlyRows = (f: Forecast): YearRow[] => {
   const top = Math.max(0, ...nets);
   return years.map(({ point, index }, row) => {
     const net = nets[row] ?? 0;
-    const before = row > 0 ? nets[row - 1] : undefined;
+    const before = nets[row - 1];
     return {
       month: point.month,
       index,

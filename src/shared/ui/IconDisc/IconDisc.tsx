@@ -4,7 +4,7 @@ import { cx } from "@/shared/lib/cx";
 
 import styles from "./IconDisc.module.scss";
 
-export type IconDiscSize = "sm" | "md" | "lg";
+type IconDiscSize = "sm" | "md" | "lg";
 
 interface IconDiscProps {
   colorSlot?: number;

@@ -26,7 +26,7 @@ const AssumptionsCard = ({ f, controls, onChange }: AssumptionsCardProps) => {
   const shares = inflationMix.shares && inflationMix.shares.length > 1 ? inflationMix.shares : null;
 
   return (
-    <Card title={t("forecast.assumptions")} subtitle={t("forecast.assumptions.subtitle")} icon="sliders">
+    <Card title={t("forecast.assumptions")} icon="sliders">
       <div className={styles.grid}>
         <SliderRow
           label={t("forecast.horizon")}

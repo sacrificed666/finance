@@ -2,7 +2,7 @@ import type { Compounding, CompoundingFreq, Investment, InvestmentKind } from "@
 
 import { inzhurFund } from "./inzhur";
 
-export type ReturnStyle = "interest" | "coupons" | "dividends" | "growth";
+type ReturnStyle = "interest" | "coupons" | "dividends" | "growth";
 
 export interface ReturnPolicy {
   style: ReturnStyle;

@@ -7,11 +7,18 @@
   flex-direction: column;
 }
 
+// As tall as the page asks beside the figures; on phones, where the chart sits
+// under them, no taller than a short band, so the hero does not fill the screen
 .plot {
   position: relative;
+  min-height: var(--least, 104px);
   margin: 0.5rem 0 0;
   flex: 1;
-  border-bottom: 1px solid var(--color-separator);
+  border-bottom: 1px solid var(--color-line);
+
+  @include below(md) {
+    min-height: min(var(--least, 104px), 7.5rem);
+  }
 }
 
 .axis {
@@ -19,6 +26,6 @@
   margin-top: 0.375rem;
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: var(--text-3xs);
   color: var(--color-text-tertiary);
 }

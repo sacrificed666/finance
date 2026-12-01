@@ -1,0 +1,97 @@
+@use "@/shared/styles/mixins" as *;
+
+// Under its name a control spans the row, whatever it is
+@mixin under-name {
+  inline-size: 100%;
+  justify-self: stretch;
+
+  > * {
+    flex: 1;
+  }
+}
+
+// Rows split by hairlines; no container, so a picker opens over the next card
+.rows {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+
+  // Any row, a switch row too, keeps the same room above and below its hairline
+  > * {
+    padding-block: 0.75rem;
+  }
+
+  > :first-child {
+    padding-block-start: 0;
+  }
+
+  > :last-child {
+    padding-block-end: 0;
+  }
+
+  > * + * {
+    box-shadow: inset 0 1px 0 var(--color-line);
+  }
+}
+
+// The words take the room and wrap; the control keeps to the right edge
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+
+  // On phones the control goes under its name, as wide as the row
+  @include below(sm) {
+    grid-template-columns: minmax(0, 1fr);
+
+    > .control {
+      @include under-name;
+    }
+  }
+}
+
+// A control too wide to sit beside its name, such as a field, goes under it
+.wide {
+  grid-template-columns: minmax(0, 1fr);
+
+  > .control {
+    @include under-name;
+  }
+}
+
+.text {
+  min-width: 0;
+}
+
+.label {
+  @include text-sm;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.hint {
+  @include caption;
+  margin-top: 0.125rem;
+  text-wrap: pretty;
+}
+
+// A picker keeps to the width of its longest choice; a segmented control to its own
+.control {
+  display: flex;
+  min-width: 0;
+  justify-self: end;
+  justify-content: flex-end;
+
+  > * {
+    min-width: 0;
+  }
+}
+
+.picker {
+  inline-size: min(14rem, 100%);
+
+  > * {
+    flex: 1;
+  }
+}

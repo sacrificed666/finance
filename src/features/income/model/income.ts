@@ -132,7 +132,7 @@ export const expectedIncomes = (state: AppState, today: string, until: string): 
   );
 };
 
-export interface TaxLimit {
+interface TaxLimit {
   regime: TaxRegimeId;
   headroom: Headroom;
 }

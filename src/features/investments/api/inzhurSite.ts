@@ -13,7 +13,7 @@ const NAV_LABEL = "ВЧА\\s+на\\s+(?:1\\s+)?сертифікат";
 const NAV_KEY = "certificateNetAssetPrice";
 const NAV_WINDOW = 240;
 
-export interface QuotesCache {
+interface QuotesCache {
   quotes: Map<string, InzhurQuote>;
   fetchedAt: number;
 }
@@ -73,7 +73,7 @@ const PCT_RE = /(\d{1,3}(?:[.,]\d{1,2})?)(?:\s*[-\u2013\u2014]\s*(\d{1,3}(?:[.,]
 const LABEL_LEAD = 90;
 const LABEL_TAIL = 220;
 
-export interface Yield {
+interface Yield {
   min: number;
   max?: number;
   currency?: YieldCurrency;

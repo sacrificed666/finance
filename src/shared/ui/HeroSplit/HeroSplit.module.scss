@@ -43,15 +43,20 @@
   min-width: 0;
 }
 
+// The amount and its share; the share drops under it in a narrow column
 .cellFigures {
   @include tnum;
   margin-top: 0.125rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.25rem;
   white-space: nowrap;
 }
 
 .cellAmount {
   @include text-sm;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-text);
 }
 
@@ -60,15 +65,12 @@
   color: var(--color-text-tertiary);
 }
 
-// Rows of a legend, two columns from small tablets up
+// Rows of a legend, two columns only while each has room for its name and figures
 .two {
   margin-top: 0.75rem;
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
   gap: 0.5rem 1.5rem;
-
-  @include from(sm) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .row {
@@ -99,6 +101,6 @@
 
 .amount {
   @include tnum;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-text);
 }

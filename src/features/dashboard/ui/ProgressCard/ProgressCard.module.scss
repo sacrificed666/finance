@@ -9,6 +9,7 @@
 .tile {
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.75rem;
 }
 
@@ -60,6 +61,7 @@
   gap: 0.5rem;
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.5rem 0.75rem;
   color: var(--color-text-secondary);
 }

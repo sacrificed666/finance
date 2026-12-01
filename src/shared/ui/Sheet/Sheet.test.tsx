@@ -37,18 +37,10 @@ describe("Sheet", () => {
     const onClose = vi.fn<() => void>();
     const now = vi.spyOn(Date, "now").mockReturnValue(10_000);
     renderWithI18n(
-      <Sheet
-        open
-        onClose={onClose}
-        onSubmit={onSubmit}
-        title="Edit"
-        problem="Fill in the amount"
-        footer={<button type="submit">Save</button>}
-      >
+      <Sheet open onClose={onClose} onSubmit={onSubmit} title="Edit" footer={<button type="submit">Save</button>}>
         <input aria-label="Amount" />
       </Sheet>,
     );
-    expect(screen.getByText("Fill in the amount")).toBeInTheDocument();
     const save = screen.getByRole("button", { name: "Save" });
     fireEvent.click(save);
     fireEvent.click(save);
@@ -58,6 +50,71 @@ describe("Sheet", () => {
     expect(onSubmit).toHaveBeenCalledTimes(2);
     fireEvent.mouseDown(screen.getByRole("dialog"));
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it("keeps a blank form quiet, then names its problem on a save and focuses the field", () => {
+    const onSubmit = vi.fn<() => void>();
+    const { rerender } = renderWithI18n(
+      <Sheet
+        open
+        onClose={vi.fn<() => void>()}
+        onSubmit={onSubmit}
+        title="Edit"
+        problem="Fill in the amount"
+        footer={<button type="submit">Save</button>}
+      >
+        <input aria-label="Kind" type="radio" />
+        <input aria-label="Amount" />
+      </Sheet>,
+    );
+    expect(screen.queryByText("Fill in the amount")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(screen.getByText("Fill in the amount")).toBeInTheDocument();
+    expect(screen.getByRole("textbox", { name: "Amount" })).toHaveFocus();
+    rerender(
+      <Sheet
+        open
+        onClose={vi.fn<() => void>()}
+        onSubmit={onSubmit}
+        title="Edit"
+        problem={null}
+        footer={<button type="submit">Save</button>}
+      >
+        <input aria-label="Amount" />
+      </Sheet>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(onSubmit).toHaveBeenCalledOnce();
+  });
+
+  it("names a new problem a change brings at once, and a state problem from the start", () => {
+    const { rerender } = renderWithI18n(
+      <Sheet open onClose={vi.fn<() => void>()} onSubmit={vi.fn<() => void>()} title="Edit" problem="Pick a day">
+        <input aria-label="Day" />
+      </Sheet>,
+    );
+    expect(screen.queryByText("Pick a day")).not.toBeInTheDocument();
+    rerender(
+      <Sheet open onClose={vi.fn<() => void>()} onSubmit={vi.fn<() => void>()} title="Edit" problem="Not in the future">
+        <input aria-label="Day" />
+      </Sheet>,
+    );
+    expect(screen.getByText("Not in the future")).toBeInTheDocument();
+    rerender(
+      <Sheet
+        open
+        onClose={vi.fn<() => void>()}
+        onSubmit={vi.fn<() => void>()}
+        title="Edit"
+        problem="Already even"
+        eager
+      >
+        <input aria-label="Day" />
+      </Sheet>,
+    );
+    expect(screen.getByText("Already even")).toBeInTheDocument();
   });
 
   it("closes only the topmost of two open dialogs on Escape", async () => {

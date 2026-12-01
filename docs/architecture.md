@@ -20,7 +20,7 @@ The source is organised by **feature**, in four layers. A layer may only import 
 ```mermaid
 flowchart TB
   app["🚀 app<br/>pages, API routes, the store, flags, offline page, manifest, robots, proxy"]
-  widgets["🧩 widgets<br/>AppShell, NavBar, TopBar, TabBar, Brand, SyncDot, Footer, Backdrop"]
+  widgets["🧩 widgets<br/>AppShell, Sidebar, TopBar, MobileBar, TabBar, Brand, SyncDot, Footer, Backdrop"]
   features["✨ features<br/>accounts, transactions, income, investments, forecast, reports, import, data…"]
   shared["🧰 shared<br/>database pool, lib, hooks, i18n, ui primitives, styles"]
 
@@ -78,7 +78,7 @@ sequenceDiagram
   Proxy-->>Browser: 307 /login?next=/transactions without a cookie
   Proxy->>Layout: request with the nonce
   Layout->>Layout: language from the cookie or Accept-Language, theme cookie
-  Layout-->>Browser: shell, top bar, page skeleton
+  Layout-->>Browser: shell, side panel, page skeleton
   Store->>Api: GET /api/state
   Api->>Repo: loadState(user)
   Repo->>Db: sealed rows of the account
@@ -206,6 +206,7 @@ All of them are pure: the same state in, the same numbers out. None of them touc
 ```mermaid
 flowchart TB
   Root["app/layout.tsx<br/>theme, fonts, page script"] --> Backdrop
+  Root --> Lights["PointerGlow, PressLight, TouchTips"]
   Root --> SW[ServiceWorker]
   Root --> Store[StoreProvider]
   Store --> Bridge[LocaleBridge + I18nProvider]
@@ -213,17 +214,19 @@ flowchart TB
   Bridge --> App["(app)/layout.tsx"]
   App --> Shell[AppShell]
   App --> Intents[EntryIntents]
-  Shell --> NavBar
+  Shell --> Sidebar
   Shell --> TopBar
+  Shell --> MobileBar
   Shell --> TabBar
   Shell --> Palette[CommandPalette]
+  Shell --> Keys[ShortcutsSheet]
   Shell --> Toast
   Shell --> Page["DashboardPage, TransactionsPage, …"]
   Page --> Cards["Cards from features/*/ui"]
   Cards --> Primitives["shared/ui: Card, Sheet, Money, charts, pickers"]
 ```
 
-The shared primitives are deliberately small: `Card`, `Sheet`, `ConfirmDialog`, `Toast`, `Button`, `SegmentedControl`, `Select`, `OptionPicker`, `Field` and the inputs, `Money`, `Flag`, `Icon`, and hand-drawn SVG charts (`MonthlyColumns`, `StackedArea`, `SplitBar`) with a table behind every one, see [Design](./design.md#-charts).
+The shared primitives are deliberately small: `Card`, `ItemRow` with `ItemList`, `Sheet`, `ConfirmDialog`, `Toast`, `Button`, `SegmentedControl`, `SwapText`, `Select`, `OptionPicker`, `Field` and the inputs, `Money`, `Flag`, `Icon`, and hand-drawn SVG charts (`MonthlyColumns`, `StackedArea`, `SplitBar`) with a table behind every one, see [Design](./design.md#-charts).
 
 ## 🛠️ Tooling decisions
 

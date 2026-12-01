@@ -56,6 +56,8 @@ describe("AccountSheet", () => {
   it("adds a card with a savings goal", async () => {
     const spies = props();
     const { user, probe } = renderWithStore(<AccountSheet target="new" {...spies} />);
+    expect(screen.queryByText("Name the account.")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Save" }));
     expect(screen.getByText("Name the account.")).toBeInTheDocument();
     await user.type(screen.getByPlaceholderText("e.g. Monobank card"), "Black");
     await user.click(screen.getByRole("switch", { name: "Savings goal" }));

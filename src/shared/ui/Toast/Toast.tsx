@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 import { useI18n } from "@/shared/i18n/useI18n";
 import { ghostOut } from "@/shared/lib/ghost";
@@ -22,6 +22,10 @@ interface ToastProps {
 const Toast = ({ message, actionLabel, onAction, onDismiss, timeoutMs = 9000 }: ToastProps) => {
   const { t } = useI18n();
   const ref = useRef<HTMLDivElement>(null);
+  // A pointer over it or the focus in it holds the toast open
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const held = hovered || focused;
 
   // Leaving, a copy of the toast sinks away while the next one rises
   useLayoutEffect(() => {
@@ -29,16 +33,25 @@ const Toast = ({ message, actionLabel, onAction, onDismiss, timeoutMs = 9000 }: 
     return () => ghostOut(toast, styles.leaving);
   }, []);
 
-  // Closes by itself after a while; a new message mounts a new toast
+  // Closes by itself after a while unless held; a new message mounts a new toast
   useEffect(() => {
-    if (!onDismiss) return;
+    if (!onDismiss || held) return;
     const timer = setTimeout(onDismiss, timeoutMs);
     return () => clearTimeout(timer);
-  }, [onDismiss, timeoutMs]);
+  }, [onDismiss, timeoutMs, held]);
 
   return (
-    <output aria-live="polite" className={styles.region}>
-      <div ref={ref} className={styles.toast}>
+    <div className={styles.region}>
+      <div
+        ref={ref}
+        className={styles.toast}
+        onPointerEnter={() => setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+        }}
+      >
         <span className={styles.message}>{message}</span>
         <Button
           variant="ghost"
@@ -57,7 +70,7 @@ const Toast = ({ message, actionLabel, onAction, onDismiss, timeoutMs = 9000 }: 
           </button>
         )}
       </div>
-    </output>
+    </div>
   );
 };
 

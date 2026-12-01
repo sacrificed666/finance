@@ -1,7 +1,7 @@
 import type { AppState } from "@/features/data/model/types";
 import type { MessageKey } from "@/shared/i18n/messages/en";
 
-export interface StartStep {
+interface StartStep {
   id: "accounts" | "income" | "expense";
   href: string;
   title: MessageKey;

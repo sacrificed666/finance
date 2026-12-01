@@ -6,13 +6,13 @@ import { convert } from "@/shared/lib/money";
 // Accounts whose money can be spent right away
 const LIQUID = new Set<AccountKind>(["card", "cash", "savings", "wallet", "other"]);
 
-export interface CashPoint {
+interface CashPoint {
   date: string;
   value: number;
   change: number;
 }
 
-export interface CashAhead {
+interface CashAhead {
   start: number;
   points: CashPoint[];
   upcoming: Transaction[];

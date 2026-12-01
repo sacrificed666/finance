@@ -43,9 +43,9 @@ export const nextPosting = (rules: readonly RecurringRule[], today: string) =>
     })
     .toSorted()[0];
 
-export type RecurringProblem = "problem.amount" | "problem.day" | "problem.category" | "problem.endBeforeStart";
+type RecurringProblem = "problem.amount" | "problem.day" | "problem.category" | "problem.endBeforeStart";
 
-export interface RecurringDraft {
+interface RecurringDraft {
   amount: number;
   dayOfMonth: number;
   categoryId: string;

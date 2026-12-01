@@ -1,72 +1,103 @@
 @use "@/shared/styles/mixins" as *;
 
-// A pane; what sits inside its padding rounds with --radius-in-card
+// A glass tile lit in its subject's colour; insides round with --radius-in-card
 .card {
-  @include glass;
-  scroll-margin-top: 7.5rem;
+  @include tile;
+  @include rim-yields(":is(a, button):hover");
+  scroll-margin-top: 1.5rem;
   display: flex;
-  min-width: 0;
   flex-direction: column;
-  border-radius: var(--radius-lg);
-  padding: var(--card-padding);
-
-  @include from(sm) {
-    padding: 1.25rem 1.375rem 1.375rem;
-  }
 }
 
-// The page's headline block glows
+// The page's headline block carries more of its corner's light
 .glow {
   @include glow;
 }
 
+// The head measures its own width, so a narrow card can rearrange it
 .head {
-  margin-bottom: 1rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.875rem;
+  container-type: inline-size;
 }
 
-// The title takes the room and its subtitle wraps, so the action stays beside it
+// The mark and name, then the note and the action on the same line; the name keeps
+// room for a word or two, and the note wraps before it squeezes the name
+.headLine {
+  --name-room: min(9rem, 100%);
+  display: grid;
+  grid-template-columns: minmax(var(--name-room), 1fr) minmax(0, auto) auto;
+  grid-template-areas: "heading note action";
+  align-items: center;
+  column-gap: 0.75rem;
+
+  // Without a note or an action, its column goes
+  &:not(:has(> .note)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "heading action";
+  }
+
+  &:not(:has(> .action)) {
+    grid-template-columns: minmax(var(--name-room), 1fr) minmax(0, auto);
+    grid-template-areas: "heading note";
+  }
+
+  // Too narrow for all three: the note goes under the name, the action stays beside it
+  @container (width < 24rem) {
+    &:has(> .note) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas:
+        "heading action"
+        "note note";
+      row-gap: 0.25rem;
+    }
+
+    > .note {
+      padding-inline-start: 2.375rem;
+      text-align: start;
+    }
+  }
+}
+
 .heading {
   display: flex;
   min-width: 0;
-  flex: 1 1 12rem;
+  grid-area: heading;
   align-items: center;
   gap: 0.625rem;
 }
 
-.titles {
+// A short figure or state on the title's line, quiet beside the name
+.note {
   min-width: 0;
+  grid-area: note;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  text-wrap: balance;
 }
 
-// Several actions keep together and wrap under the title as one row
+// Several actions keep together at the end of the line
 .action {
   display: flex;
   min-width: 0;
+  grid-area: action;
   flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.5rem;
 }
 
-// The tile's name in small capitals, its subtitle in plain words under it
+// The tile's name in small capitals
 .title {
-  @include tile-name;
-  @include truncate;
-}
-
-.subtitle {
-  @include caption;
+  @include tile-label;
   @include clamp(2);
-  margin-top: 0.1875rem;
-  font-size: 0.8125rem;
 }
 
 .footer {
   @include caption;
   margin-top: auto;
-  border-top: 1px solid var(--color-separator);
   padding-top: 0.75rem;
+  box-shadow: inset 0 1px 0 var(--color-line);
 }

@@ -3,6 +3,7 @@
 import { PROFILE_SKELETON } from "@/features/profile/model/skeleton";
 import { useI18n } from "@/shared/i18n/useI18n";
 import { cx } from "@/shared/lib/cx";
+import { groupOf } from "@/shared/lib/navigation";
 import {
   blockCard,
   fieldsCard,
@@ -107,8 +108,10 @@ const PageSkeleton = ({ path }: PageSkeletonProps) => {
     <output className={styles.skeleton} aria-label={t("common.loading")} aria-busy="true">
       <div className={styles.skeletonHeader}>
         <div className={styles.skeletonTitles}>
+          {(page.date === true || groupOf(path) !== undefined) && (
+            <span className={cx(styles.bone, styles.skeletonDate)} />
+          )}
           <span className={cx(styles.bone, styles.skeletonTitle, page.wideTitle && styles.skeletonTitleWide)} />
-          {page.date && <span className={cx(styles.bone, styles.skeletonDate)} />}
         </div>
         {page.action === "button" && <span className={cx(styles.bone, styles.skeletonButton)} />}
         {page.action === "controls" && (

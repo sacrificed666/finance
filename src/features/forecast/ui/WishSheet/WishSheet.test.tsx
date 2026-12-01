@@ -21,6 +21,8 @@ describe("WishSheet", () => {
   it("adds a wish once it has a name and a price", async () => {
     const onClose = vi.fn<() => void>();
     const { user, probe } = renderWithStore(<WishSheet target="new" onClose={onClose} />);
+    expect(screen.queryByText("Name what you want.")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Save" }));
     expect(screen.getByText("Name what you want.")).toBeInTheDocument();
     await user.type(screen.getByPlaceholderText("e.g. New laptop"), "Laptop");
     await user.type(screen.getByPlaceholderText("0"), "45000");

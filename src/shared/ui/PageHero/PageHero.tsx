@@ -1,6 +1,10 @@
+"use client";
+
 import type { ReactNode } from "react";
 
+import { useFitText } from "@/shared/hooks/useFitText";
 import { cx } from "@/shared/lib/cx";
+import { subjectTone } from "@/shared/lib/subjectTone";
 
 import type { IconName } from "../Icon/icons";
 import SubjectMark from "../SubjectMark/SubjectMark";
@@ -45,9 +49,10 @@ const PageHero = ({
   side,
 }: PageHeroProps) => {
   const beside = Boolean(side) || stats.length > 0;
+  const fit = useFitText<HTMLParagraphElement>();
   return (
     <section className={cx(styles.hero, beside && styles.withSide, Boolean(side) && styles.ownSide)}>
-      <div className={styles.tile}>
+      <div data-tile="" style={subjectTone(icon)} className={styles.tile}>
         {(Boolean(label) || Boolean(action)) && (
           <div className={styles.head}>
             {label && (
@@ -64,7 +69,9 @@ const PageHero = ({
           <div className={styles.lead}>
             {lead ?? (
               <>
-                <p className={styles.value}>{value}</p>
+                <p ref={fit} className={styles.value}>
+                  {value}
+                </p>
                 {sub && <p className={styles.sub}>{sub}</p>}
                 {delta && <p className={cx(styles.delta, delta.good ? styles.income : styles.expense)}>{delta.text}</p>}
                 {note && <p className={styles.note}>{note}</p>}

@@ -1,12 +1,37 @@
 @use "@/shared/styles/mixins" as *;
 
+// The lead of a list card: a raised band with its figure large, tinted by its tone
 .panel {
-  border-radius: var(--radius-in-card);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-in);
   background-color: var(--color-fill);
-  padding: 0.75rem;
+  box-shadow: var(--edge);
+  padding: 0.875rem 1rem;
+
+  // The light of the band's colour in its corner, as a tile has
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(80% 120% at 100% 0%, rgb(var(--band-rgb, var(--rgb-accent)) / 0.14), transparent 70%);
+    pointer-events: none;
+  }
+
+  &:has(.income) {
+    --band-rgb: var(--rgb-positive);
+  }
+
+  &:has(.expense) {
+    --band-rgb: var(--rgb-negative);
+    background-color: color-mix(in srgb, var(--color-negative-soft) 50%, var(--color-fill));
+  }
+
+  @include forced-edge;
 }
 
 .head {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -14,8 +39,12 @@
   gap: 0.25rem 0.75rem;
 }
 
+// The figure, a step larger than the rows under it; set smaller if the line is short
 .value {
-  @include num-sm;
+  @include num-base;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 1.375rem;
   white-space: nowrap;
 }
 
@@ -33,9 +62,11 @@
 
 .meta {
   @include caption;
+  font-weight: 600;
   text-align: right;
 }
 
 .body {
-  margin-top: 0.5rem;
+  position: relative;
+  margin-top: 0.625rem;
 }

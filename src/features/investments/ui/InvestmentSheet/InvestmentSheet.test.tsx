@@ -76,6 +76,8 @@ describe("InvestmentSheet", () => {
   it("adds a deposit that compounds monthly", async () => {
     const spies = props();
     const { user, probe } = renderWithStore(<InvestmentSheet target="new" {...spies} />);
+    expect(screen.queryByText("Name the investment.")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Save" }));
     expect(screen.getByText("Name the investment.")).toBeInTheDocument();
     await user.type(screen.getByPlaceholderText("e.g. Government bonds"), "Savings");
     await user.type(screen.getByRole("textbox", { name: /^(Principal|What you paid)/u }), "20000");

@@ -3,7 +3,7 @@ import { readArray, readNumber, readString } from "@/shared/lib/guards";
 // The address of the server's error log
 const ERRORS_URL = "/api/errors";
 
-export interface ServerError {
+interface ServerError {
   at: string;
   route: string;
   message: string;

@@ -15,12 +15,14 @@
   @include text-sm;
   border-radius: var(--radius-full);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.375rem 0.875rem;
   font-weight: 600;
   color: var(--color-text-secondary);
 
   @include hover {
-    background-color: var(--color-fill-hover);
+    background-color: var(--hover-fill);
+    box-shadow: var(--hover-edge);
     color: var(--color-text);
   }
 }

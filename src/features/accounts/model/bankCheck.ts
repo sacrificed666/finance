@@ -2,7 +2,7 @@ import { accountBalances } from "@/features/data/model/finmath";
 import type { AppState, SavingsAccount } from "@/features/data/model/types";
 import type { BankAccount } from "@/features/import/api/bank";
 
-export interface BankCheckRow {
+interface BankCheckRow {
   bank: BankAccount;
   account: SavingsAccount;
   app: number;

@@ -22,7 +22,8 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  border: 1px solid var(--color-separator);
+  background-color: var(--color-fill);
+  box-shadow: var(--edge);
   border-radius: var(--radius-in-card);
   padding: 0.5rem 0.75rem;
 }
@@ -32,7 +33,7 @@
   @include text-sm;
   min-width: 0;
   flex: 1;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text);
 }
 
@@ -45,6 +46,7 @@
   width: 2rem;
   height: 2rem;
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   color: var(--color-text-secondary);
 
   &:disabled {

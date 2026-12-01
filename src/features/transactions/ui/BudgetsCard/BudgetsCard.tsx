@@ -14,13 +14,13 @@ import {
 } from "@/features/transactions/model/budgets";
 import BudgetSheet from "@/features/transactions/ui/BudgetSheet/BudgetSheet";
 import { useI18n } from "@/shared/i18n/useI18n";
-import { formatMonth } from "@/shared/lib/date";
 import { sortItems } from "@/shared/lib/listing";
 import { formatMoney, formatPercent } from "@/shared/lib/money";
 import AddButton from "@/shared/ui/AddButton/AddButton";
 import Card from "@/shared/ui/Card/Card";
 import EmptyState from "@/shared/ui/EmptyState/EmptyState";
 import Icon from "@/shared/ui/Icon/Icon";
+import { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 import ProgressMeter from "@/shared/ui/ProgressMeter/ProgressMeter";
 import SummaryPanel from "@/shared/ui/SummaryPanel/SummaryPanel";
 
@@ -55,7 +55,6 @@ const BudgetsCard = ({ month }: BudgetsCardProps) => {
   return (
     <Card
       title={t("tx.budgets")}
-      subtitle={state.budgets.length > 0 ? formatMonth(month) : t("tx.budgets.subtitle")}
       icon="target"
       action={
         state.budgets.length > 0 ? (
@@ -88,11 +87,11 @@ const BudgetsCard = ({ month }: BudgetsCardProps) => {
           action={<AddButton onClick={add} label={t("common.add")} />}
         />
       ) : (
-        <ul className={styles.rows}>
+        <ItemList>
           {rows.map((budget) => (
             <BudgetRow key={budget.categoryId} budget={budget} month={month} onOpen={setTarget} />
           ))}
-        </ul>
+        </ItemList>
       )}
 
       {target && (

@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { setHiddenAmounts } from "@/features/settings/model/hiddenAmounts";
 
-import { OPEN_EVENT } from "./palette";
+import { OPEN_EVENT, SHORTCUTS_EVENT } from "./palette";
 import { useShortcuts } from "./useShortcuts";
 
 const nav = vi.hoisted(() => ({ push: vi.fn<(href: string) => void>() }));
@@ -33,6 +33,24 @@ describe("useShortcuts", () => {
     await user.keyboard("/");
     expect(opened).toHaveBeenCalled();
     window.removeEventListener(OPEN_EVENT, opened);
+  });
+
+  it("steps the period with [ and ] and lists the keys on ?", async () => {
+    const user = userEvent.setup();
+    const listed = vi.fn<() => void>();
+    window.addEventListener(SHORTCUTS_EVENT, listed);
+    const back = vi.fn<() => void>();
+    const step = document.createElement("button");
+    step.dataset.key = "[";
+    step.addEventListener("click", back);
+    document.body.append(step);
+    renderHook(() => useShortcuts());
+    await user.keyboard("[[");
+    await user.keyboard("]");
+    await user.keyboard("?");
+    expect(back).toHaveBeenCalledOnce();
+    expect(listed).toHaveBeenCalledOnce();
+    window.removeEventListener(SHORTCUTS_EVENT, listed);
   });
 
   it("hides amounts and shows them again on H", async () => {

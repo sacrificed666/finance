@@ -12,6 +12,7 @@ import Card from "@/shared/ui/Card/Card";
 import Icon from "@/shared/ui/Icon/Icon";
 import type { IconName } from "@/shared/ui/Icon/icons";
 import IconDisc from "@/shared/ui/IconDisc/IconDisc";
+import ItemRow, { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 import SkeletonRows from "@/shared/ui/Skeleton/SkeletonRows";
 
 import styles from "./SignInsCard.module.scss";
@@ -51,7 +52,7 @@ const SignInsCard = () => {
 
   if (!loaded) {
     return (
-      <Card title={t("profile.signins.title")} subtitle={t("profile.signins.subtitle")} icon="monitor">
+      <Card title={t("profile.signins.title")} icon="monitor">
         <output className={styles.loading} aria-label={t("common.loading")} aria-busy="true">
           <SkeletonRows count={3} />
         </output>
@@ -61,26 +62,25 @@ const SignInsCard = () => {
   if (!data || data.entries.length === 0) return null;
   const today = todayISO();
   return (
-    <Card title={t("profile.signins.title")} subtitle={t("profile.signins.subtitle")} icon="monitor">
-      <ul className={styles.rows}>
+    <Card title={t("profile.signins.title")} icon="monitor">
+      <ItemList>
         {(all ? data.entries : data.entries.slice(0, FIRST)).map((entry) => (
-          <li key={entry.id} className={styles.row}>
-            <IconDisc colorSlot={5} size="md">
-              <Icon name={METHOD_ICON[entry.method]} size={15} />
-            </IconDisc>
-            <span className={styles.text}>
-              <span className={styles.device}>{entry.device || t("profile.signins.unknown")}</span>
-              <span className={styles.how}>
-                {[t(`profile.signins.method.${entry.method}`), entry.ip].filter(Boolean).join(" · ")}
-              </span>
-            </span>
-            <span className={styles.side}>
-              <span className={styles.when}>{whenOf(entry.at, today)}</span>
-              {entry.id === data.current && <Badge tone="income">{t("profile.signins.thisDevice")}</Badge>}
-            </span>
-          </li>
+          <ItemRow
+            key={entry.id}
+            mark={
+              <IconDisc colorSlot={5} size="md">
+                <Icon name={METHOD_ICON[entry.method]} size={15} />
+              </IconDisc>
+            }
+            title={entry.device || t("profile.signins.unknown")}
+            badge={
+              entry.id === data.current ? <Badge tone="income">{t("profile.signins.thisDevice")}</Badge> : undefined
+            }
+            meta={[t(`profile.signins.method.${entry.method}`), entry.ip].filter(Boolean).join(" · ")}
+            sub={whenOf(entry.at, today)}
+          />
         ))}
-      </ul>
+      </ItemList>
       {data.entries.length > FIRST && (
         <div className={styles.more}>
           <Button variant="ghost" size="sm" onClick={() => setAll(!all)}>

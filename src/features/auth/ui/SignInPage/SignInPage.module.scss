@@ -1,6 +1,6 @@
 @use "@/shared/styles/mixins" as *;
 
-// One column on phones; from laptops the story on the left and the form on the right
+// One column on phones; from laptops the story left and the form right
 .page {
   position: relative;
   margin-inline: auto;
@@ -33,10 +33,11 @@
     display: block;
     margin-top: 2.5rem;
     max-width: 16ch;
-    font-size: clamp(2.5rem, 1.6rem + 2vw, 3.5rem);
-    font-weight: 800;
-    line-height: 1.04;
-    letter-spacing: -0.045em;
+    font-family: var(--font-display);
+    font-size: var(--display-hero);
+    font-weight: var(--display-weight);
+    line-height: 1.06;
+    letter-spacing: var(--display-tracking-tight);
     text-wrap: balance;
     color: var(--color-text);
   }
@@ -107,7 +108,7 @@
 .title {
   @include truncate;
   font-size: 1.75rem;
-  font-weight: 750;
+  font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
   color: var(--color-text);
@@ -159,7 +160,7 @@
 .rule {
   height: 1px;
   flex: 1;
-  background-color: var(--color-separator);
+  background-color: var(--color-line);
 }
 
 .orText {

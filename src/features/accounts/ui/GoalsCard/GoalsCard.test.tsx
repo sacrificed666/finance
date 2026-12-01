@@ -40,12 +40,12 @@ describe("GoalsCard", () => {
     vi.useRealTimers();
   });
 
-  it("lists the goals still open with what each still needs, the total left to the hero", () => {
+  it("lists the goals still open with the share saved and what each still needs", () => {
     renderWithStore(<GoalsCard onAdd={vi.fn<() => void>()} onEdit={vi.fn<(goal: Goal) => void>()} />, { state });
     expect(screen.getByText("1 of 2 reached")).toBeInTheDocument();
     expect(screen.getAllByRole("listitem")).toHaveLength(1);
     expect(screen.getByText("6,000 ₴ to go")).toBeInTheDocument();
-    expect(screen.queryByText("40%")).not.toBeInTheDocument();
+    expect(screen.getByText("40%")).toBeInTheDocument();
   });
 
   it("shows a single goal on its own, with what it takes a month", () => {

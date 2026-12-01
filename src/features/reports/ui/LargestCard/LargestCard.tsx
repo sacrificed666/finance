@@ -4,41 +4,46 @@ import type { Report } from "@/features/reports/model/report";
 import { useReportLabels } from "@/features/reports/model/useReportLabels";
 import { useI18n } from "@/shared/i18n/useI18n";
 import { formatDateShort } from "@/shared/lib/date";
+import { formatPercent } from "@/shared/lib/money";
 import Card from "@/shared/ui/Card/Card";
 import IconDisc from "@/shared/ui/IconDisc/IconDisc";
+import ItemRow, { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 import Money from "@/shared/ui/Money/Money";
-
-import styles from "./LargestCard.module.scss";
 
 interface LargestCardProps {
   largest: Report["largest"];
-  period: string;
+  // All that went out in the period, for each entry's share of it
+  spent?: number;
 }
 
 // The period's five largest spendings
-const LargestCard = ({ largest, period }: LargestCardProps) => {
+const LargestCard = ({ largest, spent = 0 }: LargestCardProps) => {
   const { t } = useI18n();
   const { categoryMark } = useReportLabels();
   if (largest.length === 0) return null;
   return (
-    <Card title={t("reports.largest")} subtitle={period} icon="receipt">
-      <ul className={styles.rows}>
-        {largest.map(({ tx }) => {
+    <Card title={t("reports.largest")} icon="receipt">
+      <ItemList>
+        {largest.map(({ tx, base }) => {
           const { icon, name, slot } = categoryMark(tx.categoryId);
+          const named = Boolean(tx.note?.trim());
           return (
-            <li key={tx.id} className={styles.row}>
-              <IconDisc colorSlot={slot} size="md">
-                {icon}
-              </IconDisc>
-              <span className={styles.text}>
-                <span className={styles.name}>{tx.note?.trim() ? tx.note : name}</span>
-                <span className={styles.date}>{formatDateShort(tx.date)}</span>
-              </span>
-              <Money amount={-tx.amount} currency={tx.currency} sign compact className={styles.amount} />
-            </li>
+            <ItemRow
+              key={tx.id}
+              mark={
+                <IconDisc colorSlot={slot} size="md">
+                  {icon}
+                </IconDisc>
+              }
+              title={named ? tx.note : name}
+              meta={named ? `${formatDateShort(tx.date)} · ${name}` : formatDateShort(tx.date)}
+              value={<Money amount={-tx.amount} currency={tx.currency} sign compact />}
+              tone="expense"
+              sub={spent > 0 ? t("tx.places.share", { pct: formatPercent((base / spent) * 100, 0) }) : undefined}
+            />
           );
         })}
-      </ul>
+      </ItemList>
     </Card>
   );
 };

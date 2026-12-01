@@ -97,9 +97,7 @@ const IncomeSheet = ({ target, onClose }: IncomeSheetProps) => {
             <Button variant="ghost" onClick={onClose}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" disabled={problem !== null}>
-              {t("common.save")}
-            </Button>
+            <Button type="submit">{t("common.save")}</Button>
           </>
         }
       >
@@ -166,6 +164,7 @@ const IncomeSheet = ({ target, onClose }: IncomeSheetProps) => {
           <Field label={form.mode === "contract" ? t("income.source") : t("common.note")}>
             <TextInput
               value={form.note}
+              maxLength={300}
               onChange={(event) => change({ note: event.target.value })}
               placeholder={form.mode === "contract" ? t("income.source.placeholder") : t("common.optional")}
             />

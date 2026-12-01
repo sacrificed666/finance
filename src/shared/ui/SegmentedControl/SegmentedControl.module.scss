@@ -7,15 +7,21 @@
 
 // Across the form it sits in, so a field and its choices line up edge to edge
 .track {
-  @include glass-well;
   position: relative;
   display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
   max-width: 100%;
   border-radius: var(--radius-full);
-  border: 1px solid var(--color-separator);
+  background: var(--color-fill);
+  box-shadow: var(--edge);
 }
 
-// In a header or a toolbar: as wide as the words, each segment as wide as the widest
+// Too narrow for equal segments: each as wide as its words, the room shared out
+.track[data-tight] {
+  grid-template-columns: repeat(var(--count), auto);
+}
+
+// In a header or toolbar: as wide as its words, segments as wide as the widest
 .fit {
   display: inline-grid;
   vertical-align: middle;
@@ -57,18 +63,15 @@
   }
 }
 
-// The raised capsule that slides under the chosen segment
+// The chosen capsule gliding under its segment: ink, or lime glass on dark
 .thumb {
   position: absolute;
   border-radius: var(--radius-full);
-  background-color: var(--glass-tint-strong);
-  box-shadow:
-    inset 0 1px 0 color-mix(in oklab, var(--glass-rim) 70%, transparent),
-    inset 0 -1px 0 var(--glass-under-edge),
-    0 2px 6px var(--glass-rim-shade);
-  transition-property: left, width;
-  transition-timing-function: $ease;
-  transition-duration: 300ms;
+  background-color: var(--chosen);
+  box-shadow: var(--chosen-edge);
+  transition-property: left, width, background-color;
+  transition-timing-function: var(--ease-out);
+  transition-duration: 420ms;
 }
 
 // A segment centres its text the way a button would
@@ -80,20 +83,22 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-full);
-  font-weight: 600;
-  color: var(--color-text-tertiary);
-  cursor: default;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  cursor: pointer;
   user-select: none;
-  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 200ms;
+  transition:
+    color var(--duration-hover) var(--ease-hover) 0.06s,
+    background-color var(--duration-hover) var(--ease-hover);
 
   @include hover {
     color: var(--color-text);
   }
 
+  // The ring sits inside the segment, where the capsule's edge cannot cut it
   &:has(:focus-visible) {
-    box-shadow: 0 0 0 2px var(--color-accent-soft);
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
   }
 
   // The chosen segment is outlined in forced colours mode
@@ -110,5 +115,10 @@
 }
 
 .active {
-  color: var(--color-text);
+  color: var(--on-chosen);
+  cursor: default;
+
+  @include hover {
+    color: var(--on-chosen);
+  }
 }

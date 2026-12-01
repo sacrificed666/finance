@@ -55,7 +55,7 @@ export const areAmountsHidden = (): boolean => amountsHidden;
 export const hiddenFigure = (): string => HIDDEN_FIGURE;
 
 // The hryvnia price of one unit of a currency
-export const rateToUAH = (currency: Currency, rates: Rates): number => (currency === "UAH" ? 1 : rates[currency]);
+const rateToUAH = (currency: Currency, rates: Rates): number => (currency === "UAH" ? 1 : rates[currency]);
 
 // The rates of the month a date falls in, or today's
 export const ratesAt = (settings: { rates: Rates; monthRates?: Record<string, Rates> }, dateISO: string): Rates =>
@@ -176,6 +176,9 @@ const OPERATOR_SIGNS: Partial<Record<string, string>> = { "×": "*", "÷": "/", 
 // Whether a typed amount is a sum to work out, such as 120+45 or 3×85
 export const isSum = (input: string): boolean => /\d\s*[-+*/×÷−]\s*[\d.,]/u.test(input);
 
+// The largest amount anybody types; more is a slip of the finger, not money
+const LARGEST_AMOUNT = 1e12;
+
 // A typed amount, or a sum worked out with × and ÷ first; NaN when it is neither
 export const parseAmount = (input: string): number => {
   const text = input.replaceAll(/\s/gu, "").replaceAll(/[×÷−]/gu, (char) => OPERATOR_SIGNS[char] ?? char);
@@ -210,5 +213,5 @@ export const parseAmount = (input: string): number => {
     }
   }
   const result = total + termSign * term;
-  return !wantsNumber && Number.isFinite(result) ? result : Number.NaN;
+  return !wantsNumber && Math.abs(result) <= LARGEST_AMOUNT ? result : Number.NaN;
 };

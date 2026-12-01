@@ -22,6 +22,7 @@
   @include mono;
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.5rem 0.75rem;
   letter-spacing: 0.05em;
   word-break: break-all;
@@ -47,6 +48,7 @@
   @include mono;
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.5rem 0.75rem;
   text-align: center;
   color: var(--color-text);

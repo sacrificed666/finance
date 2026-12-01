@@ -12,7 +12,7 @@
   @include control-size(sm);
 }
 
-// An empty date shows its format as faintly as any placeholder until it has the focus
+// An empty date shows its format as faintly as a placeholder until focused
 .blank:not(:focus) {
   color: var(--color-text-tertiary);
 }
@@ -40,12 +40,12 @@
 // The prefix follows the text size of the field
 .prefixMd {
   @include from(sm) {
-    font-size: 15px;
+    font-size: var(--text-base);
   }
 }
 
 .prefixSm {
   @include from(sm) {
-    font-size: 13px;
+    font-size: var(--text-sm);
   }
 }

@@ -2,14 +2,14 @@ import type { AppState, SavingsAccount, Transaction } from "@/features/data/mode
 import { parseAmount } from "@/shared/lib/money";
 
 // Where an adjustment goes: other income when it adds, other costs when it takes
-export const adjustmentCategoryId = (state: AppState, up: boolean): string | undefined => {
+const adjustmentCategoryId = (state: AppState, up: boolean): string | undefined => {
   const kind = up ? "income" : "expense";
   const other = up ? "cat-other-inc" : "cat-other-exp";
   return (state.categories.find((entry) => entry.id === other) ?? state.categories.find((entry) => entry.kind === kind))
     ?.id;
 };
 
-export type ReconcileProblem =
+type ReconcileProblem =
   | "balance.move.problem.enter"
   | "balance.move.problem.matches"
   | "balance.move.problem.categories";

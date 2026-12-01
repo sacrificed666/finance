@@ -1,0 +1,419 @@
+@use "@/shared/styles/mixins" as *;
+
+// A glass block beside the page that stays in view; its rows scroll inside
+.sidebar {
+  @include glass;
+  position: sticky;
+  top: 0.75rem;
+  display: none;
+  block-size: calc(100svh - 1.5rem);
+  margin: 0.75rem 0 0.75rem max(0.75rem, env(safe-area-inset-left));
+  border-radius: var(--radius-hero);
+  color: var(--color-text);
+
+  // The light of its top corner reaches down less far than a tile's on a tall panel
+  &::after {
+    --corner: radial-gradient(120% 40% at 100% 0%, rgb(var(--tone-rgb) / var(--glow-strength)), transparent 70%);
+  }
+
+  @include with-panel {
+    display: flex;
+  }
+
+  @include hide-in-print;
+}
+
+// What the panel holds, scrolling in a short window under the still rim
+.scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-block-size: 0;
+  padding: 1rem 0.875rem 0.875rem;
+  overflow-y: auto;
+  border-radius: inherit;
+  scrollbar-width: none;
+
+  @include short {
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+  }
+
+  // The rail is short enough to show its names beside it rather than scroll
+  @include rail {
+    align-items: center;
+    padding-inline: 0.625rem;
+    overflow: visible;
+  }
+}
+
+// Every part keeps its height; a short window packs the gaps instead
+.scroll > * {
+  flex: none;
+}
+
+.brand {
+  align-self: stretch;
+
+  @include rail {
+    justify-content: center;
+    padding: 0;
+
+    // The mark alone, without the name beside it
+    > span:last-child {
+      @include visually-hidden;
+    }
+  }
+}
+
+// The pages; the open one's capsule glides from row to row in its colour
+.nav {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-self: stretch;
+  gap: 1.125rem;
+
+  @include short {
+    gap: 0.625rem;
+  }
+
+  @include rail {
+    gap: 0.75rem;
+  }
+}
+
+.group {
+  display: grid;
+  gap: 0.375rem;
+
+  @include short {
+    gap: 0.25rem;
+  }
+
+  // A hairline stands in for the group's name on the rail
+  @include rail {
+    & + & {
+      padding-block-start: 0.75rem;
+      border-block-start: 1px solid var(--color-line);
+    }
+  }
+}
+
+.groupTitle {
+  padding-inline: 0.875rem;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-3xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  @include rail {
+    display: none;
+  }
+}
+
+.list {
+  display: grid;
+  gap: 0.125rem;
+}
+
+// A page's row: its icon in the page's own colour, its name and its key
+.link {
+  --row-tone: var(--tone-dashboard);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 2.5rem;
+  padding-inline: 0.875rem 0.625rem;
+  border-radius: var(--radius-full);
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  font-weight: 600;
+  transition:
+    background-color var(--duration-hover) var(--ease-hover),
+    box-shadow var(--duration-hover) var(--ease-hover),
+    color var(--duration-hover) var(--ease-hover);
+
+  &[data-tone="calendar"] {
+    --row-tone: var(--tone-calendar);
+  }
+
+  &[data-tone="reports"] {
+    --row-tone: var(--tone-reports);
+  }
+
+  &[data-tone="expenses"] {
+    --row-tone: var(--tone-expenses);
+  }
+
+  &[data-tone="income"] {
+    --row-tone: var(--tone-income);
+  }
+
+  &[data-tone="accounts"] {
+    --row-tone: var(--tone-accounts);
+  }
+
+  &[data-tone="investments"] {
+    --row-tone: var(--tone-investments);
+  }
+
+  &[data-tone="forecast"] {
+    --row-tone: var(--tone-forecast);
+  }
+
+  // A breath of the page's colour under the pointer
+  @include hover {
+    background-color: color-mix(in oklab, var(--row-tone) 14%, transparent);
+    color: var(--color-text);
+  }
+
+  @include short {
+    min-block-size: 2.25rem;
+  }
+
+  @include rail {
+    justify-content: center;
+    padding-inline: 0;
+  }
+}
+
+// The icon in the page's colour, deepened on light paper so it reads
+.icon {
+  flex: none;
+  color: color-mix(in oklab, var(--row-tone) var(--tone-icon-mix, 60%), var(--color-text));
+  transition: color var(--duration-hover) var(--ease-hover);
+
+  @include dark {
+    --tone-icon-mix: 100%;
+  }
+}
+
+// The gliding capsule in the open page's colour; the row draws no fill then
+.nav .glide {
+  background-color: var(--glide-tone);
+  box-shadow:
+    var(--edge-lit),
+    0 0 28px -6px color-mix(in oklab, var(--glide-tone) 80%, transparent);
+  transition-property: top, right, bottom, left, opacity, background-color, box-shadow;
+}
+
+.nav[data-glide] .current {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+// The open page: a capsule of its colour with ink words
+.current {
+  background-color: var(--row-tone);
+  box-shadow:
+    var(--edge-lit),
+    0 0 28px -6px color-mix(in oklab, var(--row-tone) 80%, transparent);
+  color: var(--tone-ink);
+  font-weight: 700;
+  transition-delay: 0s, 0s, 0.14s;
+
+  .icon {
+    color: var(--tone-ink);
+    transition-delay: 0.14s;
+  }
+
+  @include hover {
+    background-color: var(--row-tone);
+    color: var(--tone-ink);
+  }
+
+  &:focus-visible {
+    outline-offset: 3px;
+  }
+
+  @include forced-chosen;
+}
+
+.linkText {
+  @include truncate;
+  flex: 1;
+  min-inline-size: 0;
+
+  @include rail {
+    @include visually-hidden;
+  }
+}
+
+// The page's key, shown only under a mouse
+.key {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: 0.375rem;
+  background: var(--color-fill);
+  box-shadow: var(--edge);
+  color: var(--color-text-tertiary);
+  font: inherit;
+  font-size: var(--text-3xs);
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity var(--duration-hover) var(--ease-hover);
+
+  .link:hover & {
+    opacity: 1;
+  }
+
+  .current & {
+    background: rgb(0 0 0 / 0.1);
+    box-shadow: none;
+    color: var(--tone-ink);
+  }
+
+  @media (hover: none), (pointer: coarse) {
+    display: none;
+  }
+
+  @include rail {
+    display: none;
+  }
+}
+
+// On the rail, a name shows beside its icon under the pointer or the focus
+.link,
+.user,
+.signOut {
+  @include rail {
+    &::after {
+      content: attr(data-label);
+      position: absolute;
+      top: 50%;
+      left: calc(100% + 0.75rem);
+      z-index: 30;
+      padding: 0.375rem 0.625rem;
+      border-radius: 0.625rem;
+      background: var(--glass-float);
+      box-shadow: var(--shadow-float);
+      color: var(--color-text);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0;
+      translate: 0 -50%;
+      pointer-events: none;
+      transition: opacity var(--duration-fast) var(--ease-out);
+    }
+
+    // Only a mouse shows it, so a tap never leaves a name hanging
+    @media (hover: hover) and (pointer: fine) {
+      &:hover::after {
+        opacity: 1;
+      }
+    }
+
+    &:focus-visible::after {
+      opacity: 1;
+    }
+  }
+}
+
+// The account at the foot: a card to the profile and a red way out beside it
+.foot {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 0.5rem;
+  margin-block-start: auto;
+
+  @include rail {
+    flex-direction: column;
+  }
+}
+
+// The signed-in person, which opens their profile
+.user {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.625rem;
+  min-inline-size: 0;
+  padding: 0.5rem;
+  border-radius: var(--radius-in);
+  background: var(--color-fill);
+  box-shadow: var(--edge);
+  transition:
+    background-color var(--duration-hover) var(--ease-hover),
+    box-shadow var(--duration-hover) var(--ease-hover);
+
+  @include hover {
+    background: color-mix(in oklab, var(--tone-profile) 14%, transparent);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--tone-profile) 40%, transparent),
+      0 0 18px -8px var(--tone-profile);
+  }
+
+  @include rail {
+    flex: none;
+    padding: 0.25rem;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+// On the profile, the card wears the profile's colour like an open page
+.userHere {
+  background: color-mix(in oklab, var(--tone-profile) 18%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tone-profile) 45%, transparent);
+}
+
+// A disc of the profile's colour with the first letter of the name
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: 50%;
+  background: var(--tone-profile);
+  box-shadow: var(--edge-lit);
+  color: var(--tone-ink);
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+
+.who {
+  display: grid;
+  min-inline-size: 0;
+
+  @include rail {
+    @include visually-hidden;
+  }
+}
+
+.userName {
+  @include truncate;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.userNote {
+  @include truncate;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-xs);
+}
+
+// Signing out: a round quiet button that turns red under the pointer
+.signOut {
+  @include icon-btn;
+  @include icon-btn-danger;
+  position: relative;
+  flex: none;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  background: var(--color-fill);
+  box-shadow: var(--edge);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}

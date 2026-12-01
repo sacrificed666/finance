@@ -24,3 +24,15 @@
   font-weight: 600;
   color: var(--color-text);
 }
+
+// Each month's figure over its columns, in tabular bold digits
+.cap {
+  @include tnum;
+  font-weight: 700;
+  @include chart-fade;
+}
+
+// The average across the months, a dashed line named in the legend
+.average {
+  @include chart-fade;
+}

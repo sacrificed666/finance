@@ -11,6 +11,7 @@
   gap: 0.625rem;
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.75rem 0.875rem;
 }
 
@@ -31,7 +32,7 @@
 .amount {
   @include tnum;
   @include text-sm;
-  font-weight: 650;
+  font-weight: 700;
   white-space: nowrap;
   color: var(--color-text);
 }

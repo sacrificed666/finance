@@ -85,6 +85,7 @@ const IncomeHero = () => {
       label: t("income.nextPay"),
       icon: "banknote",
       value: formatDateShort(regular.next),
+      still: true,
       delta: { text: days > 0 ? tp("taxcal.inDays", days) : t("income.nextPay.today"), good: true },
       hint: t("income.nextPay.hint", {
         name: regular.name || category(state.categories.find((entry) => entry.id === regular.categoryId)),

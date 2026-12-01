@@ -33,7 +33,7 @@ const AllocationCard = () => {
   if (segments.length < 2 && currencies.length < 2) return null;
 
   return (
-    <Card title={t("investments.allocation")} subtitle={t("investments.allocation.subtitle")} icon="pie">
+    <Card title={t("investments.allocation")} icon="pie">
       <CategoryBreakdown segments={segments} currency={base} maxSegments={6} />
       {currencies.length > 1 && (
         <div className={styles.currencies}>

@@ -13,6 +13,7 @@ import { formatMoney } from "@/shared/lib/money";
 import Button from "@/shared/ui/Button/Button";
 import Card from "@/shared/ui/Card/Card";
 import IconDisc from "@/shared/ui/IconDisc/IconDisc";
+import ItemRow, { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 import Money from "@/shared/ui/Money/Money";
 import Unit from "@/shared/ui/Unit/Unit";
 
@@ -41,41 +42,35 @@ const ScheduleCard = ({ onOpen, onRenew, onClose }: ScheduleCardProps) => {
   const money = (amount: number) => formatMoney(amount, base, { compact: true });
 
   return (
-    <Card title={t("investments.schedule")} subtitle={t("investments.schedule.subtitle")} icon="calendar">
+    <Card title={t("investments.schedule")} icon="calendar">
       {matured.length > 0 && (
         <div className={cx((flows || maturing.length > 0) && styles.before)}>
           <p className={styles.title}>{t("investments.matured")}</p>
-          <ul className={styles.matured}>
+          <ItemList tiles>
             {matured.map((inv) => (
-              <li key={inv.id} className={styles.ended}>
-                <div className={styles.line}>
+              <ItemRow
+                key={inv.id}
+                mark={
                   <IconDisc colorSlot={investmentColorSlot(inv.kind)} size="md">
                     <PositionMark inv={inv} />
                   </IconDisc>
-                  <span className={styles.text}>
-                    <span className={styles.name}>{inv.name}</span>
-                    <span className={styles.date}>
-                      {t("investments.matured.on", { date: formatDate(inv.endDate) })}
-                    </span>
-                  </span>
-                  <Money
-                    amount={investmentAt(inv, inv.endDate).value}
-                    currency={inv.currency}
-                    compact
-                    className={styles.amount}
-                  />
-                </div>
-                <div className={styles.choices}>
-                  <Button size="sm" onClick={() => onRenew(inv)}>
-                    {t("investments.renew")}
-                  </Button>
-                  <Button size="sm" variant="ghost" onClick={() => onClose(inv)}>
-                    {t("investments.withdraw")}
-                  </Button>
-                </div>
-              </li>
+                }
+                title={inv.name}
+                meta={t("investments.matured.on", { date: formatDate(inv.endDate) })}
+                value={<Money amount={investmentAt(inv, inv.endDate).value} currency={inv.currency} compact />}
+                action={
+                  <>
+                    <Button size="sm" onClick={() => onRenew(inv)}>
+                      {t("investments.renew")}
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => onClose(inv)}>
+                      {t("investments.withdraw")}
+                    </Button>
+                  </>
+                }
+              />
             ))}
-          </ul>
+          </ItemList>
         </div>
       )}
 

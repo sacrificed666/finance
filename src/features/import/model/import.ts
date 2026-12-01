@@ -314,7 +314,7 @@ export const renameOf = (state: AppState, description: string): string | undefin
 };
 
 // The entries to import as transactions of an account, named by the rename rules
-export const toTransactions = (
+const toTransactions = (
   candidates: ImportCandidate[],
   accountId: string | undefined,
   makeId: () => string,
@@ -420,7 +420,7 @@ const merchantWords = (text: string): string => {
 };
 
 // A merchant's name reduced to compare descriptions
-export const merchantKey = (note: string): string => {
+const merchantKey = (note: string): string => {
   return merchantWords(note).split(" ").slice(0, 3).join(" ");
 };
 

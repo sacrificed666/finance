@@ -4,11 +4,11 @@ import { describe, expect, it } from "vitest";
 import Card from "./Card";
 
 describe("Card", () => {
-  it("shows its icon, title, subtitle, action, content and footer", () => {
+  it("shows its icon, title with its note, action, content and footer", () => {
     const { container } = render(
       <Card
         title="Accounts"
-        subtitle="All of them"
+        note="3 accounts"
         icon="wallet"
         action={<button type="button">Add</button>}
         footer="Updated today"
@@ -18,7 +18,7 @@ describe("Card", () => {
       </Card>,
     );
     expect(screen.getByRole("heading", { level: 2, name: "Accounts" })).toBeInTheDocument();
-    expect(screen.getByText("All of them")).toBeInTheDocument();
+    expect(screen.getByText("3 accounts")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Add" })).toBeInTheDocument();
     expect(screen.getByText("Body")).toBeInTheDocument();
     expect(screen.getByText("Updated today")).toBeInTheDocument();
@@ -51,7 +51,7 @@ describe("Card", () => {
         <p>Body</p>
       </Card>,
     );
-    const disc = container.querySelector("h2")?.parentElement?.previousElementSibling;
+    const disc = container.querySelector("h2")?.previousElementSibling;
     expect(disc).toHaveAttribute("aria-hidden", "true");
     expect(disc?.querySelector("svg")).toBeInTheDocument();
     expect(disc?.getAttribute("style")).toMatch(/--series-1/u);
@@ -63,7 +63,7 @@ describe("Card", () => {
         <p>Body</p>
       </Card>,
     );
-    const disc = container.querySelector("h2")?.parentElement?.previousElementSibling;
+    const disc = container.querySelector("h2")?.previousElementSibling;
     expect(disc?.className).toMatch(/plain/u);
     expect(disc?.getAttribute("style")).toBeNull();
   });

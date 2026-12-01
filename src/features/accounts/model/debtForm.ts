@@ -55,7 +55,7 @@ export const initialDebtForm = (target: Debt | "new"): DebtForm =>
         note: target.note ?? "",
       };
 
-export type DebtProblem =
+type DebtProblem =
   | "balance.debt.problem.name"
   | "balance.debt.problem.balance"
   | "balance.debt.problem.principal"

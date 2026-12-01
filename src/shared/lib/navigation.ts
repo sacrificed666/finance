@@ -23,7 +23,7 @@ export interface NavItem {
   tab?: boolean;
 }
 
-export interface NavGroup {
+interface NavGroup {
   title: MessageKey;
   items: NavItem[];
 }
@@ -117,6 +117,10 @@ export const SETTINGS: NavItem = {
   icon: "gear",
   tone: "settings",
 };
+
+// The group a page belongs to, for the line above its title
+export const groupOf = (href: string): NavGroup | undefined =>
+  NAV_GROUPS.find((group) => group.items.some((item) => item.href === href));
 
 // The menu entry of a page, for its colour
 export const pageItem = (href: string): NavItem | undefined =>

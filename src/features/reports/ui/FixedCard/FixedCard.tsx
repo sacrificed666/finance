@@ -42,7 +42,7 @@ const FixedCard = ({ r, currency }: FixedCardProps) => {
   ].filter(Boolean);
 
   return (
-    <Card title={t("reports.fixed")} subtitle={t("reports.fixed.subtitle")} icon="repeat">
+    <Card title={t("reports.fixed")} icon="repeat">
       {fixed > 0 ? (
         <>
           <CategoryBreakdown segments={segments} currency={currency} />

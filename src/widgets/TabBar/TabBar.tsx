@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState, ViewTransition } from "react";
+import { useState } from "react";
 
 import { useI18n } from "@/shared/i18n/useI18n";
 import { cx } from "@/shared/lib/cx";
@@ -20,7 +20,7 @@ const TabBar = () => {
   const { t } = useI18n();
   const [more, setMore] = useState(false);
   const inMore = MORE.some((item) => item.href === pathname);
-  // One page's tab, on a soft pill while open
+  // A tab: its icon in the page's colour, on a capsule of it while open
   const tab = (item: NavItem) => {
     const active = pathname === item.href;
     return (
@@ -28,14 +28,12 @@ const TabBar = () => {
         key={item.href}
         href={item.href}
         aria-current={active ? "page" : undefined}
+        data-tone={item.tone}
         className={cx(styles.tab, active && styles.active)}
       >
-        {active && (
-          <ViewTransition name="tab-pill" share="pill-move" default="none">
-            <span aria-hidden className={styles.pill} />
-          </ViewTransition>
-        )}
-        <Icon name={item.icon} size={20} strokeWidth={active ? 2.2 : 1.8} className={styles.icon} />
+        <span className={styles.mark}>
+          <Icon name={item.icon} size={20} strokeWidth={active ? 2.2 : 1.9} />
+        </span>
         <span className={styles.label}>{t(item.short)}</span>
       </Link>
     );
@@ -44,7 +42,7 @@ const TabBar = () => {
 
   return (
     <>
-      <nav className={styles.bar}>
+      <nav className={styles.bar} aria-label={t("nav.pages")} data-tab-bar="">
         {first && tab(first)}
         {second && tab(second)}
         <button
@@ -62,8 +60,9 @@ const TabBar = () => {
           onClick={() => setMore(true)}
           className={cx(styles.tab, inMore && styles.active)}
         >
-          {inMore && <span aria-hidden className={styles.pill} />}
-          <Icon name="grid" size={20} strokeWidth={inMore ? 2.2 : 1.8} className={styles.icon} />
+          <span className={styles.mark}>
+            <Icon name="grid" size={20} strokeWidth={inMore ? 2.2 : 1.9} />
+          </span>
           <span className={styles.label}>{t("nav.more")}</span>
         </button>
       </nav>

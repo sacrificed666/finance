@@ -46,7 +46,7 @@ The app has no domain of its own: `AUTH_URL` is the address it is served from, a
 
 ## ⚡ Page experience
 
-- 📄 The shell, the top bar and the page skeleton are server-rendered HTML in the right language and theme; the numbers follow as soon as the account's data arrives.
+- 📄 The shell, the side panel and the page skeleton are server-rendered HTML in the right language and theme; the numbers follow as soon as the account's data arrives.
 - 🔤 Montserrat is self-hosted by `next/font`, so no request leaves for a font service.
 - 🖼️ Logos and flags have explicit sizes and charts are SVG, so nothing shifts when the page loads.
 - 🧭 The manifest, an SVG icon, an Apple touch icon and theme colours for light and dark are generated from `src/app`.

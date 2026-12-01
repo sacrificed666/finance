@@ -175,6 +175,14 @@ export const formatDate = (dateISO: string): string => {
   return dtf({ day: "numeric", month: "short", year: "numeric" }).format(utc(y, m, d));
 };
 
+// How a day stands to today in words: today, tomorrow, in 3 days, 2 months ago
+export const formatRelativeDay = (dateISO: string, today: string): string => {
+  const days = daysBetween(today, dateISO);
+  const words = new Intl.RelativeTimeFormat(formatLocale(), { numeric: "auto" });
+  if (Math.abs(days) < 45) return words.format(days, "day");
+  return words.format(Math.round(days / 30.4), "month");
+};
+
 // A date with day and short month
 export const formatDateShort = (dateISO: string): string => {
   const [, m, d] = numbersOf(dateISO);

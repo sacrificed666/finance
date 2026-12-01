@@ -7,19 +7,19 @@ import { setHiddenAmounts, useHiddenAmounts } from "@/features/settings/model/hi
 import { readStored } from "@/shared/hooks/usePersistentState";
 import { NAV } from "@/shared/lib/navigation";
 
-import { openCommandPalette } from "./palette";
+import { openCommandPalette, openShortcuts } from "./palette";
 
 // The device's choice of single-key shortcuts, on unless turned off in Settings
 export const SHORTCUTS_KEY = "shortcuts";
 
-// Whether a key press belongs to something being typed or to an open dialog
+// Whether a key belongs to typing or an open dialog; a leaving copy is not one
 const busy = (event: KeyboardEvent) => {
   const target = event.target instanceof HTMLElement ? event.target : null;
   const typing = target?.isContentEditable === true || /^(INPUT|TEXTAREA|SELECT)$/u.test(target?.tagName ?? "");
-  return typing || document.querySelector("dialog[open]") !== null;
+  return typing || document.querySelector("dialog[open]:not([aria-hidden])") !== null;
 };
 
-// Plain keys outside fields: N, I, H amounts, / search, 1 to 8 a page
+// Single keys outside fields: N, I, H, /, ?, [ and ] for periods, 1 to 8 pages
 export const useShortcuts = () => {
   const router = useRouter();
   const pathname = usePathname();
@@ -38,6 +38,8 @@ export const useShortcuts = () => {
       else if (key === "i") router.push(`${pathname}?add=income`, { scroll: false });
       else if (key === "h") setHiddenAmounts(!hidden);
       else if (key === "/") openCommandPalette();
+      else if (key === "?") openShortcuts();
+      else if (key === "[" || key === "]") document.querySelector<HTMLElement>(`[data-key="${key}"]`)?.click();
       else if (page) router.push(page.href);
       else return;
       event.preventDefault();

@@ -16,7 +16,7 @@ import {
 import RecurringSheet from "@/features/transactions/ui/RecurringSheet/RecurringSheet";
 import StopPlansSheet from "@/features/transactions/ui/StopPlansSheet/StopPlansSheet";
 import { useI18n } from "@/shared/i18n/useI18n";
-import { formatDateShort, formatMonthText, monthOf, todayISO } from "@/shared/lib/date";
+import { formatDateShort, formatMonthText, formatRelativeDay, monthOf, todayISO } from "@/shared/lib/date";
 import { sortItems, LIST_TOOLS_AT } from "@/shared/lib/listing";
 import { formatMoney } from "@/shared/lib/money";
 import AddButton from "@/shared/ui/AddButton/AddButton";
@@ -26,6 +26,7 @@ import Card from "@/shared/ui/Card/Card";
 import EmptyState from "@/shared/ui/EmptyState/EmptyState";
 import FilterPills from "@/shared/ui/FilterPills/FilterPills";
 import Icon from "@/shared/ui/Icon/Icon";
+import { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 import SummaryPanel from "@/shared/ui/SummaryPanel/SummaryPanel";
 import Unit from "@/shared/ui/Unit/Unit";
 
@@ -75,7 +76,6 @@ const RecurringCard = ({ month }: RecurringCardProps) => {
   return (
     <Card
       title={t("tx.rec")}
-      subtitle={t("tx.rec.subtitle")}
       icon="repeat"
       action={state.recurring.length > 0 ? <AddButton size="sm" onClick={add} label={t("common.add")} /> : undefined}
     >
@@ -100,7 +100,9 @@ const RecurringCard = ({ month }: RecurringCardProps) => {
               tone={flow.in >= flow.out ? "income" : "expense"}
               meta={[
                 tp("settings.categories.rules", active.length),
-                next ? t("tx.rec.next", { date: formatDateShort(next) }) : null,
+                next
+                  ? `${t("tx.rec.next", { date: formatDateShort(next) })} · ${formatRelativeDay(next, today)}`
+                  : null,
               ]
                 .filter(Boolean)
                 .join(" · ")}
@@ -136,11 +138,11 @@ const RecurringCard = ({ month }: RecurringCardProps) => {
               {view === "now" ? t("tx.rec.noneThisMonth", { month: formatMonthText(month) }) : t("filter.noMatches")}
             </p>
           ) : (
-            <ul className={styles.rows}>
+            <ItemList>
               {visible.map((rule) => (
                 <RecurringRow key={rule.id} rule={rule} status={recurringStatus(rule, month)} onOpen={setTarget} />
               ))}
-            </ul>
+            </ItemList>
           )}
         </>
       )}

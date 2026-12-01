@@ -15,7 +15,6 @@ import styles from "./FlowCard.module.scss";
 
 interface FlowCardProps {
   r: Report;
-  period: string;
   currency: Currency;
 }
 
@@ -24,7 +23,7 @@ const HEIGHT = 240;
 const ROW = 46;
 
 // How the period's income flowed into each category and what was kept, as bands
-const FlowCard = ({ r, period, currency }: FlowCardProps) => {
+const FlowCard = ({ r, currency }: FlowCardProps) => {
   const { t } = useI18n();
   const { categoryMark } = useReportLabels();
   const [ref, width] = useMeasure<HTMLDivElement>();
@@ -66,13 +65,12 @@ const FlowCard = ({ r, period, currency }: FlowCardProps) => {
   return (
     <Card
       title={t("reports.flow")}
-      subtitle={
+      note={
         r.current.income > r.current.expense
-          ? t("reports.flow.subtitle", {
-              period,
+          ? t("reports.flow.kept", {
               kept: formatPercent(((r.current.income - r.current.expense) / r.current.income) * 100, 0),
             })
-          : period
+          : undefined
       }
       icon="exchange"
     >

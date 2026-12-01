@@ -11,7 +11,7 @@ export const monthlyPrice = (sub: Subscription): number => perMonth(sub.price, s
 // The next day a subscription charges from today, or null when it ends first
 export const nextCharge = (sub: Subscription, today: string): string | null => nextBooking(sub, today);
 
-export interface SubscriptionsDue {
+interface SubscriptionsDue {
   billed: Subscription[];
   charging: number;
   total: number;

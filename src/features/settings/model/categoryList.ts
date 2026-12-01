@@ -1,6 +1,6 @@
 import type { AppState, Category, CategoryKind } from "@/features/data/model/types";
 
-export interface CategoryUse {
+interface CategoryUse {
   records: number;
   recorded: number;
   rules: number;

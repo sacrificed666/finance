@@ -1,0 +1,226 @@
+@use "@/shared/styles/mixins" as *;
+
+// A quiet button as tall as the page's main action: three dots, or words
+.button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--control-md);
+  border-radius: var(--radius-full);
+  background-color: var(--color-fill);
+  box-shadow: var(--edge);
+  color: var(--color-text);
+  cursor: pointer;
+  @include press-motion(0.94);
+
+  @include live-hover {
+    background-color: var(--hover-fill);
+    box-shadow: var(--hover-edge);
+    @include sheen(rgb(var(--tone-rgb) / 0.2));
+  }
+
+  @include forced-edge;
+
+  // While its list is open the button keeps the look of the pointer on it
+  &:has(+ .menu:popover-open) {
+    background-color: var(--hover-fill);
+    box-shadow: var(--hover-edge);
+  }
+}
+
+.round {
+  inline-size: var(--control-md);
+}
+
+// Words with their icon, and a chevron that turns while the list is open
+.withText {
+  min-inline-size: 0;
+  gap: 0.5rem;
+  padding-inline: 0.75rem 0.625rem;
+  font-size: var(--text-md);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  > svg:first-child {
+    color: var(--color-text-secondary);
+  }
+}
+
+.words {
+  @include truncate;
+}
+
+.chevron {
+  flex: none;
+  color: var(--color-text-tertiary);
+  transition: rotate var(--duration-base) var(--ease-out);
+
+  .button:has(+ .menu:popover-open) & {
+    rotate: 180deg;
+  }
+}
+
+// The list under its button, in the top layer, fading in like a picker's
+.menu {
+  position: fixed;
+  inset: auto;
+  left: var(--menu-x, 50%);
+  top: var(--menu-y, 50%);
+  min-inline-size: 14rem;
+  max-inline-size: min(20rem, calc(100vw - 1rem));
+  max-block-size: min(24rem, calc(100dvh - 2rem));
+  margin: 0;
+  padding: 0.375rem;
+  @include scroller;
+  border: 0;
+  border-radius: var(--radius-in);
+  @include float-glass;
+  color: var(--color-text);
+  opacity: 0;
+  translate: 0 -0.25rem;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    translate var(--duration-fast) var(--ease-out),
+    overlay var(--duration-fast) allow-discrete,
+    display var(--duration-fast) allow-discrete;
+
+  &:popover-open {
+    opacity: 1;
+    translate: 0 0;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+
+  // A finger gets a sheet from the bottom of the screen
+  @media (pointer: coarse) {
+    inset: auto 0 0;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    padding: 0.75rem max(0.75rem, env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom))
+      max(0.75rem, env(safe-area-inset-left));
+    border-radius: var(--radius-hero) var(--radius-hero) 0 0;
+    opacity: 1;
+    translate: 0 100%;
+    transition:
+      translate var(--duration-base) var(--ease-out),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+
+    &:popover-open {
+      translate: 0 0;
+
+      @starting-style {
+        translate: 0 100%;
+      }
+    }
+
+    &::backdrop {
+      background: rgb(0 0 0 / 0.35);
+    }
+  }
+}
+
+// Room for a name, a tag and a figure on one line
+.wide {
+  min-inline-size: 18rem;
+  max-inline-size: min(22rem, calc(100vw - 1rem));
+}
+
+// One action: its icon and words, a row as wide as the list
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  inline-size: 100%;
+  min-block-size: 2.375rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-item);
+  font-size: var(--text-md);
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+
+  > svg {
+    flex: none;
+    color: var(--color-text-secondary);
+  }
+
+  @include hover {
+    background-color: var(--hover-fill);
+    box-shadow: var(--hover-edge);
+  }
+
+  // The keys mark their row as the pointer does
+  &:focus-visible {
+    outline: none;
+    animation: none;
+    background-color: var(--hover-fill);
+    box-shadow: var(--hover-edge);
+    @include forced-chosen;
+  }
+
+  @media (pointer: coarse) {
+    min-block-size: 3rem;
+    font-size: var(--text-lg);
+  }
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+// A figure at the end of a row, in tabular digits
+.trailing {
+  flex: none;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+// The row of what is shown now, in lime words with its edge
+.item[aria-current="true"] {
+  color: var(--color-accent);
+
+  > svg {
+    color: inherit;
+  }
+}
+
+// A step that cannot be undone keeps its red, red again under the pointer
+.danger {
+  color: var(--color-negative);
+
+  > svg {
+    color: inherit;
+  }
+
+  @include hover {
+    background-color: var(--color-negative-soft);
+    box-shadow: inset 0 0 0 1px rgb(var(--rgb-negative) / 0.4);
+  }
+
+  &:focus-visible {
+    background-color: var(--color-negative-soft);
+    box-shadow: inset 0 0 0 1px rgb(var(--rgb-negative) / 0.4);
+  }
+}
+
+// One row in hand at a time: where the pointer is, the row the keys left lets go
+.menu:has(.item:hover) .item:focus-visible:not(:hover) {
+  background: none;
+  box-shadow: none;
+}

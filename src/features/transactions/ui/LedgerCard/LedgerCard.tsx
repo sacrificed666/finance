@@ -29,7 +29,7 @@ import type { LedgerView } from "@/features/transactions/model/useLedgerView";
 import { usePersistentState } from "@/shared/hooks/usePersistentState";
 import { useI18n } from "@/shared/i18n/useI18n";
 import { cx } from "@/shared/lib/cx";
-import { formatDate, formatMonthText, monthOf, todayISO } from "@/shared/lib/date";
+import { formatDate, formatMonthText, todayISO } from "@/shared/lib/date";
 import { downloadFile } from "@/shared/lib/download";
 import { oneOf, sortItems, type SortDirection } from "@/shared/lib/listing";
 import { formatMoney } from "@/shared/lib/money";
@@ -39,6 +39,7 @@ import Card from "@/shared/ui/Card/Card";
 import ConfirmDialog from "@/shared/ui/ConfirmDialog/ConfirmDialog";
 import EmptyState from "@/shared/ui/EmptyState/EmptyState";
 import Icon from "@/shared/ui/Icon/Icon";
+import SwapText from "@/shared/ui/SwapText/SwapText";
 
 import BulkBar from "./BulkBar";
 import LedgerDay from "./LedgerDay";
@@ -100,9 +101,6 @@ const LedgerCard = ({ month, view, onAdd, onEdit }: LedgerCardProps) => {
   const spanning = scope !== "month";
   const net = netOf(state, ledger);
   const days = byDay(ledger);
-  const monthCount = state.transactions.filter(
-    (tx) => monthOf(tx.date) === month && (kind === "all" || tx.type === kind),
-  ).length;
   // The key of the chosen order that is not by date
   const sortKey = (tx: Transaction) => {
     if (sort === "amount") return Math.abs(signedAmount(state, tx));
@@ -163,9 +161,6 @@ const LedgerCard = ({ month, view, onAdd, onEdit }: LedgerCardProps) => {
     setKind("all");
   };
 
-  let subtitle = tp("tx.ledger.entriesMonth", monthCount, { month: formatMonthText(month) });
-  if (filtering && spanning) subtitle = tp("tx.ledger.matchesAll", ledger.length);
-  else if (filtering) subtitle = tp("tx.ledger.matchesMonth", ledger.length, { month: formatMonthText(month) });
   // A row of the list, its date shown outside the day groups
   const row = (tx: Transaction, showDate: boolean) => (
     <LedgerRow
@@ -179,7 +174,7 @@ const LedgerCard = ({ month, view, onAdd, onEdit }: LedgerCardProps) => {
   );
 
   return (
-    <Card id={LEDGER_ID} title={t("tx.ledger")} subtitle={subtitle} icon="receipt">
+    <Card id={LEDGER_ID} title={t("tx.ledger")} icon="receipt">
       {state.transactions.length > 0 && (
         <>
           <LedgerToolbar
@@ -221,7 +216,7 @@ const LedgerCard = ({ month, view, onAdd, onEdit }: LedgerCardProps) => {
                   onClick={() => (selecting ? stopSelecting() : setSelecting(true))}
                   className={cx(styles.tool, selecting && styles.toolOn)}
                 >
-                  {selecting ? t("tx.bulk.done") : t("tx.bulk.select")}
+                  <SwapText words={[t("tx.bulk.select"), t("tx.bulk.done")]} shown={selecting ? 1 : 0} />
                 </button>
                 <button type="button" title={t("export.csvHint")} onClick={download} className={styles.tool}>
                   <Icon name="arrowDown" size={12} strokeWidth={2.4} />

@@ -14,7 +14,7 @@ export const WISH_ICONS = ["🎁", "💻", "📱", "🎮", "🚗", "✈️", "�
 // The colour of each priority, none for the low one
 export const WISH_SLOT: Record<WishPriority, number | undefined> = { high: 9, normal: 4, low: undefined };
 
-export interface WishlistPlan {
+interface WishlistPlan {
   pace: number;
   items: WishItem[];
   total: number;
@@ -77,7 +77,7 @@ export const initialWishForm = (target: WishItem | "new"): WishForm =>
         note: target.note ?? "",
       };
 
-export type WishProblem = "wish.problem.name" | "wish.problem.price" | "wish.problem.url";
+type WishProblem = "wish.problem.name" | "wish.problem.price" | "wish.problem.url";
 
 // What stops the wish from being saved, the first problem only, or null
 export const wishProblem = (form: WishForm): WishProblem | null => {

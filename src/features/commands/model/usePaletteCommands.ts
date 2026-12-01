@@ -13,7 +13,7 @@ import { formatDateShort, todayISO } from "@/shared/lib/date";
 import { matchesQuery } from "@/shared/lib/listing";
 import { NAV, PROFILE, SETTINGS } from "@/shared/lib/navigation";
 
-import { type Command, COMMAND_GROUPS } from "./palette";
+import { type Command, COMMAND_GROUPS, openShortcuts } from "./palette";
 
 // At most this many entries match a search
 const ENTRIES_SHOWN = 8;
@@ -103,6 +103,16 @@ export const usePaletteCommands = (query: string, onClose: () => void): Command[
       run: () => {
         onClose();
         setHiddenAmounts(!hidden);
+      },
+    },
+    {
+      id: "keys",
+      group: "actions",
+      label: t("keys.title"),
+      mark: { icon: "key" },
+      run: () => {
+        onClose();
+        openShortcuts();
       },
     },
     ...[...NAV, PROFILE, SETTINGS].map<Command>((item) => ({

@@ -7,7 +7,11 @@ import TabBar from "./TabBar";
 
 const nav = vi.hoisted(() => ({ pathname: "/transactions", push: vi.fn<(href: string) => void>() }));
 
+const auth = vi.hoisted(() => ({ signOut: vi.fn<(options: unknown) => Promise<void>>(() => Promise.resolve()) }));
+
 vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname, useRouter: () => ({ push: nav.push }) }));
+vi.mock("next-auth/react", () => ({ signOut: auth.signOut }));
+vi.mock("@/features/data/model/outbox", () => ({ clearOutbox: () => Promise.resolve() }));
 
 describe("TabBar", () => {
   it("shows the main pages by their short names, marks the open one and adds an expense", async () => {
@@ -32,5 +36,13 @@ describe("TabBar", () => {
     calendar.addEventListener("click", (event) => event.preventDefault());
     await user.click(calendar);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("signs out from More", async () => {
+    nav.pathname = "/";
+    const { user } = renderWithI18n(<TabBar />);
+    await user.click(screen.getByRole("button", { name: "More" }));
+    await user.click(screen.getByRole("button", { name: "Sign out" }));
+    await vi.waitFor(() => expect(auth.signOut).toHaveBeenCalledWith({ redirectTo: "/login" }));
   });
 });

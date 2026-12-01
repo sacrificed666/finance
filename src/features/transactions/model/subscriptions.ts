@@ -2,7 +2,7 @@ import { subscriptionStatus, type SubscriptionStatus } from "@/features/data/mod
 import type { AppState, Subscription } from "@/features/data/model/types";
 import { syncSchedule } from "@/features/transactions/model/schedules";
 
-export const SUBSCRIPTION_VIEWS = ["now", "upcoming", "ended", "paused", "all"] as const;
+const SUBSCRIPTION_VIEWS = ["now", "upcoming", "ended", "paused", "all"] as const;
 export const SUBSCRIPTION_SORTS = ["name", "price", "day"] as const;
 
 export type SubscriptionView = (typeof SUBSCRIPTION_VIEWS)[number];
@@ -23,13 +23,9 @@ export const subscriptionCounts = (subscriptions: readonly Subscription[], month
   return counts;
 };
 
-export type SubscriptionProblem =
-  | "tx.subs.problem.name"
-  | "tx.subs.problem.price"
-  | "problem.day"
-  | "problem.endBeforeStart";
+type SubscriptionProblem = "tx.subs.problem.name" | "tx.subs.problem.price" | "problem.day" | "problem.endBeforeStart";
 
-export interface SubscriptionDraft {
+interface SubscriptionDraft {
   name: string;
   price: number;
   dayOfMonth: number;

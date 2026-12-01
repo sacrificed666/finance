@@ -22,7 +22,7 @@ export interface Profile {
 }
 
 // The fields of the details form, in the order they are kept
-export const DETAIL_FIELDS = ["name", "image", "about", "occupation", "location", "website", "birthday"] as const;
+const DETAIL_FIELDS = ["name", "image", "about", "occupation", "location", "website", "birthday"] as const;
 
 export type DetailField = (typeof DETAIL_FIELDS)[number];
 

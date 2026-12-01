@@ -18,6 +18,7 @@
   overflow: hidden;
   border-radius: var(--radius-full);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
 }
 
 .placeholder {
@@ -37,13 +38,15 @@
   @include text-sm;
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.75rem;
   color: var(--color-text-tertiary);
 }
 
 // One coin on a hairline frame
 .coin {
-  border: 1px solid var(--color-separator);
+  background-color: var(--color-fill);
+  box-shadow: var(--edge);
   border-radius: var(--radius-in-card);
   padding: 0.5rem;
 }
@@ -64,10 +67,11 @@
   justify-content: center;
   border-radius: var(--radius-full);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
 }
 
 .symbol {
-  font-size: 11px;
+  font-size: var(--text-3xs);
   font-weight: 700;
   color: var(--color-text-secondary);
 }

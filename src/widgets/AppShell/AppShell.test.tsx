@@ -79,11 +79,12 @@ describe("AppShell", () => {
       sync: { undoLabel: "Entry deleted" },
       store: { undo },
     });
-    expect(screen.getByText("Entry deleted")).toBeInTheDocument();
+    expect(screen.getByRole("status", { name: "" })).toHaveTextContent("Entry deleted");
+    expect(screen.getAllByText("Entry deleted")).toHaveLength(2);
     await user.click(screen.getByRole("button", { name: "Undo" }));
     expect(undo).toHaveBeenCalledOnce();
     unmount();
     renderWithStore(<AppShell>page</AppShell>, { sync: { undoLabel: "Ignored", restored: 2 } });
-    expect(screen.getByText("Restored 2 changes that had not reached the server")).toBeInTheDocument();
+    expect(screen.getAllByText("Restored 2 changes that had not reached the server")[0]).toBeInTheDocument();
   });
 });

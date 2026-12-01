@@ -62,7 +62,7 @@ const SpendingCard = () => {
   return (
     <Card
       title={t("dash.spending")}
-      subtitle={tp("common.categories", segments.length)}
+      note={tp("common.categories", segments.length)}
       icon="spend"
       action={<CardLink href="/transactions" />}
     >

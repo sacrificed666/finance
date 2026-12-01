@@ -69,7 +69,7 @@ const GoalCard = ({ f, years, returnPct }: GoalCardProps) => {
   };
 
   return (
-    <Card title={t("forecast.goal")} subtitle={t("forecast.goal.subtitle")} icon="target">
+    <Card title={t("forecast.goal")} icon="target">
       <div className={styles.fields}>
         <MoneyField
           label={t("balance.goal.target")}

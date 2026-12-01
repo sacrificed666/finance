@@ -105,7 +105,7 @@ const InvestmentsCard = ({ onAdd, onEdit }: InvestmentsCardProps) => {
   return (
     <Card
       title={t("balance.investments")}
-      subtitle={tp("balance.inv.positions", state.investments.length)}
+      note={tp("balance.inv.positions", state.investments.length)}
       icon="trend"
       action={
         <div className={styles.actions}>

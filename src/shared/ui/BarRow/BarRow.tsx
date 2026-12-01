@@ -6,7 +6,7 @@ import ChartTable from "../ChartTable/ChartTable";
 
 import styles from "./BarRow.module.scss";
 
-export interface Bar {
+interface Bar {
   key: string;
   label: string;
   value: number;

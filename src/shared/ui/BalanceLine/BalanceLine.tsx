@@ -13,7 +13,7 @@ import ChartTooltipRow from "../ChartTooltipRow/ChartTooltipRow";
 
 import styles from "./BalanceLine.module.scss";
 
-export interface BalancePoint {
+interface BalancePoint {
   date: string;
   value: number;
   change: number;
@@ -148,7 +148,7 @@ const BalanceLine = ({
               cy={y(lowestValue)}
               r={4}
               fill={color}
-              stroke="var(--glass-tint-strong)"
+              stroke="var(--color-surface)"
               strokeWidth={2}
             />
             {hover !== null && (

@@ -6,7 +6,7 @@
   @include glow;
   margin-inline: auto;
   max-width: 36rem;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-tile);
   padding: 1.5rem;
   text-align: center;
 
@@ -24,6 +24,7 @@
   justify-content: center;
   border-radius: var(--radius-full);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   color: var(--color-text-tertiary);
 }
 
@@ -50,6 +51,7 @@
   overflow-wrap: break-word;
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.5rem 0.75rem;
   color: var(--color-text-tertiary);
 }

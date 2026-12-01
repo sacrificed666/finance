@@ -125,7 +125,7 @@ finance/
 │   ├── proxy.ts                     The sign-in gate and the per-request Content Security Policy
 │   ├── instrumentation.ts           Applies the schema and starts the push clock when the server boots
 │   ├── app/                         Routes: (auth) and (app) groups, API handlers, the store, global styles
-│   ├── widgets/                     The app shell, top bars, tab bar, brand, sync dot and footer
+│   ├── widgets/                     The app shell, side panel, top bars, tab bar, brand, sync dot and footer
 │   ├── features/                    One folder per area: accounts, auth, calendar, commands, dashboard, data, forecast,
 │   │                                import, income, investments, market, notifications, profile, reports, settings, transactions
 │   ├── shared/

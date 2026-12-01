@@ -8,6 +8,7 @@
 .panel {
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.75rem;
 }
 
@@ -112,7 +113,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  border-top: 1px solid var(--color-separator);
+  border-top: 1px solid var(--color-line);
   padding-top: 0.625rem;
 }
 
@@ -123,7 +124,7 @@
 
 .hookTitle {
   @include text-sm;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text);
 }
 
@@ -134,6 +135,7 @@
   gap: 0.75rem;
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.75rem;
 }
 

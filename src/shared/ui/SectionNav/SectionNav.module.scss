@@ -3,12 +3,13 @@
 // A capsule of chips that stays under the bars while the page scrolls
 .nav {
   position: sticky;
-  top: 3.75rem;
+  top: max(0.5rem, env(safe-area-inset-top));
   z-index: 30;
   display: flex;
+  margin-bottom: var(--gap);
 
-  @include from(md) {
-    top: 4.75rem;
+  @include with-panel {
+    top: 0.75rem;
   }
 
   @include hide-in-print;
@@ -16,7 +17,9 @@
 
 // One row that scrolls sideways on narrow phones instead of wrapping
 .list {
-  @include glass-strong;
+  @include float-glass;
+  position: relative;
+  isolation: isolate;
   display: flex;
   max-width: 100%;
   gap: 0.125rem;
@@ -38,21 +41,37 @@
   padding-inline: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
+  font-weight: 700;
   color: var(--color-text-secondary);
   transition:
-    background-color var(--duration-fast) ease,
-    color var(--duration-fast) ease;
+    background-color var(--duration-hover) var(--ease-hover),
+    color var(--duration-hover) var(--ease-hover) 0.06s;
 
   @include text-sm;
-  @include focus-ring;
+  @include inset-focus;
 
   @include hover {
+    background-color: var(--hover-fill);
     color: var(--color-text);
   }
 
-  // The section being read sits on a quiet pill
+  // The section being read: the chosen capsule, which glides to it
   &[aria-current="location"] {
-    background-color: var(--color-fill-strong);
-    color: var(--color-text);
+    background-color: var(--chosen);
+    box-shadow: var(--chosen-edge);
+    color: var(--on-chosen);
   }
+
+  .list[data-glide] &[aria-current="location"] {
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  @include forced-chosen;
+}
+
+// The chosen capsule behind the chip of the section being read
+.glide {
+  background-color: var(--chosen);
+  box-shadow: var(--chosen-edge);
 }

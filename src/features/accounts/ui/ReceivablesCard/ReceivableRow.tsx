@@ -6,7 +6,7 @@ import { cx } from "@/shared/lib/cx";
 import { formatDate } from "@/shared/lib/date";
 import { formatMoney } from "@/shared/lib/money";
 import IconDisc from "@/shared/ui/IconDisc/IconDisc";
-import ProgressMeter from "@/shared/ui/ProgressMeter/ProgressMeter";
+import ItemRow from "@/shared/ui/ItemRow/ItemRow";
 
 import styles from "./ReceivablesCard.module.scss";
 
@@ -31,28 +31,25 @@ const ReceivableRow = ({ receivable, today, onEdit }: ReceivableRowProps) => {
   else if (receivable.dueDate) status = t("receivables.dueOn", { date: formatDate(receivable.dueDate) });
 
   return (
-    <li>
-      <button type="button" onClick={() => onEdit(receivable)} className={cx(styles.row, settled && styles.settled)}>
-        <span className={styles.line}>
-          <IconDisc colorSlot={late ? 13 : 4} size="lg">
-            {receivable.icon}
-          </IconDisc>
-          <span className={styles.body}>
-            <span className={styles.name}>{receivable.name}</span>
-            <span className={cx(styles.status, late && styles.late)}>{status}</span>
-          </span>
-          <span className={styles.left}>
-            {formatMoney(Math.max(0, receivable.amount - receivable.repaid), receivable.currency, { compact: true })}
-          </span>
-        </span>
-        {receivable.repaid > 0 && !settled && (
-          <span className={styles.progress}>
-            <ProgressMeter value={receivable.repaid} max={receivable.amount} label={repaid} />
-            <span className={styles.repaid}>{repaid}</span>
-          </span>
-        )}
-      </button>
-    </li>
+    <ItemRow
+      onPress={() => onEdit(receivable)}
+      idle={settled}
+      mark={
+        <IconDisc colorSlot={late ? 13 : 4} size="lg">
+          {receivable.icon}
+        </IconDisc>
+      }
+      title={receivable.name}
+      meta={<span className={cx(late && styles.late)}>{status}</span>}
+      value={formatMoney(Math.max(0, receivable.amount - receivable.repaid), receivable.currency, { compact: true })}
+      tone={settled ? "muted" : "income"}
+      meter={
+        receivable.repaid > 0 && !settled
+          ? { value: receivable.repaid, max: receivable.amount, label: repaid }
+          : undefined
+      }
+      detail={receivable.repaid > 0 && !settled ? repaid : undefined}
+    />
   );
 };
 

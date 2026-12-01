@@ -10,16 +10,24 @@ export const openCommandPalette = () => {
   window.dispatchEvent(new Event(OPEN_EVENT));
 };
 
-export type CommandGroup = "actions" | "pages" | "accounts" | "investments" | "entries";
+// The event that opens the list of keyboard shortcuts
+export const SHORTCUTS_EVENT = "finance:shortcuts";
+
+// Opens the list of keyboard shortcuts, as ? does
+export const openShortcuts = () => {
+  window.dispatchEvent(new Event(SHORTCUTS_EVENT));
+};
+
+type CommandGroup = "actions" | "pages" | "accounts" | "investments" | "entries";
 
 // The groups in the order the palette lists them
 export const COMMAND_GROUPS: readonly CommandGroup[] = ["actions", "pages", "accounts", "investments", "entries"];
 
 // Left of a command: an icon on a grey disc, a page's own disc or an emoji
-export type CommandMark = { icon: IconName; tone?: PageTone } | { emoji: string; colorSlot?: number };
+type CommandMark = { icon: IconName; tone?: PageTone } | { emoji: string; colorSlot?: number };
 
 // What sits on the right: a note that the page is open, or an amount
-export type CommandTrailing =
+type CommandTrailing =
   | { here: true }
   | { amount: number; currency: Currency; sign?: boolean; tone: "income" | "expense" | "muted"; strong?: boolean };
 

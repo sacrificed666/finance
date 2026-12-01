@@ -26,8 +26,8 @@ describe("PlacesCard", () => {
     };
     renderWithStore(<PlacesCard month="2026-10" />, { state });
     expect(screen.getByRole("heading", { name: "Top places" })).toBeInTheDocument();
-    expect(screen.getByText("2 times")).toBeInTheDocument();
-    expect(screen.getByText("1 time")).toBeInTheDocument();
+    expect(screen.getByText("2 times · 250 ₴ each · 85% of spending")).toBeInTheDocument();
+    expect(screen.getByText("1 time · 15% of spending")).toBeInTheDocument();
   });
 
   it("stays away with fewer than two places", () => {

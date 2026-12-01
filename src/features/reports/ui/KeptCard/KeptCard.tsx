@@ -24,7 +24,7 @@ const KeptCard = ({ year, month }: KeptCardProps) => {
   return (
     <Card
       title={t("reports.keptMonthly")}
-      subtitle={t("reports.keptMonthly.subtitle", { pct: formatPercent(average, 0) })}
+      note={t("chart.average", { amount: formatPercent(average, 0) })}
       icon="percent"
     >
       <BarRow

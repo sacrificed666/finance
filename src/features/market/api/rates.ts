@@ -1,11 +1,11 @@
 import { readNumber, readString } from "@/shared/lib/guards";
 
-export interface BuySell {
+interface BuySell {
   buy: number;
   sell: number;
 }
 
-export interface FetchedRates {
+interface FetchedRates {
   USD: BuySell;
   EUR: BuySell;
   source: "monobank" | "nbu";

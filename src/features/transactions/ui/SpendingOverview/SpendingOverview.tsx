@@ -6,12 +6,12 @@ import { useCategoryName } from "@/features/data/model/useCategoryName";
 import { usePersistentState } from "@/shared/hooks/usePersistentState";
 import { useI18n } from "@/shared/i18n/useI18n";
 import type { BreakdownSegment } from "@/shared/lib/chart";
-import { formatMonth } from "@/shared/lib/date";
 import { oneOf } from "@/shared/lib/listing";
 import Card from "@/shared/ui/Card/Card";
 import CategoryMap from "@/shared/ui/CategoryMap/CategoryMap";
 import EmptyState from "@/shared/ui/EmptyState/EmptyState";
 import Icon from "@/shared/ui/Icon/Icon";
+import LinkButton from "@/shared/ui/LinkButton/LinkButton";
 import SegmentedControl from "@/shared/ui/SegmentedControl/SegmentedControl";
 
 import styles from "./SpendingOverview.module.scss";
@@ -41,16 +41,16 @@ const SpendingOverview = ({ month, chosen, onChoose }: SpendingOverviewProps) =>
   });
   const hasSubcategorySpend = [...raw.keys()].some((id) => byId.get(id)?.parentId);
   const picked = segments.find((segment) => segment.id === chosen);
-  let subtitle = formatMonth(month);
-  if (picked) subtitle = `${subtitle} · ${t("tx.where.chosen", { name: picked.label })}`;
-  else if (segments.length > 0) subtitle = `${subtitle} · ${tp("common.categories", segments.length)}`;
+  let subtitle = "";
+  if (picked) subtitle = t("tx.where.chosen", { name: picked.label });
+  else if (segments.length > 0) subtitle = tp("common.categories", segments.length);
 
   if (state.transactions.length === 0) return null;
 
   return (
     <Card
       title={t("tx.where")}
-      subtitle={subtitle}
+      note={subtitle}
       icon="pie"
       action={
         hasSubcategorySpend ? (
@@ -72,7 +72,16 @@ const SpendingOverview = ({ month, chosen, onChoose }: SpendingOverviewProps) =>
           <CategoryMap segments={segments} currency={base} chosen={chosen} onChoose={onChoose} />
         </div>
       ) : (
-        <EmptyState icon={<Icon name="receipt" />} title={t("tx.where.empty")} hint={t("tx.where.empty.hint")} />
+        <EmptyState
+          icon={<Icon name="receipt" />}
+          title={t("tx.where.empty")}
+          hint={t("tx.where.empty.hint")}
+          action={
+            <LinkButton href="?add=expense" variant="ghost">
+              {t("dash.addExpense")}
+            </LinkButton>
+          }
+        />
       )}
     </Card>
   );

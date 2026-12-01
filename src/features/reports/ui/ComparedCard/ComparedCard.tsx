@@ -49,7 +49,7 @@ const ComparedCard = ({ changes, current, previous, currency, sameDay = false }:
   return (
     <Card
       title={t("reports.compared")}
-      subtitle={t(sameDay ? "reports.compared.subtitleToDate" : "reports.compared.subtitle", { period: previous })}
+      note={t(sameDay ? "reports.compared.subtitleToDate" : "reports.compared.subtitle", { period: previous })}
       icon="bars"
     >
       {changes.length === 0 ? (
@@ -90,7 +90,7 @@ const ComparedCard = ({ changes, current, previous, currency, sameDay = false }:
                         <span aria-hidden className={styles.bar}>
                           <span
                             className={styles.fill}
-                            style={{ width: `${String((entry.value / largest) * 100)}%` }}
+                            style={{ "--fill": `${String((entry.value / largest) * 100)}%` }}
                           />
                         </span>
                         <span className={styles.value}>{money(entry.value)}</span>

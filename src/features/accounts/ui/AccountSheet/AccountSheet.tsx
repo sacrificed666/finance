@@ -135,7 +135,7 @@ const AccountSheet = ({ target, onClose, onDelete, onReconcile, onPriceError }: 
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button type="submit" disabled={problem !== null || pricing}>
+          <Button type="submit" disabled={pricing}>
             {t("common.save")}
           </Button>
         </>

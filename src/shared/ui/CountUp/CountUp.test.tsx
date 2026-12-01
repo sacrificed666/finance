@@ -34,6 +34,17 @@ describe("CountUp", () => {
     expect(screen.getByText("200 ₴")).toBeInTheDocument();
   });
 
+  it("counts up from nought on a page opened inside the app", () => {
+    document.documentElement.dataset.entered = "";
+    render(<CountUp value={300} format={plain} />);
+    expect(screen.getByText("0 ₴")).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(screen.getByText("300 ₴")).toBeInTheDocument();
+    delete document.documentElement.dataset.entered;
+  });
+
   it("jumps for reduced motion", () => {
     vi.spyOn(window, "matchMedia").mockImplementation((query) => mediaQuery(true, query));
     const { rerender } = render(<CountUp value={5} format={plain} />);

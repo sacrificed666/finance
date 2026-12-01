@@ -9,7 +9,7 @@ export const positiveAmount = (input: string): number => {
   return Number.isFinite(value) && value > 0 ? value : 0;
 };
 
-export interface GoalPlan {
+interface GoalPlan {
   reached: boolean;
   hitIndex: number;
   hitMonth: string | null;

@@ -46,7 +46,7 @@ describe("SubscriptionsCard", () => {
     };
     renderWithStore(<SubscriptionsCard />, { state });
     const rows = screen.getAllByRole("listitem");
-    expect(rows.map((row) => row.querySelector("[class*=name]")?.textContent)).toEqual(["Video", "Cloud", "Music"]);
+    expect(rows.map((row) => row.querySelector("[class*=title]")?.textContent)).toEqual(["Video", "Cloud", "Music"]);
     expect(rows[0]).toHaveTextContent("last charge");
     expect(rows[1]).toHaveTextContent("billed yearly");
     expect(rows[1]).toHaveTextContent("200 ₴");

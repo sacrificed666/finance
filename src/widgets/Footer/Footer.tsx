@@ -26,7 +26,7 @@ const Footer = () => {
           <span>
             {t("footer.prices")}:{" "}
             <ExternalLink href="https://www.coingecko.com" icon={false}>
-              CoinGecko
+              <span translate="no">CoinGecko</span>
             </ExternalLink>
           </span>
           <ExternalLink href={SITE.repository} icon={false}>

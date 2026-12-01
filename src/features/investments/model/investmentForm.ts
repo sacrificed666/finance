@@ -189,7 +189,7 @@ export const navWorth = (form: InvestmentForm, settings: Settings): number | nul
   return quantity * convert(form.nav, "UAH", form.currency, settings.rates);
 };
 
-export type InvestmentProblem =
+type InvestmentProblem =
   | "balance.inv.problem.name"
   | "balance.inv.problem.principal"
   | "balance.inv.problem.start"

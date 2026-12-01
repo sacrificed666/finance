@@ -9,8 +9,7 @@ import { useI18n } from "@/shared/i18n/useI18n";
 import { formatDateShort, formatMonth, monthOf } from "@/shared/lib/date";
 import { formatMoney } from "@/shared/lib/money";
 import IconDisc from "@/shared/ui/IconDisc/IconDisc";
-
-import styles from "./IncomeListCard.module.scss";
+import ItemRow from "@/shared/ui/ItemRow/ItemRow";
 
 interface IncomeRowProps {
   tx: Transaction;
@@ -45,31 +44,23 @@ const IncomeRow = ({ tx, onEdit }: IncomeRowProps) => {
   else if (entry) title = category(entry);
 
   return (
-    <li>
-      <button type="button" onClick={() => onEdit(tx)} className={styles.row}>
+    <ItemRow
+      onPress={() => onEdit(tx)}
+      mark={
         <IconDisc colorSlot={entry?.colorSlot} size="lg">
           {entry?.icon ?? "💰"}
         </IconDisc>
-        <span className={styles.body}>
-          <span className={styles.title}>{title}</span>
-          <span className={styles.details}>
-            {details.length > 0 ? details.join(" · ") : formatMonth(monthOf(tx.date))}
-          </span>
-        </span>
-        <span className={styles.end}>
-          <span className={styles.amount}>{formatMoney(tx.amount, tx.currency, { sign: true })}</span>
-          <span className={styles.day}>
-            {tx.currency !== base && (
-              <span className={styles.converted}>
-                ≈ {formatMoney(incomeInBase(state, tx), base, { compact: true })}
-                {" · "}
-              </span>
-            )}
-            {formatDateShort(tx.date)}
-          </span>
-        </span>
-      </button>
-    </li>
+      }
+      title={title}
+      meta={details.length > 0 ? details.join(" · ") : formatMonth(monthOf(tx.date))}
+      value={formatMoney(tx.amount, tx.currency, { sign: true })}
+      tone="income"
+      sub={
+        tx.currency === base
+          ? formatDateShort(tx.date)
+          : `≈ ${formatMoney(incomeInBase(state, tx), base, { compact: true })} · ${formatDateShort(tx.date)}`
+      }
+    />
   );
 };
 

@@ -6,7 +6,7 @@ import { cx } from "@/shared/lib/cx";
 
 import styles from "./Button.module.scss";
 
-export type ButtonVariant = "primary" | "ghost" | "danger" | "plain";
+type ButtonVariant = "primary" | "ghost" | "danger" | "plain";
 
 export type ButtonSize = "sm" | "md";
 

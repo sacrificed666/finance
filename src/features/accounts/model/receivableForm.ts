@@ -33,7 +33,7 @@ export const receivableFigures = (form: ReceivableForm) => ({
   repaid: form.repaid.trim() === "" ? 0 : parseAmount(form.repaid),
 });
 
-export type ReceivableProblem =
+type ReceivableProblem =
   | "receivables.problem.name"
   | "receivables.problem.amount"
   | "receivables.problem.repaid"

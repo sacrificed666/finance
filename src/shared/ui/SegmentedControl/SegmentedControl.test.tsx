@@ -30,7 +30,7 @@ describe("SegmentedControl", () => {
         className="extra"
       />,
     );
-    expect(container.querySelector<HTMLElement>("span[aria-hidden]")?.style.left).toContain("0.666");
+    expect(container.querySelector<HTMLElement>("span[aria-hidden]")?.style.left).toMatch(/66\.66|0\.666/u);
     expect(container.firstElementChild).toHaveClass("extra");
   });
 
@@ -49,6 +49,6 @@ describe("SegmentedControl", () => {
     const { container } = render(
       <SegmentedControl options={OPTIONS} value="other" onChange={vi.fn<(value: string) => void>()} />,
     );
-    expect(container.querySelector<HTMLElement>("span[aria-hidden]")?.style.left).toContain("0 *");
+    expect(container.querySelector<HTMLElement>("span[aria-hidden]")?.style.left).toMatch(/0 \*|calc\(0%/u);
   });
 });

@@ -19,7 +19,8 @@ describe("GoalSheet", () => {
   it("adds a goal with money put aside and an account that counts", async () => {
     const onClose = vi.fn<() => void>();
     const { user, probe } = renderWithStore(<GoalSheet target="new" onClose={onClose} />, { state });
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    await user.click(screen.getByRole("button", { name: "Save" }));
+    expect(onClose).not.toHaveBeenCalled();
     await user.type(screen.getByRole("textbox", { name: /Already put aside/u }), "1000");
     await user.type(screen.getByRole("textbox", { name: /What for/u }), "Trip");
     await user.type(screen.getByRole("textbox", { name: /How much you need/u }), "40000");

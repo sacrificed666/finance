@@ -42,7 +42,7 @@ describe("TransactionsPage", () => {
     await user.click(screen.getByRole("button", { name: /^Housing:/u }));
     expect(rows()).toEqual([expect.stringContaining("9,000")]);
     expect(screen.getByRole("button", { name: "Filters 1" })).toBeInTheDocument();
-    expect(screen.getByText("October 2026 · In the ledger: Housing")).toBeInTheDocument();
+    expect(screen.getByText("In the ledger: Housing")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /^Housing:/u }));
     expect(rows()).toHaveLength(2);
   });

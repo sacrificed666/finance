@@ -18,6 +18,7 @@
   overflow: hidden;
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.75rem 0.75rem 3rem;
 
   // The last one fills what its row leaves, so no row ends in a gap
@@ -49,7 +50,7 @@
 }
 
 .note {
-  font-size: 11px;
+  font-size: var(--text-3xs);
   color: var(--color-text-tertiary);
 }
 

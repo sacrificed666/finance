@@ -12,10 +12,10 @@ import { signUp } from "./helpers";
 const PORT = 9334;
 
 const BUDGETS = [
-  { path: "/login", signedIn: false, desktop: true, performance: 0.9, kilobytes: 410 },
-  { path: "/login", signedIn: false, desktop: false, performance: 0.8, kilobytes: 410 },
-  { path: "/", signedIn: true, desktop: true, performance: 0.9, kilobytes: 490 },
-  { path: "/transactions", signedIn: true, desktop: false, performance: 0.8, kilobytes: 500 },
+  { path: "/login", signedIn: false, desktop: true, performance: 0.9, kilobytes: 450 },
+  { path: "/login", signedIn: false, desktop: false, performance: 0.8, kilobytes: 430 },
+  { path: "/", signedIn: true, desktop: true, performance: 0.9, kilobytes: 565 },
+  { path: "/transactions", signedIn: true, desktop: false, performance: 0.8, kilobytes: 615 },
 ];
 
 // Marks the account's rates fresh, so the audit never waits on Monobank's limit

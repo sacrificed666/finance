@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 
 import { cx } from "@/shared/lib/cx";
 
@@ -22,6 +22,37 @@ interface SegmentedControlProps<T extends string> {
   className?: string;
 }
 
+// Equal segments while every word fits; else each as wide as its word
+const useTightTrack = (index: number) => {
+  const track = useRef<HTMLDivElement>(null);
+  const thumb = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const element = track.current;
+    if (!element || typeof ResizeObserver !== "function") return;
+    // Tries equal segments, sizes them by their words if one is cut, sets the thumb
+    const fit = () => {
+      delete element.dataset.tight;
+      const texts = [...element.querySelectorAll<HTMLElement>(`.${styles.text}`)];
+      if (texts.some((text) => text.scrollWidth > text.clientWidth + 1)) element.dataset.tight = "";
+      const chosen = element.querySelectorAll<HTMLElement>("label")[index];
+      if (!thumb.current || !chosen || chosen.offsetWidth === 0) return;
+      thumb.current.style.left = `${String(chosen.offsetLeft)}px`;
+      thumb.current.style.width = `${String(chosen.offsetWidth)}px`;
+    };
+    const sizes = new ResizeObserver(fit);
+    sizes.observe(element);
+    const words = new MutationObserver(fit);
+    words.observe(element, { subtree: true, characterData: true, childList: true });
+    fit();
+    if ("fonts" in document) void document.fonts.ready.then(fit);
+    return () => {
+      sizes.disconnect();
+      words.disconnect();
+    };
+  }, [index]);
+  return { track, thumb };
+};
+
 // Equal segments, a sliding thumb: across a form, or fit to its words
 const SegmentedControl = <T extends string>({
   options,
@@ -37,16 +68,15 @@ const SegmentedControl = <T extends string>({
     0,
     options.findIndex((option) => option.value === value),
   );
+  const { track, thumb } = useTightTrack(index);
   const pad = size === "sm" ? "0.1875rem" : "0.25rem";
   const count = String(options.length);
   return (
     <fieldset className={cx(styles.group, className)}>
       {label && <legend className={styles.hidden}>{label}</legend>}
-      <div
-        style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
-        className={cx(styles.track, styles[size], fit && styles.fit)}
-      >
+      <div ref={track} style={{ "--count": count }} className={cx(styles.track, styles[size], fit && styles.fit)}>
         <span
+          ref={thumb}
           aria-hidden
           className={styles.thumb}
           style={{

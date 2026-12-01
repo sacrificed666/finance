@@ -4,10 +4,6 @@
   margin-bottom: 0.75rem;
 }
 
-.rows {
-  @include rows;
-}
-
 .quiet {
   @include caption;
 }

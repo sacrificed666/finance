@@ -55,6 +55,7 @@ const ReconcileSheet = ({ accountId, amount: bankAmount, onClose }: ReconcileShe
       onClose={onClose}
       onSubmit={submit}
       problem={problem && t(problem)}
+      eager
       title={t("balance.move.title", { name: account?.name ?? "" })}
       footer={
         <>

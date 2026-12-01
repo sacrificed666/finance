@@ -3,7 +3,7 @@ import { signIn } from "next-auth/react";
 
 import { isRecord, readString } from "@/shared/lib/guards";
 
-export type PasswordSignIn = "ok" | "two_factor" | "two_factor_wrong" | "failed";
+type PasswordSignIn = "ok" | "two_factor" | "two_factor_wrong" | "failed";
 
 // Creates an account; the server's reason when it refuses, or null
 export const registerAccount = async (fields: {

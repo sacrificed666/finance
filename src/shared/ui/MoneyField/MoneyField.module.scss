@@ -16,20 +16,15 @@
   flex: none;
 }
 
-// The large amount: a tile with its name and the signs on top, the figure big under them
+// The large amount: its name and signs on top, the big figure under them
 .hero {
-  @include glass-well;
+  @include field-well("input");
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 0.375rem;
-  border-radius: var(--radius-in-card);
+  border-radius: var(--radius-in);
   padding: 0.875rem 1rem 1rem;
-  transition: box-shadow var(--duration-fast) ease;
-
-  &:focus-within {
-    box-shadow: 0 0 0 3px var(--color-accent-soft);
-  }
 }
 
 .heroHead {
@@ -83,6 +78,6 @@
 .sum {
   @include tnum;
   @include text-sm;
-  font-weight: 650;
+  font-weight: 700;
   color: var(--color-text-secondary);
 }

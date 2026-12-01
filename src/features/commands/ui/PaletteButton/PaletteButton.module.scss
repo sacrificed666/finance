@@ -10,10 +10,10 @@
   gap: 0.625rem;
   border-radius: var(--radius-full);
   padding: 0.375rem 0.375rem 0.375rem 0.875rem;
-  font-size: 0.9375rem;
+  font-size: var(--text-md);
   text-align: left;
   color: var(--color-text-tertiary);
-  transition: color var(--duration-fast) ease;
+  cursor: pointer;
 
   @include hover {
     color: var(--color-text-secondary);
@@ -26,13 +26,19 @@
   flex: 1;
 }
 
+// The keys that open it, on a raised capsule at the end
 .shortcut {
+  display: grid;
   flex-shrink: 0;
+  place-items: center;
+  min-inline-size: 1.75rem;
+  block-size: 1.75rem;
   border-radius: var(--radius-full);
-  background-color: var(--color-fill-strong);
-  padding: 0.125rem 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 650;
+  background-color: var(--color-raised);
+  box-shadow: var(--edge);
+  padding-inline: 0.5rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
   font-family: inherit;
   color: var(--color-text-secondary);
 }

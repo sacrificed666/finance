@@ -53,7 +53,7 @@ describe("ReportsPage", () => {
     expect(screen.getByText("Compared with September 2026 up to the same day")).toBeInTheDocument();
     expect(screen.getByText("Big shop")).toBeInTheDocument();
     expect(screen.getByText("#home")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Next month" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Next period" })).toBeDisabled();
   });
 
   it("opens at a month a link names, but never after this one", () => {
@@ -72,7 +72,7 @@ describe("ReportsPage", () => {
 
   it("steps back a period and switches to the year with its review", async () => {
     const { user } = renderWithStore(<ReportsPage />, { state });
-    await user.click(screen.getByRole("button", { name: "Previous month" }));
+    await user.click(screen.getByRole("button", { name: "Previous period" }));
     expect(screen.getByText("Compared with August 2026")).toBeInTheDocument();
     await user.click(screen.getByRole("radio", { name: "Year" }));
     expect(screen.getByText("Year in review")).toBeInTheDocument();
@@ -84,7 +84,7 @@ describe("ReportsPage", () => {
     expect(screen.getByText("Compared with October 2025 up to the same day")).toBeInTheDocument();
     await user.click(screen.getByRole("radio", { name: "Period before" }));
     await user.click(screen.getByRole("radio", { name: "Range" }));
-    expect(screen.queryByRole("button", { name: "Previous month" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Previous period" })).not.toBeInTheDocument();
     await chooseValue(user, screen.getByRole("combobox", { name: "From: month" }), "8");
     expect(screen.getByText("Compared with May - Jul 2026 up to the same day")).toBeInTheDocument();
     expect(window.location.search).toBe("?period=custom&from=2026-08&to=2026-10");
@@ -100,7 +100,7 @@ describe("ReportsPage", () => {
 
   it("downloads the report as a spreadsheet", async () => {
     const { user } = renderWithStore(<ReportsPage />, { state });
-    await user.click(screen.getByRole("button", { name: "CSV" }));
+    await user.click(screen.getByRole("button", { name: "Download as CSV", hidden: true }));
     expect(download).toHaveBeenCalledWith(
       "report-2026-10.csv",
       expect.stringContaining("Food"),

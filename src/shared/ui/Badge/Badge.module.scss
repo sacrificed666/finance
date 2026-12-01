@@ -1,30 +1,31 @@
+@use "@/shared/styles/mixins" as *;
+
+// A small capsule of colour with words: a soft tint and a fine edge of it
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  border-radius: var(--radius-full);
-  padding: 0.125rem 0.5rem;
-  font-size: 11px;
-  font-weight: 600;
+  @include chip(accent);
 }
 
 .neutral {
-  background-color: var(--color-fill-strong);
+  background-color: var(--color-fill);
+  box-shadow: var(--edge);
   color: var(--color-text-secondary);
 }
 
 .income {
-  background-color: color-mix(in oklab, var(--color-income) 12%, transparent);
+  background-color: var(--color-positive-soft);
+  box-shadow: inset 0 0 0 1px rgb(var(--rgb-positive) / 0.22);
   color: var(--color-income);
 }
 
 .expense {
-  background-color: color-mix(in oklab, var(--color-expense) 12%, transparent);
+  background-color: var(--color-negative-soft);
+  box-shadow: inset 0 0 0 1px rgb(var(--rgb-negative) / 0.22);
   color: var(--color-expense);
 }
 
 .warning {
-  background-color: color-mix(in oklab, var(--color-warning) 15%, transparent);
+  background-color: var(--color-warning-soft);
+  box-shadow: inset 0 0 0 1px rgb(var(--rgb-warning) / 0.24);
   color: var(--color-warning);
 }
 

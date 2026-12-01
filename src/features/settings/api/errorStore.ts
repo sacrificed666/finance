@@ -1,7 +1,7 @@
 import "server-only";
 import { ensureSchema, getPool } from "@/shared/api/db";
 
-export interface StoredError {
+interface StoredError {
   at: string;
   route: string;
   message: string;

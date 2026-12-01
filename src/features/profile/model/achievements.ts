@@ -32,9 +32,9 @@ export const ACHIEVEMENT_GROUPS: AchievementGroup[] = [
   "mastery",
 ];
 
-export const TIER_XP: Record<Tier, number> = { bronze: 50, silver: 150, gold: 400, platinum: 1000 };
+const TIER_XP: Record<Tier, number> = { bronze: 50, silver: 150, gold: 400, platinum: 1000 };
 
-export interface AchievementDef {
+interface AchievementDef {
   id: string;
   icon: string;
   tier: Tier;
@@ -128,7 +128,7 @@ const DEFS: Array<[id: string, icon: string, tier: Tier, group: AchievementGroup
   ["health-90", "💖", "platinum", "mastery"],
 ];
 
-export const ACHIEVEMENTS: AchievementDef[] = DEFS.map(([id, icon, tier, group]) => ({
+const ACHIEVEMENTS: AchievementDef[] = DEFS.map(([id, icon, tier, group]) => ({
   id,
   icon,
   tier,
@@ -638,7 +638,7 @@ export const achievements = (facts: FinanceFacts, healthScore: number): Achievem
   });
 };
 
-export interface XpBreakdown {
+interface XpBreakdown {
   tracking: number;
   consistency: number;
   results: number;
@@ -688,7 +688,7 @@ export const experience = (state: AppState, facts: FinanceFacts, list: Achieveme
   };
 };
 
-export interface LevelInfo {
+interface LevelInfo {
   xp: number;
   level: number;
   floor: number;

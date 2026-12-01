@@ -1,4 +1,4 @@
-export interface TreemapCell<T> {
+interface TreemapCell<T> {
   item: T;
   x: number;
   y: number;

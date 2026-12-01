@@ -3,8 +3,10 @@
 import { useState } from "react";
 
 import { parseAmount } from "@/shared/lib/money";
-import Field from "@/shared/ui/Field/Field";
+import SettingRow from "@/shared/ui/SettingRow/SettingRow";
 import TextInput from "@/shared/ui/TextInput/TextInput";
+
+import styles from "./RatesCard.module.scss";
 
 interface NumericSettingProps {
   label: string;
@@ -15,7 +17,7 @@ interface NumericSettingProps {
   onCommit: (value: number) => void;
 }
 
-// A number kept on leaving the field or Enter; Escape undoes the typing
+// A number in a settings row, kept on Enter or blur; Escape undoes it
 const NumericSetting = ({ label, hint, prefix, value, isValid, onCommit }: NumericSettingProps) => {
   const [draft, setDraft] = useState<string | null>(null);
 
@@ -28,8 +30,10 @@ const NumericSetting = ({ label, hint, prefix, value, isValid, onCommit }: Numer
   };
 
   return (
-    <Field label={label} hint={hint}>
+    <SettingRow label={label} hint={hint}>
       <TextInput
+        className={styles.input}
+        aria-label={label}
         inputMode="decimal"
         prefix={prefix}
         value={draft ?? String(value)}
@@ -40,7 +44,7 @@ const NumericSetting = ({ label, hint, prefix, value, isValid, onCommit }: Numer
           if (event.key === "Escape") setDraft(null);
         }}
       />
-    </Field>
+    </SettingRow>
   );
 };
 

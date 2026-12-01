@@ -21,16 +21,25 @@
   min-width: 0;
   align-items: center;
   gap: 0.75rem;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-tile);
   padding: 0.875rem 1rem;
+
+  // An insight that matters wears its colour: a tinted glass, lit and edged in it
+  &:has(> .bad) {
+    @include tone(negative);
+  }
+
+  &:has(> .warn) {
+    @include tone(warning);
+  }
+
+  &:has(> .good) {
+    @include tone(positive);
+  }
 }
 
 .link {
-  @include glass-hover;
-
-  @include hover {
-    background-color: color-mix(in oklab, var(--glass-tint-content), var(--color-text) 4%);
-  }
+  color: inherit;
 }
 
 // A round mark in the colour of how much the insight matters
@@ -71,7 +80,7 @@
 .title {
   @include clamp(2);
   @include text-sm;
-  font-weight: 650;
+  font-weight: 700;
   color: var(--color-text);
 }
 

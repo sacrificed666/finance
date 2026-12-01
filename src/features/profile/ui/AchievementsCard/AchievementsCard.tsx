@@ -62,7 +62,7 @@ const AchievementsCard = ({ achievements }: AchievementsCardProps) => {
   return (
     <Card
       title={t("profile.ach.title")}
-      subtitle={t("profile.ach.count", { n: unlocked.length, total: achievements.length })}
+      note={t("profile.ach.count", { n: unlocked.length, total: achievements.length })}
       icon="trophy"
     >
       <div className={styles.tiers}>

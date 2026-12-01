@@ -1,0 +1,20 @@
+@use "@/shared/styles/mixins" as *;
+
+// The capsule behind the items of its group, which lays it out
+.pill {
+  position: absolute;
+  inset: var(--glide-top, 0) var(--glide-right, 0) var(--glide-bottom, 0) var(--glide-left, 0);
+  z-index: -1;
+  border-radius: var(--radius-full);
+  opacity: 0;
+  pointer-events: none;
+  transition-property: top, right, bottom, left, opacity;
+  transition-duration: 0.42s, 0.42s, 0.42s, 0.42s, var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+  // The edges ahead move first, the edges behind follow a step later
+  transition-delay: var(--glide-start, 0s), var(--glide-end, 0s), var(--glide-end, 0s), var(--glide-start, 0s), 0s;
+
+  &[data-placed] {
+    opacity: 1;
+  }
+}

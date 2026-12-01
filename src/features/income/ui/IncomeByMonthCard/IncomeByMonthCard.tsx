@@ -18,7 +18,6 @@ const IncomeByMonthCard = () => {
   const [months, setMonths] = useState(12);
   const { settings } = state;
   const hasIncome = state.transactions.some((tx) => tx.type === "income");
-  const hasTax = state.transactions.some((tx) => tx.type === "income" && tx.tax);
   if (!hasIncome) return null;
   const month = currentMonth();
   const span = chartSpan(historyMonths(state.transactions, month, "income"), months);
@@ -30,7 +29,6 @@ const IncomeByMonthCard = () => {
   return (
     <Card
       title={t("income.byMonth")}
-      subtitle={hasTax ? t("income.byMonth.taxSubtitle") : t("income.byMonth.subtitle")}
       icon="chart"
       action={span.periods.length > 1 && <PeriodTabs value={span.value} onChange={setMonths} options={span.periods} />}
     >

@@ -2,9 +2,11 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 
+import GlidePill from "../GlidePill/GlidePill";
+
 import styles from "./SectionNav.module.scss";
 
-export interface Section {
+interface Section {
   id: string;
   label: string;
 }
@@ -52,6 +54,7 @@ const SectionNav = ({ label, sections }: SectionNavProps) => {
   return (
     <nav aria-label={label} className={styles.nav}>
       <ul className={styles.list}>
+        <GlidePill group="sections" as="li" className={styles.glide} />
         {sections.map((section) => (
           <li key={section.id}>
             <a

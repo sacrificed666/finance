@@ -28,7 +28,7 @@ const WeekdaysCard = ({ today }: WeekdaysCardProps) => {
   // A date that falls on a weekday, Monday first, for its name
   const dateOf = (weekday: number) => addDays(today, weekday - todayWeekday(today));
   return (
-    <Card title={t("calendar.weekdays")} subtitle={t("calendar.weekdays.subtitle")} icon="calendar">
+    <Card title={t("calendar.weekdays")} icon="calendar">
       <p className={styles.peak}>
         {t("calendar.weekdays.most", {
           day: formatWeekdayLong(dateOf(peak.weekday)),

@@ -14,7 +14,7 @@ import ChartTooltipRow from "../ChartTooltipRow/ChartTooltipRow";
 
 import styles from "./StackedArea.module.scss";
 
-export interface AreaPoint {
+interface AreaPoint {
   label: string;
   a: number;
   b: number;
@@ -195,7 +195,7 @@ const StackedArea = ({
                   cy={y(hovered.a)}
                   r={4}
                   fill="var(--series-1)"
-                  stroke="var(--glass-tint-strong)"
+                  stroke="var(--color-surface)"
                   strokeWidth={2}
                 />
                 <circle
@@ -203,7 +203,7 @@ const StackedArea = ({
                   cy={y(hovered.a + hovered.b)}
                   r={4}
                   fill="var(--series-2)"
-                  stroke="var(--glass-tint-strong)"
+                  stroke="var(--color-surface)"
                   strokeWidth={2}
                 />
               </g>

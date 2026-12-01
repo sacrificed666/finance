@@ -8,6 +8,7 @@ import { nextHourLabel } from "@/shared/lib/date";
 import { CURRENCY_SYMBOL, FOREIGN_CURRENCIES, formatNumber } from "@/shared/lib/money";
 import Card from "@/shared/ui/Card/Card";
 import Icon from "@/shared/ui/Icon/Icon";
+import { SettingRows } from "@/shared/ui/SettingRow/SettingRow";
 
 import NumericSetting from "./NumericSetting";
 
@@ -20,8 +21,8 @@ const RatesCard = () => {
   const { t } = useI18n();
   const ratesOrigin = useRatesOrigin();
   return (
-    <Card id="rates" title={t("settings.rates.title")} subtitle={t("settings.rates.subtitle")} icon="exchange">
-      <div className={styles.fields}>
+    <Card id="rates" title={t("settings.rates.title")} icon="exchange">
+      <SettingRows>
         {FOREIGN_CURRENCIES.map((currency) => {
           const meta = settings.ratesMeta?.[currency];
           return (
@@ -43,7 +44,7 @@ const RatesCard = () => {
             />
           );
         })}
-      </div>
+      </SettingRows>
       <div className={styles.origin}>
         <Icon name="refresh" size={14} className={styles.icon} />
         <p>

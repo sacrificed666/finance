@@ -80,7 +80,7 @@ const QuarterlyTaxCard = () => {
   const figures = taxYearValues(year);
 
   return (
-    <Card title={t("taxcal.quarterly")} subtitle={t("taxcal.quarterly.subtitle", { year })} icon="calendar">
+    <Card title={t("taxcal.quarterly")} note={t("taxcal.quarterly.subtitle", { year })} icon="calendar">
       <div className={styles.scroll}>
         <table className={styles.table}>
           <thead>

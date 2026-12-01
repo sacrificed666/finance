@@ -20,7 +20,7 @@ interface StoredPasskey {
   lastUsedAt?: string;
 }
 
-export interface PasskeySummary {
+interface PasskeySummary {
   id: string;
   name: string;
   createdAt: string;

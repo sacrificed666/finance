@@ -30,6 +30,8 @@ describe("RecurringSheet", () => {
   it("adds a rule and posts its months", async () => {
     const onClose = vi.fn<() => void>();
     const { user, probe } = renderWithStore(<RecurringSheet target="new" onClose={onClose} />);
+    expect(screen.queryByText("Enter an amount greater than zero.")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Save" }));
     expect(screen.getByText("Enter an amount greater than zero.")).toBeInTheDocument();
     await user.type(screen.getByPlaceholderText("0"), "900");
     await user.click(screen.getByRole("button", { name: "Save" }));

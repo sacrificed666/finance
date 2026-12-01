@@ -5,14 +5,14 @@ import { CURRENCY_SLOT } from "@/shared/lib/money";
 
 export type AllocationBy = "kind" | "currency";
 
-export interface AllocationPart {
+interface AllocationPart {
   id: string;
   icon?: string;
   slot: number;
   base: number;
 }
 
-export interface AllocationMonth {
+interface AllocationMonth {
   month: string;
   total: number;
   parts: AllocationPart[];

@@ -12,6 +12,7 @@ import { downloadFile } from "@/shared/lib/download";
 import Button from "@/shared/ui/Button/Button";
 import Card from "@/shared/ui/Card/Card";
 import ConfirmDialog from "@/shared/ui/ConfirmDialog/ConfirmDialog";
+import { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 
 import DataRow from "./DataRow";
 
@@ -64,14 +65,8 @@ const DataCard = () => {
   };
 
   return (
-    <Card
-      id="data"
-      title={t("settings.data.title")}
-      subtitle={t("settings.data.subtitle")}
-      icon="database"
-      footer={t("settings.data.note")}
-    >
-      <div className={styles.rows}>
+    <Card id="data" title={t("settings.data.title")} icon="database" footer={t("settings.data.note")}>
+      <ItemList tiles>
         <DataRow
           icon="arrowDown"
           title={t("settings.data.export")}
@@ -106,7 +101,7 @@ const DataCard = () => {
             </Button>
           }
         />
-      </div>
+      </ItemList>
       {error && <p className={styles.error}>{error}</p>}
       {summary && <p className={styles.summary}>{summary}</p>}
       <input

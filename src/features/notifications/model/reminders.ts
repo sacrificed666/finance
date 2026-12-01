@@ -9,9 +9,9 @@ import { addDays, formatMonth } from "@/shared/lib/date";
 import type { Currency } from "@/shared/lib/money";
 import { formatMoney } from "@/shared/lib/money";
 
-export type ReminderKind = "payment" | "income" | "tax" | "receivable" | "grace";
+type ReminderKind = "payment" | "income" | "tax" | "receivable" | "grace";
 
-export interface Reminder {
+interface Reminder {
   kind: ReminderKind;
   date: string;
   subject: string;

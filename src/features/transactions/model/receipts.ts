@@ -3,7 +3,7 @@ const MAX_SIDE = 1600;
 // Bytes turned into text in one go, small enough for the argument limit
 const CHUNK = 0x8000;
 
-export interface ShrunkPhoto {
+interface ShrunkPhoto {
   mime: string;
   data: string;
 }

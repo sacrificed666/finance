@@ -62,7 +62,7 @@ describe("LedgerCard", () => {
 
   it("lists the month by day, newest first, with the net of days with several entries and the planned marked", () => {
     renderWithStore(card(), { state });
-    expect(screen.getByText("4 entries in October 2026")).toBeInTheDocument();
+    expect(screen.getByText(/^4 entries ·/u)).toBeInTheDocument();
     const days = screen.getAllByRole("heading", { level: 3 });
     expect(days.map((day) => day.textContent)).toEqual([
       expect.stringContaining("planned"),
@@ -75,7 +75,7 @@ describe("LedgerCard", () => {
   it("shows the expenses until another kind is chosen, and keeps the choice", async () => {
     localStorage.clear();
     const { user } = renderWithStore(card(), { state });
-    expect(screen.getByText("3 entries in October 2026")).toBeInTheDocument();
+    expect(screen.getByText(/^3 entries ·/u)).toBeInTheDocument();
     expect(names().some((name) => name.includes("40,000"))).toBe(false);
     await user.click(screen.getByRole("radio", { name: "In" }));
     expect(names()).toEqual([expect.stringMatching(/40,000/u)]);
@@ -89,9 +89,9 @@ describe("LedgerCard", () => {
   it("finds entries by their note and resets the search", async () => {
     const { user } = renderWithStore(card(), { state });
     await user.type(screen.getByPlaceholderText("Search notes, categories, accounts…"), "milk");
-    expect(screen.getByText("1 match in October 2026")).toBeInTheDocument();
+    expect(screen.getByText(/^1 entry ·/u)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Reset filters" }));
-    expect(screen.getByText("4 entries in October 2026")).toBeInTheDocument();
+    expect(screen.getByText(/^4 entries ·/u)).toBeInTheDocument();
   });
 
   it("keeps a search under a name and brings it back in one tap", async () => {
@@ -116,7 +116,7 @@ describe("LedgerCard", () => {
     };
     const { user, probe } = renderWithStore(card(), { state: withBank });
     await user.click(screen.getByRole("button", { name: /To review/u }));
-    expect(screen.getByText(/^1 match/u)).toBeInTheDocument();
+    expect(screen.getByText(/^1 entry ·/u)).toBeInTheDocument();
     expect(screen.getByText("New")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Confirm 1 entry" }));
     expect(probe.state.transactions.find((tx) => tx.id === "bank")).not.toHaveProperty("unreviewed");
@@ -197,7 +197,7 @@ describe("LedgerCard", () => {
     const { user } = renderWithStore(card(), { state });
     await user.click(screen.getByRole("radio", { name: "All time" }));
     await user.type(screen.getByPlaceholderText("Search notes, categories, accounts…"), "card");
-    expect(screen.getByText("1 match across every month")).toBeInTheDocument();
+    expect(screen.getByText(/^1 entry ·/u)).toBeInTheDocument();
     await user.type(screen.getByPlaceholderText("Search notes, categories, accounts…"), "zzz");
     expect(screen.getByText("Nothing in the whole ledger matches that.")).toBeInTheDocument();
   });

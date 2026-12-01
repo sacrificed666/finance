@@ -108,7 +108,7 @@ export const knownTags = (state: AppState): string[] => {
   return [...counts.entries()].toSorted((a, b) => b[1] - a[1]).map(([tag]) => tag);
 };
 
-export interface EntryProblem {
+interface EntryProblem {
   key:
     | "problem.amount"
     | "tx.split.problem"

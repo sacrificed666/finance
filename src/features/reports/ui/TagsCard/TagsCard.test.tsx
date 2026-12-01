@@ -15,7 +15,6 @@ describe("TagsCard", () => {
             ["home", 900],
           ])
         }
-        period="October"
         currency="UAH"
       />,
     );

@@ -1,7 +1,5 @@
 "use client";
 
-import type { ReactNode } from "react";
-
 import { useStore } from "@/app/hooks";
 import { goalsSummary, type GoalProgress } from "@/features/accounts/model/goals";
 import { accountColorSlot } from "@/features/accounts/model/kinds";
@@ -9,11 +7,11 @@ import AccountMark from "@/features/accounts/ui/AccountMark/AccountMark";
 import type { Goal } from "@/features/data/model/types";
 import { useI18n } from "@/shared/i18n/useI18n";
 import { formatDate, todayISO } from "@/shared/lib/date";
-import { formatMoney } from "@/shared/lib/money";
+import { formatMoney, formatPercent } from "@/shared/lib/money";
 import AddButton from "@/shared/ui/AddButton/AddButton";
 import Card from "@/shared/ui/Card/Card";
 import IconDisc from "@/shared/ui/IconDisc/IconDisc";
-import ProgressMeter from "@/shared/ui/ProgressMeter/ProgressMeter";
+import ItemRow, { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 
 import styles from "./GoalsCard.module.scss";
 
@@ -46,66 +44,50 @@ const GoalsCard = ({ onAdd, onEdit }: GoalsCardProps) => {
     </p>
   );
 
-  // One goal as a row; a goal of its own opens to be changed
+  // One goal as a row: what is saved of what, by when, the share and what is left
   const row = (item: GoalProgress) => {
-    const content: ReactNode = (
-      <>
-        <IconDisc colorSlot={item.account ? accountColorSlot(item.account.kind) : GOAL_SLOT} size="md">
-          {item.account ? <AccountMark account={item.account} /> : item.goal?.icon}
-        </IconDisc>
-        <span className={styles.body}>
-          <span className={styles.head}>
-            <span className={styles.name}>{item.name}</span>
-            <span className={styles.share}>
-              {item.progress >= 1
-                ? t("balance.goal.reached")
-                : t("balance.goal.toGo", {
-                    amount: formatMoney(item.target - item.have, item.currency, { compact: true }),
-                  })}
-            </span>
-          </span>
-          <span className={styles.meter}>
-            <ProgressMeter
-              value={Math.min(item.have, item.target)}
-              max={item.target}
-              label={t("balance.goal.label", { name: item.name })}
-            />
-          </span>
-          <span className={styles.amounts}>
-            {formatMoney(item.have, item.currency)} / {formatMoney(item.target, item.currency)}
-            {item.deadline ? ` · ${t("balance.goal.by", { date: formatDate(item.deadline) })}` : ""}
-          </span>
-        </span>
-      </>
-    );
     const own = item.goal;
+    const saved = `${formatMoney(item.have, item.currency, { compact: true })} / ${formatMoney(item.target, item.currency, { compact: true })}`;
     return (
-      <li key={item.key}>
-        {own ? (
-          <button type="button" onClick={() => onEdit(own)} className={styles.row}>
-            {content}
-          </button>
-        ) : (
-          <div className={styles.row}>{content}</div>
-        )}
-      </li>
+      <ItemRow
+        key={item.key}
+        onPress={own ? () => onEdit(own) : undefined}
+        mark={
+          <IconDisc colorSlot={item.account ? accountColorSlot(item.account.kind) : GOAL_SLOT} size="md">
+            {item.account ? <AccountMark account={item.account} /> : item.goal?.icon}
+          </IconDisc>
+        }
+        title={item.name}
+        meta={item.deadline ? `${saved} · ${t("balance.goal.by", { date: formatDate(item.deadline) })}` : saved}
+        value={formatPercent(Math.min(1, item.progress) * 100, 0)}
+        sub={
+          item.progress >= 1
+            ? t("balance.goal.reached")
+            : t("balance.goal.toGo", { amount: formatMoney(item.target - item.have, item.currency, { compact: true }) })
+        }
+        meter={{
+          value: Math.min(item.have, item.target),
+          max: item.target,
+          label: t("balance.goal.label", { name: item.name }),
+        }}
+      />
     );
   };
 
   return (
     <Card
       title={t("balance.goals")}
-      subtitle={t("balance.goals.subtitle", { reached, total: goals.length })}
+      note={t("balance.goals.subtitle", { reached, total: goals.length })}
       icon="target"
       action={<AddButton size="sm" onClick={onAdd} label={t("common.add")} />}
     >
       {closest.length > 0 && (
         <div>
           {goals.length > 1 && <p className={styles.title}>{t("balance.goals.closest")}</p>}
-          <ul className={styles.rows}>{closest.map(row)}</ul>
+          <ItemList>{closest.map(row)}</ItemList>
         </div>
       )}
-      {done.length > 0 && <ul className={styles.rows}>{done.map(row)}</ul>}
+      {done.length > 0 && <ItemList>{done.map(row)}</ItemList>}
       {monthly}
     </Card>
   );

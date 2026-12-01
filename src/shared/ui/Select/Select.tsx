@@ -13,7 +13,7 @@ import OptionPicker, { type PickerGroup, type PickerItem } from "../OptionPicker
 import type { ControlSize } from "../TextInput/TextInput";
 
 // The choice as a native select's change event would carry it
-export interface SelectChange {
+interface SelectChange {
   target: { value: string };
 }
 

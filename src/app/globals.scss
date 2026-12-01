@@ -2,15 +2,30 @@
 @use "@/shared/styles/tokens";
 @use "@/shared/styles/preflight";
 
+// How far a block's rim has turned to its colour: a number, so it can ease
+@property --rim-tone {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+// The edges a scroller animates, registered so their lengths can change smoothly
+@property --edge-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --edge-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 // Shared and light tokens by default
 :root {
   @include tokens.shared;
   @include tokens.light;
-
-  // Cards breathe a little more from small tablets up
-  @include mixins.from(sm) {
-    --card-padding: 1rem;
-  }
 }
 
 // Dark tokens when picked in the settings
@@ -25,21 +40,37 @@
   }
 }
 
-// Solid panes for people who ask for less transparency
-@media (prefers-reduced-transparency: reduce) {
+// Firmer edges and plainer quiet text for people who ask for more contrast
+@media (prefers-contrast: more) {
   :root {
-    @include tokens.solid-light;
+    @include tokens.contrast-light;
   }
 
   [data-theme="dark"] {
-    @include tokens.solid-dark;
+    @include tokens.contrast-dark;
   }
 }
 
-// Solid dark panes for a dark system theme
-@media (prefers-reduced-transparency: reduce) and (prefers-color-scheme: dark) {
+// The same for the dark theme the system picks
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
   [data-theme="system"] {
-    @include tokens.solid-dark;
+    @include tokens.contrast-dark;
+  }
+}
+
+// Solid, unblurred surfaces for less transparency or more contrast, as on macOS
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root,
+  :root[data-theme] {
+    @include tokens.solid;
+  }
+
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 }
 
@@ -50,11 +81,13 @@
     min-height: 100%;
   }
 
-  // The page fills the screen and smooths its type
+  // The page fills the screen, smooths its type and keeps room for the thumb
   html {
     height: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: var(--color-scroll-thumb) transparent;
+    scrollbar-gutter: stable;
   }
 
   // A column the full height of the screen, wider content clipped
@@ -63,39 +96,42 @@
     min-height: 100svh;
     flex-direction: column;
     overflow-x: clip;
-    background-color: var(--color-backdrop);
+    background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
     letter-spacing: -0.011em;
+    // No word left alone on the last line of a block, anywhere
+    text-wrap: pretty;
     -webkit-font-smoothing: antialiased;
   }
 
   :root {
     accent-color: var(--color-accent);
-    --scroll-thumb: color-mix(in oklab, var(--color-text-tertiary) 55%, transparent);
-    --scroll-thumb-hover: var(--color-text-tertiary);
   }
 
-  // One focus ring for links, buttons and other keyboard stops
-  a:focus-visible,
-  button:focus-visible,
-  [role="radio"]:focus-visible,
-  [role="switch"]:focus-visible,
-  summary:focus-visible,
-  [tabindex]:not([tabindex="-1"]):focus-visible {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  // One focus ring for every keyboard stop; it settles in from a little further out
+  :focus-visible {
     outline: 2px solid var(--color-focus);
     outline-offset: 2px;
+    animation: focus-ring var(--duration-base) var(--ease-out);
   }
 
-  // Fields draw their own focus
+  // Fields draw their own focus on their well
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
     outline: none;
+    animation: none;
   }
 
   ::selection {
-    background: var(--color-accent-soft);
+    background: var(--color-accent-tint);
     color: var(--color-text);
   }
 
@@ -125,7 +161,7 @@
   input:-webkit-autofill:hover,
   input:-webkit-autofill:focus {
     -webkit-text-fill-color: var(--color-text);
-    -webkit-box-shadow: 0 0 0 1000px color-mix(in oklab, var(--color-fill), var(--color-backdrop)) inset;
+    -webkit-box-shadow: 0 0 0 1000px color-mix(in oklab, var(--color-fill), var(--color-bg)) inset;
     caret-color: var(--color-text);
     transition: background-color 100000s ease-in-out 0s;
   }
@@ -163,85 +199,111 @@
     }
   }
 
-  // Thin scrollbars in the ink colour
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: var(--scroll-thumb) transparent;
-  }
-
-  ::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--scroll-thumb);
-    border-radius: var(--radius-full);
-    border: 4px solid transparent;
-    background-clip: padding-box;
-
-    &:hover {
-      background: var(--scroll-thumb-hover);
-      background-clip: padding-box;
+  // Search fields without the browser's own capsule, magnifier and cross
+  input[type="search"] {
+    &::-webkit-search-decoration,
+    &::-webkit-search-cancel-button {
+      appearance: none;
     }
   }
 
-  ::-webkit-scrollbar-corner {
-    background: transparent;
+  // Thin quiet scrollbars everywhere
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scroll-thumb) transparent;
+  }
+
+  // No grey flash under a finger: every control has its own pressed and hover states
+  a,
+  button,
+  label,
+  summary,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
   }
 
   option {
-    background-color: var(--glass-tint-strong);
+    background-color: var(--color-surface);
     color: var(--color-text);
+  }
+
+  // A dialog or a menu is glass of its own, wherever on the page it was opened from
+  dialog,
+  [popover] {
+    @include mixins.veil-controls;
   }
 }
 
-// Navigation: the old page fades quickly, the new one settles in a moment later
+// The ring settles in from a little further out instead of snapping on
+@keyframes focus-ring {
+  from {
+    outline-color: transparent;
+    outline-offset: var(--focus-from, 7px);
+  }
+}
+
+// Focus and jumps stop clear of the floating tab bar on phones and tablets
+html {
+  scroll-padding-block-end: calc(6.5rem + env(safe-area-inset-bottom));
+
+  @include mixins.with-panel {
+    scroll-padding-block-end: 1rem;
+  }
+}
+
+// The page holds still behind a dialog; the dialog scrolls on its own
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
+// What a details holds fades in as it opens, without unfolding its height
+details[open] > :not(summary) {
+  animation: details-in var(--duration-base) var(--ease-out) backwards;
+}
+
+@keyframes details-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+}
+
+// A deleted row flushes red, slides aside and the rows below close up
+:is(li, tr, [data-row])[data-leaving] {
+  overflow: clip;
+  pointer-events: none;
+  animation: row-leave 0.5s var(--ease-out) forwards;
+}
+
+@keyframes row-leave {
+  25% {
+    background-color: rgb(var(--rgb-negative) / 0.12);
+  }
+
+  60% {
+    opacity: 0;
+    translate: 1.5rem 0;
+    margin-block-end: 0;
+  }
+
+  100% {
+    opacity: 0;
+    translate: 1.5rem 0;
+    margin-block-end: calc(-1 * var(--leave-h, 0px));
+  }
+}
+
+// A new theme spreads as a circle from the picker; neither picture fades
 ::view-transition {
   pointer-events: none;
 }
 
-::view-transition-old(.page-out) {
-  animation: vt-fade-out 140ms cubic-bezier(0.4, 0, 1, 1) both;
-}
-
-::view-transition-new(.page-in) {
-  animation: vt-settle-in 320ms var(--ease-out) 70ms both;
-}
-
-// The pill of the open page slides to the next one and settles without a bounce
-::view-transition-group(.pill-move) {
-  animation-duration: 340ms;
-  animation-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-// A theme change crossfades the whole page
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 360ms;
-}
-
-@keyframes vt-fade-out {
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes vt-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes vt-settle-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 // Animations and transitions stop for reduced motion
@@ -251,7 +313,8 @@
   *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
-    // None at all: a 0.01 ms one would make every property of every element a transition
+    animation-iteration-count: 1 !important;
+    // None at all: 0.01 ms would make every property a transition
     transition-duration: 0s !important;
     transition-delay: 0s !important;
   }
@@ -283,4 +346,13 @@
   main section {
     break-inside: avoid;
   }
+}
+
+// Headings break into even lines, and paragraphs keep their last word company
+:where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+:where(p, li, dd, figcaption, blockquote) {
+  text-wrap: pretty;
 }

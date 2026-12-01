@@ -19,7 +19,7 @@ export const archiveAccount = (state: AppState, id: string, archived: boolean): 
   }),
 });
 
-export interface AccountUsage {
+interface AccountUsage {
   entries: number;
   transfers: number;
   recurring: number;

@@ -15,6 +15,7 @@ import { formatDate } from "@/shared/lib/date";
 import Button from "@/shared/ui/Button/Button";
 import Icon from "@/shared/ui/Icon/Icon";
 import IconDisc from "@/shared/ui/IconDisc/IconDisc";
+import ItemRow, { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 import Sheet from "@/shared/ui/Sheet/Sheet";
 import SkeletonRows from "@/shared/ui/Skeleton/SkeletonRows";
 
@@ -104,38 +105,40 @@ const PasskeysSheet = ({ onCount, onClose }: PasskeysSheetProps) => {
     }
     if (passkeys.length === 0) return <p className={styles.empty}>{t("profile.passkeys.empty")}</p>;
     return (
-      <ul className={styles.rows}>
+      <ItemList tiles>
         {passkeys.map((passkey) => (
-          <li key={passkey.id} className={styles.row}>
-            <IconDisc colorSlot={5} size="lg">
-              <Icon name="key" size={17} />
-            </IconDisc>
-            <span className={styles.text}>
-              <span className={styles.name}>{passkey.name || t("profile.signins.unknown")}</span>
-              <span className={styles.dates}>
-                {t("profile.passkeys.added", { date: formatDate(passkey.createdAt.slice(0, 10)) })} ·{" "}
-                {passkey.lastUsedAt
-                  ? t("profile.passkeys.used", { date: formatDate(passkey.lastUsedAt.slice(0, 10)) })
-                  : t("profile.passkeys.never")}
-              </span>
-            </span>
-            {removing === passkey.id ? (
-              <Button variant="danger" size="sm" disabled={busy} onClick={() => void remove(passkey.id)}>
-                {t("profile.passkeys.removeConfirm")}
-              </Button>
-            ) : (
-              <button
-                type="button"
-                aria-label={t("profile.passkeys.remove", { name: passkey.name })}
-                onClick={() => setRemoving(passkey.id)}
-                className={styles.remove}
-              >
-                <Icon name="trash" size={15} />
-              </button>
-            )}
-          </li>
+          <ItemRow
+            key={passkey.id}
+            mark={
+              <IconDisc colorSlot={5} size="lg">
+                <Icon name="key" size={17} />
+              </IconDisc>
+            }
+            title={passkey.name || t("profile.signins.unknown")}
+            meta={`${t("profile.passkeys.added", { date: formatDate(passkey.createdAt.slice(0, 10)) })} · ${
+              passkey.lastUsedAt
+                ? t("profile.passkeys.used", { date: formatDate(passkey.lastUsedAt.slice(0, 10)) })
+                : t("profile.passkeys.never")
+            }`}
+            action={
+              removing === passkey.id ? (
+                <Button variant="danger" size="sm" disabled={busy} onClick={() => void remove(passkey.id)}>
+                  {t("profile.passkeys.removeConfirm")}
+                </Button>
+              ) : (
+                <button
+                  type="button"
+                  aria-label={t("profile.passkeys.remove", { name: passkey.name })}
+                  onClick={() => setRemoving(passkey.id)}
+                  className={styles.remove}
+                >
+                  <Icon name="trash" size={15} />
+                </button>
+              )
+            }
+          />
         ))}
-      </ul>
+      </ItemList>
     );
   };
 

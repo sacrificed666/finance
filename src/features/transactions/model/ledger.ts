@@ -3,17 +3,19 @@ import type { AppState, SavedView, Transaction } from "@/features/data/model/typ
 import { descendantsOf } from "@/features/transactions/model/categories";
 import { addMonths, monthOf } from "@/shared/lib/date";
 import { matchesQuery } from "@/shared/lib/listing";
-import { convert, ratesAt } from "@/shared/lib/money";
+import { convert, parseAmount, ratesAt, type Currency } from "@/shared/lib/money";
 
 export const LEDGER_SORTS = ["date", "amount", "category", "account"] as const;
 export const LEDGER_SCOPES = ["month", "quarter", "year", "all"] as const;
-export const LEDGER_TIMINGS = ["all", "posted", "planned"] as const;
+const LEDGER_TIMINGS = ["all", "posted", "planned"] as const;
 export const LEDGER_KINDS = ["all", "expense", "income", "transfer"] as const;
+export const LEDGER_TRAITS = ["note", "tags", "receipt", "split", "bank"] as const;
 
 export type LedgerSort = (typeof LEDGER_SORTS)[number];
 export type LedgerScope = (typeof LEDGER_SCOPES)[number];
 export type LedgerTiming = (typeof LEDGER_TIMINGS)[number];
 export type LedgerKind = (typeof LEDGER_KINDS)[number];
+export type LedgerTrait = (typeof LEDGER_TRAITS)[number];
 
 export interface LedgerFilter {
   query: string;
@@ -22,6 +24,11 @@ export interface LedgerFilter {
   tag: string;
   timing: LedgerTiming;
   review: boolean;
+  currency: Currency | "";
+  trait: LedgerTrait | "";
+  // The size of an entry in the base currency, as typed: from and up to
+  least: string;
+  most: string;
 }
 
 export const NO_FILTER: LedgerFilter = {
@@ -31,7 +38,14 @@ export const NO_FILTER: LedgerFilter = {
   tag: "",
   timing: "all",
   review: false,
+  currency: "",
+  trait: "",
+  least: "",
+  most: "",
 };
+
+// Whether the amount range holds a bound, from or up to
+const hasRange = (filter: LedgerFilter) => filter.least.trim() !== "" || filter.most.trim() !== "";
 
 // Whether any filter narrows the entries
 export const isFiltering = (filter: LedgerFilter) =>
@@ -40,6 +54,9 @@ export const isFiltering = (filter: LedgerFilter) =>
   filter.accountId !== "" ||
   filter.tag !== "" ||
   filter.timing !== "all" ||
+  filter.currency !== "" ||
+  filter.trait !== "" ||
+  hasRange(filter) ||
   filter.review;
 
 // The bank's entries still waiting for a look
@@ -73,6 +90,10 @@ export const viewOf = (
   accountId: filter.accountId,
   tag: filter.tag,
   timing: filter.timing,
+  ...(filter.currency ? { currency: filter.currency } : {}),
+  ...(filter.trait ? { trait: filter.trait } : {}),
+  ...(filter.least.trim() ? { least: filter.least.trim() } : {}),
+  ...(filter.most.trim() ? { most: filter.most.trim() } : {}),
 });
 
 // Whether the ledger shows exactly what a saved view keeps
@@ -84,6 +105,10 @@ export const showsView = (view: SavedView, kind: LedgerKind, scope: LedgerScope,
   view.accountId === filter.accountId &&
   view.tag === filter.tag &&
   view.timing === filter.timing &&
+  (view.currency ?? "") === filter.currency &&
+  (view.trait ?? "") === filter.trait &&
+  (view.least ?? "") === filter.least.trim() &&
+  (view.most ?? "") === filter.most.trim() &&
   !filter.review;
 
 // The settings with a saved view added, or replaced when it has the same name
@@ -102,8 +127,15 @@ export const removeView = (state: AppState, id: string): AppState => {
 
 // How many of the filters behind the Filters button narrow the entries
 export const extraFilters = (filter: LedgerFilter) =>
-  [filter.categoryId !== "", filter.accountId !== "", filter.tag !== "", filter.timing !== "all"].filter(Boolean)
-    .length;
+  [
+    filter.categoryId !== "",
+    filter.accountId !== "",
+    filter.tag !== "",
+    filter.timing !== "all",
+    filter.currency !== "",
+    filter.trait !== "",
+    hasRange(filter),
+  ].filter(Boolean).length;
 
 // The first and the last month a scope reaches back from a month
 export const scopeMonths = (scope: LedgerScope, month: string) => {
@@ -124,6 +156,18 @@ export const inScope = (tx: Transaction, scope: LedgerScope, month: string) => {
 // Only the digits of a text, to find amounts however they are written
 const digitsOf = (text: string) => text.replaceAll(/\D/gu, "");
 
+// A typed amount bound, or none while its field is empty
+const bound = (typed: string) => (typed.trim() === "" ? Number.NaN : parseAmount(typed));
+
+// Whether an entry has a trait: a note, tags, a receipt, a split or a bank origin
+export const hasTrait = (tx: Transaction, trait: LedgerTrait): boolean => {
+  if (trait === "note") return (tx.note ?? "").trim() !== "";
+  if (trait === "tags") return (tx.tags ?? []).length > 0;
+  if (trait === "receipt") return (tx.attachmentIds ?? []).length > 0 || tx.receipt !== undefined;
+  if (trait === "split") return tx.splitId !== undefined;
+  return tx.externalId !== undefined;
+};
+
 // A test of the kind and filter; a search matches texts and the amount's digits
 export const ledgerMatcher = (
   kind: LedgerKind,
@@ -135,6 +179,11 @@ export const ledgerMatcher = (
   const inCategory = filter.categoryId ? descendantsOf(state.categories, filter.categoryId) : null;
   const query = filter.query.trim().toLowerCase();
   const digits = digitsOf(query);
+  const least = bound(filter.least);
+  const most = bound(filter.most);
+  // Whether a size in the base currency falls within the typed bounds
+  const inRange = (size: number) =>
+    (!Number.isFinite(least) || size >= least) && (!Number.isFinite(most) || size <= most);
   return (tx: Transaction) => {
     if (kind !== "all" && tx.type !== kind) return false;
     if (filter.timing === "posted" && tx.date > today) return false;
@@ -143,6 +192,9 @@ export const ledgerMatcher = (
     if (filter.accountId && tx.accountId !== filter.accountId && tx.toAccountId !== filter.accountId) return false;
     if (filter.tag && !(tx.tags ?? []).includes(filter.tag)) return false;
     if (filter.review && !tx.unreviewed) return false;
+    if (filter.currency && tx.currency !== filter.currency) return false;
+    if (filter.trait && !hasTrait(tx, filter.trait)) return false;
+    if (!inRange(Math.abs(signedAmount(state, tx)))) return false;
     if (!query || matchesQuery(query, ...texts(tx))) return true;
     return digits.length > 0 && digitsOf(String(tx.amount)).includes(digits);
   };

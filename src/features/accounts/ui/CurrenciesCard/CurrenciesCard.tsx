@@ -33,7 +33,7 @@ const CurrenciesCard = () => {
   };
 
   return (
-    <Card title={t("accounts.byCurrency")} subtitle={t("accounts.mix.subtitle", { currency: base })} icon="globe">
+    <Card title={t("accounts.byCurrency")} note={t("accounts.mix.subtitle", { currency: base })} icon="globe">
       <CategoryBreakdown segments={segments} currency={base} rowExtra={native} />
     </Card>
   );

@@ -8,7 +8,8 @@ import { useI18n } from "@/shared/i18n/useI18n";
 import { cx } from "@/shared/lib/cx";
 import { formatDateShort, todayISO } from "@/shared/lib/date";
 import { formatMoney, formatPercent } from "@/shared/lib/money";
-import ProgressMeter from "@/shared/ui/ProgressMeter/ProgressMeter";
+import IconDisc from "@/shared/ui/IconDisc/IconDisc";
+import ItemRow from "@/shared/ui/ItemRow/ItemRow";
 
 import styles from "./BudgetsCard.module.scss";
 
@@ -42,40 +43,35 @@ const BudgetRow = ({ budget, month, onOpen }: BudgetRowProps) => {
   if (subcategories > 0) notes.push({ text: tp("tx.budgets.withSubs", subcategories), warn: false });
 
   return (
-    <li>
-      <button type="button" onClick={() => onOpen(budget)} className={styles.row}>
-        <span className={styles.line}>
-          <span aria-hidden className={styles.icon}>
-            {entry?.icon ?? "❓"}
-          </span>
-          <span className={styles.name}>{category(entry)}</span>
-          <span className={cx(styles.amounts, over && styles.overAmounts)}>
-            {t("tx.budgets.of", { spent: money(spent), limit: money(limit) })}
-          </span>
+    <ItemRow
+      onPress={() => onOpen(budget)}
+      mark={
+        <IconDisc colorSlot={entry?.colorSlot} size="md">
+          {entry?.icon ?? "❓"}
+        </IconDisc>
+      }
+      title={category(entry)}
+      meta={
+        <span className={cx(over && styles.overAmounts)}>
+          {t("tx.budgets.of", { spent: money(spent), limit: money(limit) })}
         </span>
-        <span className={styles.meterLine}>
-          <span className={styles.meter}>
-            <ProgressMeter
-              value={spent}
-              max={limit}
-              tone="budget"
-              label={t("tx.budgets.itemLabel", { name: category(entry) })}
-            />
-          </span>
-          <span className={cx(styles.share, over && styles.overShare)}>{formatPercent(share * 100, 0)}</span>
-        </span>
-        {notes.length > 0 && (
-          <span className={styles.notes}>
+      }
+      value={formatPercent(share * 100, 0)}
+      tone={over ? "expense" : "muted"}
+      meter={{ value: spent, max: limit, tone: "budget", label: t("tx.budgets.itemLabel", { name: category(entry) }) }}
+      detail={
+        notes.length > 0 ? (
+          <>
             {notes.map((note, index) => (
-              <span key={note.text} className={note.warn ? styles.runsOut : styles.muted}>
-                {index > 0 && <span className={styles.muted}> · </span>}
+              <span key={note.text} className={cx(note.warn && styles.runsOut)}>
+                {index > 0 && " · "}
                 {note.text}
               </span>
             ))}
-          </span>
-        )}
-      </button>
-    </li>
+          </>
+        ) : undefined
+      }
+    />
   );
 };
 

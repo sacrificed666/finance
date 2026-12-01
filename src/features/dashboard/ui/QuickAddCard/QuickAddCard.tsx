@@ -21,6 +21,7 @@ import Field from "@/shared/ui/Field/Field";
 import MoneyField from "@/shared/ui/MoneyField/MoneyField";
 import OptionPicker from "@/shared/ui/OptionPicker/OptionPicker";
 import SegmentedControl from "@/shared/ui/SegmentedControl/SegmentedControl";
+import SwapText from "@/shared/ui/SwapText/SwapText";
 import TextInput from "@/shared/ui/TextInput/TextInput";
 
 import styles from "./QuickAddCard.module.scss";
@@ -157,7 +158,7 @@ const QuickAddCard = () => {
         </div>
         <div className={styles.submit}>
           <Button className={styles.button} onClick={submit} disabled={!valid}>
-            {added ? t("dash.quick.added") : t("dash.quick.add")}
+            <SwapText words={[t("dash.quick.add"), t("dash.quick.added")]} shown={added ? 1 : 0} />
           </Button>
         </div>
       </div>

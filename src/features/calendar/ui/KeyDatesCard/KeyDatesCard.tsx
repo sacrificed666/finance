@@ -3,32 +3,36 @@
 import type { DayEvent } from "@/features/calendar/model/monthEvents";
 import EventRow from "@/features/calendar/ui/EventRow/EventRow";
 import { useI18n } from "@/shared/i18n/useI18n";
-import { formatDateShort, formatMonth } from "@/shared/lib/date";
+import { formatDateShort, formatRelativeDay, todayISO } from "@/shared/lib/date";
 import Card from "@/shared/ui/Card/Card";
-
-import styles from "./KeyDatesCard.module.scss";
+import { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 
 interface KeyDatesCardProps {
-  month: string;
   dates: DayEvent[];
   onPick: (date: string) => void;
 }
 
 // The month's deadlines, maturities, loans and wishes; a tap opens the day
-const KeyDatesCard = ({ month, dates, onPick }: KeyDatesCardProps) => {
+const KeyDatesCard = ({ dates, onPick }: KeyDatesCardProps) => {
   const { t } = useI18n();
+  const today = todayISO();
   if (dates.length === 0) return null;
   return (
-    <Card title={t("calendar.keyDates")} subtitle={formatMonth(month)} icon="target">
-      <ul className={styles.rows}>
+    <Card title={t("calendar.keyDates")} icon="target">
+      <ItemList>
         {dates.map((event) => (
           <EventRow
             key={event.id}
-            event={{ ...event, subtitle: [formatDateShort(event.date), event.subtitle].filter(Boolean).join(" · ") }}
+            event={{
+              ...event,
+              subtitle: [formatDateShort(event.date), formatRelativeDay(event.date, today), event.subtitle]
+                .filter(Boolean)
+                .join(" · "),
+            }}
             onOpen={() => onPick(event.date)}
           />
         ))}
-      </ul>
+      </ItemList>
     </Card>
   );
 };

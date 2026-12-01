@@ -4,7 +4,7 @@ import { convert, ratesAt } from "@/shared/lib/money";
 
 import { esvMinimum, taxRegime } from "./tax";
 
-export type ObligationKind = "declaration" | "single" | "levy" | "esv" | "vatDeclaration" | "vat";
+type ObligationKind = "declaration" | "single" | "levy" | "esv" | "vatDeclaration" | "vat";
 
 export interface TaxObligation {
   id: string;
@@ -40,7 +40,7 @@ const quarterEnd = (year: number, quarter: number) => {
 const vatOf = (gross: number, vatPct: number) => (vatPct > 0 ? gross - gross / (1 + vatPct / 100) : 0);
 
 // The taxed income of some days in hryvnias, its VAT and its entries
-export const taxedIncome = (state: AppState, from: string, to: string) => {
+const taxedIncome = (state: AppState, from: string, to: string) => {
   const { settings } = state;
   let gross = 0;
   let vat = 0;
@@ -141,10 +141,10 @@ export const upcomingObligations = (state: AppState, today: string, limit = 5): 
 };
 
 // The id of the expense that books a paid obligation
-export const taxPaymentId = (obligationId: string) => `tax:${obligationId}`;
+const taxPaymentId = (obligationId: string) => `tax:${obligationId}`;
 
 // The category tax payments are booked in
-export const taxCategoryId = (state: AppState): string => {
+const taxCategoryId = (state: AppState): string => {
   const byId = state.categories.find((entry) => entry.id === "cat-taxes");
   if (byId) return byId.id;
   const byName = state.categories.find((entry) => entry.kind === "expense" && /tax|податк/iu.test(entry.name));
@@ -198,7 +198,7 @@ export const recordTaxPayments = (
 
 export type RateOf = (currency: Transaction["currency"], date: string) => number;
 
-export interface IncomeBookRow {
+interface IncomeBookRow {
   date: string;
   description: string;
   amount: number;
@@ -241,7 +241,7 @@ export const incomeBookCsv = (rows: readonly IncomeBookRow[]): string => {
   return `﻿${[head.join(";"), ...lines, ["Разом", csvNumber(total), "", "", "", ""].join(";")].join("\r\n")}\r\n`;
 };
 
-export interface DeclarationFigures {
+interface DeclarationFigures {
   quarter: number;
   incomeToDate: number;
   singleToDate: number;

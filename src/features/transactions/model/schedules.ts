@@ -14,7 +14,7 @@ import {
 // How far ahead recurring rules and subscriptions are booked
 export const PLANNING_HORIZON_MONTHS = 12;
 
-export type ScheduleKind = "recurring" | "subscription";
+type ScheduleKind = "recurring" | "subscription";
 
 type Schedule = RecurringRule | Subscription;
 
@@ -23,7 +23,7 @@ const postingId = (kind: ScheduleKind, ownerId: string, slot: string): string =>
   `${kind === "recurring" ? "rec" : "sub"}:${ownerId}:${slot}`;
 
 // Whether an entry was booked by a recurring rule or a subscription
-export const isPostingOf = (entry: Transaction, kind: ScheduleKind, ownerId: string): boolean => {
+const isPostingOf = (entry: Transaction, kind: ScheduleKind, ownerId: string): boolean => {
   const link = kind === "recurring" ? entry.recurringId : entry.subscriptionId;
   return link === ownerId || entry.id.startsWith(postingId(kind, ownerId, ""));
 };

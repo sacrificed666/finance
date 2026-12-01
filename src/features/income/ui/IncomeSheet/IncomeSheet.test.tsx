@@ -34,6 +34,8 @@ describe("IncomeSheet", () => {
   it("adds a plain income dated today", async () => {
     const onClose = vi.fn<() => void>();
     const { user, probe } = renderWithStore(<IncomeSheet target="new" onClose={onClose} />, { state });
+    expect(screen.queryByText("Enter an amount greater than zero.")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Save" }));
     expect(screen.getByText("Enter an amount greater than zero.")).toBeInTheDocument();
     await user.type(screen.getByPlaceholderText("0"), "1500");
     expect(screen.getByText("In every currency")).toBeInTheDocument();

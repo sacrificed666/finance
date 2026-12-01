@@ -3,12 +3,12 @@ import type { AppState, Transaction } from "@/features/data/model/types";
 import type { I18n } from "@/shared/i18n/translate";
 import { convert, ratesAt, type Currency } from "@/shared/lib/money";
 
-export interface CsvStyle {
+interface CsvStyle {
   separator: string;
   decimal: string;
 }
 
-export interface ReportCsvRow {
+interface ReportCsvRow {
   label: string;
   current: number;
   previous: number;

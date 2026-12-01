@@ -109,7 +109,7 @@ const CategoriesCard = () => {
     <Card
       id="categories"
       title={t("settings.categories.title")}
-      subtitle={t("settings.categories.subtitle", { count: state.categories.length })}
+      note={t("settings.categories.subtitle", { count: state.categories.length })}
       icon="tag"
       action={<AddButton size="sm" onClick={() => setSheet({ editing: null, parentId: "" })} label={t("common.add")} />}
     >

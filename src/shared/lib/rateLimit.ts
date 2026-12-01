@@ -15,7 +15,7 @@ const sweep = (now: number): void => {
   for (const [key, bucket] of buckets) if (bucket.resetAt <= now) buckets.delete(key);
 };
 
-export interface RateVerdict {
+interface RateVerdict {
   allowed: boolean;
   retryAfterSeconds: number;
 }

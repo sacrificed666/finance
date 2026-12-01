@@ -8,9 +8,12 @@ import { DEFAULT_THEME, isThemePref, THEME_COOKIE } from "@/features/settings/mo
 import { requestLocale, serverMessages, serverT } from "@/shared/i18n/server";
 import { PAGE_BOOT } from "@/shared/lib/navigation";
 import { SITE } from "@/shared/lib/site";
+import PointerGlow from "@/shared/ui/PointerGlow/PointerGlow";
+import PressLight from "@/shared/ui/PressLight/PressLight";
+import TouchTips from "@/shared/ui/TouchTips/TouchTips";
 import Backdrop from "@/widgets/Backdrop/Backdrop";
 
-import { montserrat } from "./fonts";
+import { montserrat, unbounded } from "./fonts";
 import LocaleBridge from "./LocaleBridge";
 import StoreProvider from "./StoreProvider";
 
@@ -49,7 +52,7 @@ const RootLayout = async ({ children }: RootLayoutProps) => {
       lang={locale}
       data-theme={isThemePref(saved) ? saved : DEFAULT_THEME}
       suppressHydrationWarning
-      className={montserrat.variable}
+      className={`${montserrat.variable} ${unbounded.variable}`}
     >
       <head>
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: PAGE_BOOT }} />
@@ -62,6 +65,9 @@ const RootLayout = async ({ children }: RootLayoutProps) => {
             {children}
           </LocaleBridge>
         </StoreProvider>
+        <PointerGlow />
+        <PressLight />
+        <TouchTips />
       </body>
     </html>
   );

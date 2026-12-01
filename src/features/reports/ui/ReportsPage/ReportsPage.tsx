@@ -24,7 +24,6 @@ import FixedCard from "@/features/reports/ui/FixedCard/FixedCard";
 import FlowCard from "@/features/reports/ui/FlowCard/FlowCard";
 import KeptCard from "@/features/reports/ui/KeptCard/KeptCard";
 import LargestCard from "@/features/reports/ui/LargestCard/LargestCard";
-import PeriodStepper from "@/features/reports/ui/ReportsHero/PeriodStepper";
 import ReportsHero from "@/features/reports/ui/ReportsHero/ReportsHero";
 import TagsCard from "@/features/reports/ui/TagsCard/TagsCard";
 import TrendsCard from "@/features/reports/ui/TrendsCard/TrendsCard";
@@ -32,12 +31,12 @@ import YearReviewCard from "@/features/reports/ui/YearReviewCard/YearReviewCard"
 import { useI18n } from "@/shared/i18n/useI18n";
 import { addMonths, currentMonth, todayISO } from "@/shared/lib/date";
 import { downloadFile } from "@/shared/lib/download";
-import Button from "@/shared/ui/Button/Button";
 import FieldSet from "@/shared/ui/FieldSet/FieldSet";
-import Icon from "@/shared/ui/Icon/Icon";
 import MonthInput from "@/shared/ui/MonthInput/MonthInput";
 import PageBody from "@/shared/ui/PageBody/PageBody";
 import PageHeader from "@/shared/ui/PageHeader/PageHeader";
+import PeriodSteps, { PeriodName } from "@/shared/ui/PeriodSteps/PeriodSteps";
+import PopMenu, { PopMenuButton } from "@/shared/ui/PopMenu/PopMenu";
 import SegmentedControl from "@/shared/ui/SegmentedControl/SegmentedControl";
 import Split from "@/shared/ui/Split/Split";
 
@@ -145,23 +144,17 @@ const ReportsPage = ({ month, period: openedPeriod, compare: openedCompare, rang
               onChange={(next) => choose({ compare: next })}
               fit
             />
-            <div className={styles.exports}>
-              <Button variant="ghost" aria-label="CSV" onClick={exportCsv} className={styles.export}>
-                <Icon name="arrowDown" size={14} />
-                <span className={styles.exportLabel}>CSV</span>
-              </Button>
-              <Button
-                variant="ghost"
-                aria-label="PDF"
-                title={t("export.pdfHint")}
-                onClick={() => window.print()}
-                className={styles.export}
-              >
-                <Icon name="receipt" size={14} />
-                <span className={styles.exportLabel}>PDF</span>
-              </Button>
-            </div>
           </div>
+        }
+        menu={
+          <PopMenu label={t("common.moreActions")}>
+            <PopMenuButton icon="arrowDown" title={t("export.csvHint")} onClick={exportCsv}>
+              {t("export.csv")}
+            </PopMenuButton>
+            <PopMenuButton icon="receipt" title={t("export.pdfHint")} onClick={() => window.print()}>
+              {t("export.pdf")}
+            </PopMenuButton>
+          </PopMenu>
         }
       />
       <PageBody>
@@ -188,18 +181,27 @@ const ReportsPage = ({ month, period: openedPeriod, compare: openedCompare, rang
           previous={previous}
           action={
             custom ? undefined : (
-              <PeriodStepper
-                label={periodName(period, chosenStart)}
-                atLatest={chosenStart >= periodStart(period, currentMonth())}
+              <PeriodSteps
+                label={t("period.periods")}
+                previousLabel={t("period.previous")}
+                nextLabel={t("period.next")}
                 onStep={step}
-              />
+                atLatest={chosenStart >= periodStart(period, currentMonth())}
+                now={
+                  chosenStart >= periodStart(period, currentMonth())
+                    ? null
+                    : { label: t("period.now"), onGo: () => choose({ anchor: currentMonth() }) }
+                }
+              >
+                <PeriodName>{periodName(period, chosenStart)}</PeriodName>
+              </PeriodSteps>
             )
           }
         />
         <Split
           main={
             <>
-              <FlowCard r={r} period={current} currency={base} />
+              <FlowCard r={r} currency={base} />
               <ComparedCard
                 changes={changes}
                 current={current}
@@ -214,9 +216,9 @@ const ReportsPage = ({ month, period: openedPeriod, compare: openedCompare, rang
             <>
               <KeptCard year={r.year} month={r.end} />
               <FixedCard r={r} currency={base} />
-              <AccountsSpentCard byAccount={r.current.byAccount} period={current} currency={base} />
-              <LargestCard largest={r.largest} period={current} />
-              <TagsCard byTag={r.current.byTag} period={current} currency={base} />
+              <AccountsSpentCard byAccount={r.current.byAccount} currency={base} />
+              <LargestCard largest={r.largest} spent={r.current.expense} />
+              <TagsCard byTag={r.current.byTag} currency={base} />
               {period === "year" && <YearReviewCard year={r.year} period={current} currency={base} />}
             </>
           }

@@ -4,6 +4,7 @@ import type { SafeToSpend } from "@/features/dashboard/model/safeToSpend";
 import { useI18n } from "@/shared/i18n/useI18n";
 import { cx } from "@/shared/lib/cx";
 import { formatMoney, type Currency } from "@/shared/lib/money";
+import { subjectTone } from "@/shared/lib/subjectTone";
 import CountUp from "@/shared/ui/CountUp/CountUp";
 import LinkButton from "@/shared/ui/LinkButton/LinkButton";
 import SubjectMark from "@/shared/ui/SubjectMark/SubjectMark";
@@ -27,7 +28,7 @@ const SafeTile = ({ safe, base }: SafeTileProps) => {
   const { t, tp } = useI18n();
   if (!safe) {
     return (
-      <section className={styles.side}>
+      <section style={subjectTone("target")} className={styles.side}>
         <h2 className={styles.sideLabel}>
           <SubjectMark icon="target" />
           {t("dash.safe.title")}
@@ -44,7 +45,7 @@ const SafeTile = ({ safe, base }: SafeTileProps) => {
   const peak = Math.max(1, ...safe.spentByDay);
   const days = safe.spentByDay.map((spent, index) => ({ day: index + 1, spent }));
   return (
-    <section className={styles.side}>
+    <section style={subjectTone("target")} className={styles.side}>
       <h2 className={styles.sideLabel}>
         <SubjectMark icon="target" />
         {t("dash.safe.title")}
@@ -71,6 +72,11 @@ const SafeTile = ({ safe, base }: SafeTileProps) => {
         <span className={styles.legendToday}>{t("dash.safe.today")}</span>
         <span className={styles.legendAhead}>{t("dash.safe.ahead")}</span>
       </p>
+      {safe.days > 1 && (
+        <p className={cx(styles.sideHint, styles.tomorrow)}>
+          {t("dash.safe.tomorrow")} <strong>{formatMoney(safe.left / (safe.days - 1), base)}</strong>
+        </p>
+      )}
     </section>
   );
 };

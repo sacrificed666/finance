@@ -4,7 +4,7 @@ import { readNumber, readString } from "@/shared/lib/guards";
 
 const CACHE_MS = 30_000;
 
-export interface SessionState {
+interface SessionState {
   epoch: number;
   keeper: string | null;
 }

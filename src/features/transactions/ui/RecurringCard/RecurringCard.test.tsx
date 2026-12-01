@@ -40,7 +40,7 @@ describe("RecurringCard", () => {
 
   it("sums up the running rules and lists them by day", () => {
     renderWithStore(<RecurringCard month="2026-10" />, { state });
-    expect(screen.getByText("3 recurring rules · next on 20 Oct")).toBeInTheDocument();
+    expect(screen.getByText("3 recurring rules · next on 20 Oct · in 5 days")).toBeInTheDocument();
     const rows = screen.getAllByRole("listitem").map((row) => row.textContent);
     expect(rows).toEqual([
       expect.stringContaining("day 5 of each month"),

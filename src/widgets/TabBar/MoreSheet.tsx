@@ -1,10 +1,14 @@
 "use client";
 
+import { signOut } from "next-auth/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { clearOutbox } from "@/features/data/model/outbox";
 import { useI18n } from "@/shared/i18n/useI18n";
 import { MORE } from "@/shared/lib/navigation";
+import Button from "@/shared/ui/Button/Button";
+import Icon from "@/shared/ui/Icon/Icon";
 import Sheet from "@/shared/ui/Sheet/Sheet";
 import ToneMark from "@/shared/ui/ToneMark/ToneMark";
 
@@ -14,7 +18,7 @@ interface MoreSheetProps {
   onClose: () => void;
 }
 
-// The pages without a tab, as a grid of their marks; choosing one closes it
+// The pages without a tab as a grid, and the way out; a choice closes it
 const MoreSheet = ({ onClose }: MoreSheetProps) => {
   const pathname = usePathname();
   const { t } = useI18n();
@@ -35,6 +39,14 @@ const MoreSheet = ({ onClose }: MoreSheetProps) => {
           </li>
         ))}
       </ul>
+      <Button
+        variant="danger"
+        className={styles.signOut}
+        onClick={() => void clearOutbox().then(() => signOut({ redirectTo: "/login" }))}
+      >
+        <Icon name="logout" size={16} />
+        {t("nav.signOut")}
+      </Button>
     </Sheet>
   );
 };

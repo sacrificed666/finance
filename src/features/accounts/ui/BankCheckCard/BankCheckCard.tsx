@@ -70,7 +70,7 @@ const BankCheckCard = ({ onMatch }: BankCheckCardProps) => {
   return (
     <Card
       title={t("bankcheck.title")}
-      subtitle={off > 0 ? t("bankcheck.subtitle.off") : t("bankcheck.subtitle.ok")}
+      note={off > 0 ? t("bankcheck.subtitle.off") : t("bankcheck.subtitle.ok")}
       icon="bank"
       action={
         <Button variant="ghost" size="sm" disabled={busy} onClick={() => void checkNow()}>

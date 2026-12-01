@@ -5,7 +5,7 @@ import { upcomingObligations, type TaxObligation } from "@/features/income/model
 import { addDays } from "@/shared/lib/date";
 import type { Currency } from "@/shared/lib/money";
 
-export type ComingKind = "tax" | "receivable" | "income" | "expense" | "maturity" | "grace";
+type ComingKind = "tax" | "receivable" | "income" | "expense" | "maturity" | "grace";
 
 export interface ComingItem {
   id: string;
@@ -25,7 +25,7 @@ export interface ComingItem {
 }
 
 // How far ahead the overview looks, and how many dates it lists
-export const COMING_DAYS = 14;
+const COMING_DAYS = 14;
 export const COMING_SHOWN = 6;
 
 // What falls due from today for two weeks, overdue first, then by date

@@ -16,6 +16,7 @@ import ConfirmDialog from "@/shared/ui/ConfirmDialog/ConfirmDialog";
 import Icon from "@/shared/ui/Icon/Icon";
 import type { IconName } from "@/shared/ui/Icon/icons";
 import IconDisc from "@/shared/ui/IconDisc/IconDisc";
+import ItemRow, { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 
 import PasswordForm from "./PasswordForm";
 
@@ -119,25 +120,28 @@ const SignInCard = ({ profile, onChange }: SignInCardProps) => {
   }
 
   return (
-    <Card title={t("profile.signin")} subtitle={t("profile.signin.subtitle")} icon="shield">
-      <ul className={styles.methods}>
+    <Card title={t("profile.signin")} icon="shield">
+      <ItemList tiles>
         {methods.map((method) => (
-          <li key={method.id} className={styles.method}>
-            <IconDisc colorSlot={method.slot} size="lg">
-              <Icon name={method.icon} size={17} />
-            </IconDisc>
-            <span className={styles.methodText}>
-              <span className={styles.methodTitle}>{method.title}</span>
-              <span className={styles.status}>{method.status}</span>
-            </span>
-            {method.action ?? (
-              <Badge tone={method.on ? "income" : "neutral"}>
-                {method.on ? t("profile.signin.active") : t("profile.signin.off")}
-              </Badge>
-            )}
-          </li>
+          <ItemRow
+            key={method.id}
+            mark={
+              <IconDisc colorSlot={method.slot} size="lg">
+                <Icon name={method.icon} size={17} />
+              </IconDisc>
+            }
+            title={method.title}
+            meta={method.status}
+            action={
+              method.action ?? (
+                <Badge tone={method.on ? "income" : "neutral"}>
+                  {method.on ? t("profile.signin.active") : t("profile.signin.off")}
+                </Badge>
+              )
+            }
+          />
         ))}
-      </ul>
+      </ItemList>
 
       {message && <p className={cx(styles.message, message.ok ? styles.ok : styles.failed)}>{message.text}</p>}
 

@@ -26,3 +26,10 @@
   height: 0.625rem;
   border-radius: var(--radius-full);
 }
+
+// A level such as an average: a dashed line in its colour
+.dash {
+  height: 0.125rem;
+  width: 1rem;
+  background: repeating-linear-gradient(90deg, currentcolor 0 3px, transparent 3px 6px);
+}

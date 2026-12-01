@@ -25,7 +25,7 @@ describe("ghostOut", () => {
     document.body.innerHTML = "";
   });
 
-  it("leaves a frozen, hidden copy with the typed values that goes once its animation ends", () => {
+  it("leaves a frozen, hidden copy with the typed values that goes once its animation ends", async () => {
     stillness(false);
     const panel = laidOut(document.createElement("div"));
     panel.id = "panel";
@@ -33,6 +33,8 @@ describe("ghostOut", () => {
     panel.append(input);
     input.value = "Typed";
     ghostOut(panel, "leaving");
+    expect(document.body.querySelector(".leaving")).toBeNull();
+    await Promise.resolve();
     const ghost = document.body.querySelector<HTMLElement>(".leaving");
     expect(ghost).toHaveAttribute("aria-hidden", "true");
     expect(ghost?.id).toBe("");
@@ -42,7 +44,7 @@ describe("ghostOut", () => {
     expect(document.body.querySelector(".leaving")).toBeNull();
   });
 
-  it("leaves nothing for reduced motion, for an element without a size or for none", () => {
+  it("leaves nothing for reduced motion, for an element without a size or for none", async () => {
     stillness(true);
     ghostOut(laidOut(document.createElement("div")), "leaving");
     ghostDim("dim");
@@ -52,12 +54,24 @@ describe("ghostOut", () => {
     ghostOut(null, "leaving");
     ghostOut(laidOut(document.createElement("div")));
     ghostDim();
+    await Promise.resolve();
     expect(document.body.children).toHaveLength(0);
   });
 
-  it("fades a dim that goes by itself after a while", () => {
+  it("plays nothing for an element that came straight back, as a remount does", async () => {
+    stillness(false);
+    const panel = laidOut(document.createElement("div"));
+    document.body.append(panel);
+    ghostOut(panel, "leaving");
+    ghostDim("dim", () => true);
+    await Promise.resolve();
+    expect(document.body.querySelector(".leaving, .dim")).toBeNull();
+  });
+
+  it("fades a dim that goes by itself after a while", async () => {
     stillness(false);
     ghostDim("dim");
+    await Promise.resolve();
     expect(document.body.querySelector(".dim")).toBeInTheDocument();
     vi.advanceTimersByTime(700);
     expect(document.body.querySelector(".dim")).toBeNull();

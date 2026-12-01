@@ -1,14 +1,11 @@
 @use "@/shared/styles/mixins" as *;
 
-.fields {
-  @include space-y(1rem);
-  min-width: 0;
-}
-
-// What the regime takes, one part a line on a soft panel
+// What the regime takes, one part a line on a soft panel under the settings
 .parts {
+  margin-top: 0.875rem;
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.25rem 0.875rem;
 }
 
@@ -21,13 +18,13 @@
   color: var(--color-text-secondary);
 
   & + & {
-    border-top: 1px solid var(--color-separator);
+    border-top: 1px solid var(--color-line);
   }
 }
 
 .rate {
   @include tnum;
-  font-weight: 650;
+  font-weight: 700;
   white-space: nowrap;
   color: var(--color-text);
 }

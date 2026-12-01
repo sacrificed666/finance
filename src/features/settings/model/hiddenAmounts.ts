@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 import { isStoredKey, readStored, writeStored } from "@/shared/hooks/usePersistentState";
 
 // The device's choice to show amounts as dots, kept off other devices
-export const HIDDEN_AMOUNTS_KEY = "hiddenAmounts";
+const HIDDEN_AMOUNTS_KEY = "hiddenAmounts";
 
 // The components that follow the choice
 const listeners = new Set<() => void>();

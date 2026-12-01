@@ -5,7 +5,7 @@
 | Tool                            | Role                                                                  |
 | ------------------------------- | --------------------------------------------------------------------- |
 | ⚡ Vitest 5                     | Unit and component tests, configured in `vitest.config.ts`            |
-| 🌐 jsdom 30                     | Browser-like environment for component tests                          |
+| 🌐 jsdom 31                     | Browser-like environment for component tests                          |
 | 🐙 Testing Library + user-event | Rendering components and driving them like a person                   |
 | 🧩 jest-dom                     | Readable DOM assertions such as `toBeChecked()`                       |
 | 📊 `@vitest/coverage-v8`        | Coverage reports and thresholds                                       |
@@ -36,7 +36,7 @@ The HTML coverage report is written to `coverage/index.html`, the Playwright rep
 ```mermaid
 flowchart TB
   E2E["🎭 End to end · ~79 tests per screen<br/>sign-up and sign-in, the ledger, settings, backups, languages, offline, CSP and headers, isolation of accounts, axe, forced colours, reflow, Lighthouse"]
-  UI["🖥️ Components · ~330 tests<br/>every page, card and sheet, the shell, top bar, tab bar, command palette, pickers and charts"]
+  UI["🖥️ Components · ~330 tests<br/>every page, card and sheet, the shell, side panel, top bar, tab bar, command palette, pickers and charts"]
   Server["🖧 Server · ~210 tests<br/>every route handler, the repository and sealing, sign-in, passkeys, two-step codes, Monobank, push, the proxy"]
   Model["🧠 Model and helpers · ~590 tests<br/>balances, taxes, budgets, import, forecast, achievements, change sets, normalization, money, dates, locales"]
   E2E --> UI --> Server --> Model
@@ -48,18 +48,18 @@ Most behaviour is pinned down by fast tests of pure functions of `AppState`; com
 
 Tests sit next to the code they cover as `*.test.ts(x)`, and every component has its own file in its folder, for example `features/transactions/ui/LedgerCard/LedgerCard.test.tsx`:
 
-| Area                | Files                                                                                                        | Covers                                                                                                                                                       |
-| ------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 🗄️ Data             | `features/data/**`                                                                                           | Defaults, normalization of every record, change sets and merging two devices, the IndexedDB outbox, the repository on its records table, resealing           |
-| 💸 Money features   | `accounts`, `transactions`, `income`, `investments`, `forecast`, `reports`, `dashboard`, `calendar`          | Balances and net worth, debts and payoff, budgets and rollover, recurring rules, subscriptions, taxes and the tax calendar, returns, projections, CSV export |
-| 📥 Import           | `features/import/**`                                                                                         | CSV parsing, Monobank statements and webhooks, duplicates, transfer pairing, rules learned from a correction                                                 |
-| 🔐 Auth and profile | `features/auth/**`, `features/profile/**`                                                                    | Password hashing, the strength meter, TOTP against the RFC vectors, passkeys, sessions and sign-ins, achievements, the profile sheets                        |
-| 🔔 Notifications    | `features/notifications/**`                                                                                  | Push encryption against the RFC 8291 example, VAPID, the push-service allow-list, the morning note, its clock, the offline page                              |
-| 📈 Market           | `features/market/**`                                                                                         | Monobank and NBU rates, CoinGecko prices, the month's average rates, hourly refresh                                                                          |
-| ⚙️ Settings         | `features/settings/**`                                                                                       | Preferences, categories and rules, backups in and out, the server error log                                                                                  |
-| 🚀 App              | `app/api/**/route.test.ts`, `healthz`, `robots`, `StoreProvider`, `LocaleBridge`, `proxy`, `instrumentation` | Every handler without a session, with bad input, rate limits and the happy path; the store's saves, retries and undo; the sign-in gate and the nonce policy  |
-| 🧰 Shared           | `shared/lib/*`, `shared/i18n/*`, `shared/hooks/*`, `shared/api/*`, `shared/ui/*/*.test.tsx`                  | Money, dates, guards, sealing, rate limiting, CSP, locales and catalogs, persisted views, the pool, every primitive                                          |
-| 🧩 Widgets          | `widgets/*/*.test.tsx`                                                                                       | The shell with its skip link and database error, the top bar with its account menu, tab bar, phone top bar, brand, sync dot and footer                       |
+| Area                | Files                                                                                                        | Covers                                                                                                                                                                      |
+| ------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🗄️ Data             | `features/data/**`                                                                                           | Defaults, normalization of every record, change sets and merging two devices, the IndexedDB outbox, the repository on its records table, resealing                          |
+| 💸 Money features   | `accounts`, `transactions`, `income`, `investments`, `forecast`, `reports`, `dashboard`, `calendar`          | Balances and net worth, debts and payoff, budgets and rollover, recurring rules, subscriptions, taxes and the tax calendar, returns, projections, CSV export                |
+| 📥 Import           | `features/import/**`                                                                                         | CSV parsing, Monobank statements and webhooks, duplicates, transfer pairing, rules learned from a correction                                                                |
+| 🔐 Auth and profile | `features/auth/**`, `features/profile/**`                                                                    | Password hashing, the strength meter, TOTP against the RFC vectors, passkeys, sessions and sign-ins, achievements, the profile sheets                                       |
+| 🔔 Notifications    | `features/notifications/**`                                                                                  | Push encryption against the RFC 8291 example, VAPID, the push-service allow-list, the morning note, its clock, the offline page                                             |
+| 📈 Market           | `features/market/**`                                                                                         | Monobank and NBU rates, CoinGecko prices, the month's average rates, hourly refresh                                                                                         |
+| ⚙️ Settings         | `features/settings/**`                                                                                       | Preferences, categories and rules, backups in and out, the server error log                                                                                                 |
+| 🚀 App              | `app/api/**/route.test.ts`, `healthz`, `robots`, `StoreProvider`, `LocaleBridge`, `proxy`, `instrumentation` | Every handler without a session, with bad input, rate limits and the happy path; the store's saves, retries and undo; the sign-in gate and the nonce policy                 |
+| 🧰 Shared           | `shared/lib/*`, `shared/i18n/*`, `shared/hooks/*`, `shared/api/*`, `shared/ui/*/*.test.tsx`                  | Money, dates, guards, sealing, rate limiting, CSP, locales and catalogs, persisted views, the pool, every primitive                                                         |
+| 🧩 Widgets          | `widgets/*/*.test.tsx`                                                                                       | The shell with its skip link and database error, the side panel with the account and its way out, the top bar, tab bar with More, phone top bar, brand, sync dot and footer |
 
 ## 🧪 Fixtures and helpers
 
@@ -172,12 +172,12 @@ Every spec except the visual tests and Lighthouse runs in **Desktop Chrome**, on
 
 | Page               | Form factor | Performance | Accessibility | Best practices | Page weight |
 | ------------------ | ----------- | ----------: | ------------: | -------------: | ----------: |
-| 🔐 `/login`        | 🖥️ Desktop  |      ≥ 0.90 |             1 |              1 |    ≤ 410 KB |
-| 🔐 `/login`        | 📱 Mobile   |      ≥ 0.80 |             1 |              1 |    ≤ 410 KB |
-| 🏠 `/`             | 🖥️ Desktop  |      ≥ 0.90 |             1 |              1 |    ≤ 490 KB |
-| 📒 `/transactions` | 📱 Mobile   |      ≥ 0.80 |             1 |              1 |    ≤ 500 KB |
+| 🔐 `/login`        | 🖥️ Desktop  |      ≥ 0.90 |             1 |              1 |    ≤ 450 KB |
+| 🔐 `/login`        | 📱 Mobile   |      ≥ 0.80 |             1 |              1 |    ≤ 430 KB |
+| 🏠 `/`             | 🖥️ Desktop  |      ≥ 0.90 |             1 |              1 |    ≤ 565 KB |
+| 📒 `/transactions` | 📱 Mobile   |      ≥ 0.80 |             1 |              1 |    ≤ 615 KB |
 
-The sign-in page weighs about 375 KB locally, the dashboard about 455 KB and Expenses on a phone about 465 KB, counting the pages Next.js prefetches and the flow lines of the backdrop. Each page weight limit sits about 35 to 40 KB above what the page weighs today, the same rule in all four apps, so a heavier dependency or a bigger prefetch fails the build early; lower the limits again when a page gets lighter. SEO is not part of the budget: a private app that tells every search engine to stay away cannot score in it.
+The sign-in page weighs about 400 KB locally on a laptop, where its headline loads the title face, and 375 KB on a phone, the dashboard about 525 KB and Expenses on a phone about 580 KB, counting the pages Next.js prefetches, the glass of every tile and the side panel. Fonts are about 145 KB of the dashboard and 195 KB of Expenses, whose headline figure needs the Latin Extended part of the title face for the ₴ sign. Each page weight limit sits about 35 to 40 KB above what the page weighs today, the same rule in all four apps, so a heavier dependency or a bigger prefetch fails the build early; lower the limits again when a page gets lighter. SEO is not part of the budget: a private app that tells every search engine to stay away cannot score in it.
 
 Every accessibility audit must pass as well, including the ones Lighthouse does not weigh into the score, and so must every weighted best practices audit (unweighted ones such as `valid-source-maps` cannot pass in a production build without source maps). Each run attaches the full Lighthouse HTML report to its test in the Playwright report, so a failed budget can be inspected in CI.
 

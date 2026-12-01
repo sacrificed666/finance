@@ -95,12 +95,12 @@ export const projectedSnapshot = (
 };
 
 // An investment's value on a date in the base currency
-export const investmentValueInBase = (inv: Investment, atISO: string, settings: Settings): number => {
+const investmentValueInBase = (inv: Investment, atISO: string, settings: Settings): number => {
   const snap = investmentAt(inv, atISO);
   return convert(snap.value, inv.currency, settings.baseCurrency, settings.rates);
 };
 
-export interface NetWorth {
+interface NetWorth {
   savings: number;
   investments: number;
   receivables: number;
@@ -119,7 +119,7 @@ export const receivablesTotal = (state: AppState): number => {
 };
 
 // Every debt's balance, in the base currency
-export const debtsTotal = (state: AppState): number => {
+const debtsTotal = (state: AppState): number => {
   const { settings } = state;
   return state.debts.reduce((sum, d) => sum + convert(d.balance, d.currency, settings.baseCurrency, settings.rates), 0);
 };
@@ -199,12 +199,12 @@ export interface ProjectionPoint {
   net: number;
 }
 
-export interface ProjectionEvent {
+interface ProjectionEvent {
   month: string;
   amount: number;
 }
 
-export interface ProjectionOptions {
+interface ProjectionOptions {
   savingsReturnPct?: number;
   events?: ProjectionEvent[];
   includeDebts?: boolean;
@@ -213,7 +213,7 @@ export interface ProjectionOptions {
 }
 
 // The debts' balance each month as payments bring it down
-export const debtBalances = (state: AppState, horizonMonths: number): number[] => {
+const debtBalances = (state: AppState, horizonMonths: number): number[] => {
   const { settings } = state;
   const out = Array.from({ length: horizonMonths + 1 }, () => 0);
   for (const debt of state.debts) {
@@ -305,7 +305,7 @@ export const buildProjection = (
 // Whether an entry counts as income or spending; a left-out one just moves money
 export const counts = (tx: Transaction): boolean => tx.excluded !== true;
 
-export interface MonthTotals {
+interface MonthTotals {
   income: number;
   expense: number;
   net: number;
@@ -488,7 +488,7 @@ export const holdings = (state: AppState, todayISO: string): Holding[] => {
   return rows;
 };
 
-export interface DebtPayoff {
+interface DebtPayoff {
   months: number;
   finalMonth: string;
   interest: number;

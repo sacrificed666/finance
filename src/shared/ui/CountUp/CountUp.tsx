@@ -11,10 +11,16 @@ interface CountUpProps {
 // Fast at first, settling at the end
 const easeOut = (progress: number) => 1 - (1 - progress) ** 3;
 
-// A figure that rolls from what it showed to its new value instead of jumping
-const CountUp = ({ value, format, durationMs = 520 }: CountUpProps) => {
-  const [shown, setShown] = useState(value);
-  const latest = useRef(value);
+// Whether the app was open before: the first page shows its figures at once
+const opened = () =>
+  typeof document !== "undefined" &&
+  "entered" in document.documentElement.dataset &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// A figure that counts up as its page opens and rolls to each new value
+const CountUp = ({ value, format, durationMs = 720 }: CountUpProps) => {
+  const [shown, setShown] = useState(() => (opened() ? 0 : value));
+  const latest = useRef(shown);
 
   // Remembers the figure on screen, where the next roll starts
   useEffect(() => {

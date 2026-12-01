@@ -131,7 +131,7 @@ export const profileOf = (form: IncomeForm): TaxProfile | null => {
 };
 
 // The contract of the form, or nothing for a plain amount
-export const contractOf = (form: IncomeForm): IncomeBreakdown | undefined =>
+const contractOf = (form: IncomeForm): IncomeBreakdown | undefined =>
   form.mode === "contract"
     ? {
         days: parseOptional(form.days),
@@ -156,7 +156,7 @@ export const incomeFigures = (form: IncomeForm, settings: Settings) => {
   return { gross, profile, breakdown, net: breakdown ? breakdown.net : gross };
 };
 
-export type IncomeProblem =
+type IncomeProblem =
   | "income.problem.category"
   | "income.problem.date"
   | "income.problem.days"

@@ -8,6 +8,7 @@ import { formatDate, formatWeekday } from "@/shared/lib/date";
 import { formatMoney, type Currency } from "@/shared/lib/money";
 import AddButton from "@/shared/ui/AddButton/AddButton";
 import Card from "@/shared/ui/Card/Card";
+import { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 import SummaryPanel from "@/shared/ui/SummaryPanel/SummaryPanel";
 
 import styles from "./DayCard.module.scss";
@@ -34,7 +35,7 @@ const DayCard = ({ day, today, currency, onAdd, onOpen }: DayCardProps) => {
   return (
     <Card
       title={`${formatWeekday(day.date)}, ${formatDate(day.date)}`}
-      subtitle={subtitle}
+      note={subtitle}
       icon="calendar"
       action={<AddButton size="sm" onClick={onAdd} label={t("common.add")} />}
     >
@@ -48,12 +49,12 @@ const DayCard = ({ day, today, currency, onAdd, onOpen }: DayCardProps) => {
               meta={tp("common.entries", entries)}
             />
           )}
-          <ul className={styles.rows}>
+          <ItemList>
             {day.events.map((event) => {
               const tx = event.tx;
               return <EventRow key={event.id} event={event} onOpen={tx ? () => onOpen(tx) : undefined} />;
             })}
-          </ul>
+          </ItemList>
         </>
       ) : (
         <p className={styles.quiet}>{t("calendar.quiet")}</p>

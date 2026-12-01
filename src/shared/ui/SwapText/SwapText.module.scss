@@ -1,0 +1,12 @@
+// Every word in one cell, the unshown ones keeping the width, so pressing moves nothing
+.swap {
+  display: inline-grid;
+
+  > * {
+    grid-area: 1 / 1;
+  }
+
+  > [aria-hidden="true"] {
+    visibility: hidden;
+  }
+}

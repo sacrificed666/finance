@@ -5,7 +5,7 @@ import type { Currency } from "@/shared/lib/money";
 
 export type QuickType = "income" | "expense";
 
-export interface QuickEntry {
+interface QuickEntry {
   type: QuickType;
   amount: number;
   currency: Currency;

@@ -18,7 +18,7 @@ const YEAR = [
 describe("KeptCard", () => {
   it("bars each month's kept share from the first with income, the average on top", () => {
     renderWithI18n(<KeptCard year={YEAR} month="2026-10" />);
-    expect(screen.getByText(/33% on average/u)).toBeInTheDocument();
+    expect(screen.getByText("average 33%")).toBeInTheDocument();
     const rows = screen.getAllByRole("row").slice(1);
     expect(rows.map((row) => row.textContent)).toEqual(["Aug40%", "Sept−20%", "Oct80%"]);
   });

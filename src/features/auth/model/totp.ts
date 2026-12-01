@@ -2,8 +2,8 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypt
 
 // The base32 letters of RFC 4648
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-export const STEP_SECONDS = 30;
-export const RECOVERY_CODES = 8;
+const STEP_SECONDS = 30;
+const RECOVERY_CODES = 8;
 
 // Bytes in RFC 4648 base32 without padding
 export const base32Encode = (bytes: Uint8Array): string => {

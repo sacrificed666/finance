@@ -32,7 +32,6 @@ const CashAheadCard = () => {
   return (
     <Card
       title={t("dash.ahead", { days })}
-      subtitle={t("dash.ahead.subtitle")}
       icon="calendar"
       action={
         <>

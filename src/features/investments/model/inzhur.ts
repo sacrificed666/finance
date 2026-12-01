@@ -2,7 +2,7 @@ import type { MessageKey } from "@/shared/i18n/messages/en";
 
 export type InzhurIncome = "dividends" | "growth";
 
-export interface InzhurFund {
+interface InzhurFund {
   id: string;
   slug: string;
   name: string;

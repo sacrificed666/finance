@@ -11,9 +11,9 @@ import { clearOutbox, readOutbox, writeOutbox } from "@/features/data/model/outb
 import type { AppState } from "@/features/data/model/types";
 import { THEME_COOKIE, yearCookie } from "@/features/settings/model/preferences";
 import { materializeRecurring, rememberSkipped } from "@/features/transactions/model/schedules";
-import { crossfade } from "@/shared/lib/crossfade";
 import { isRecord, readString } from "@/shared/lib/guards";
 import { AUTH_PATHS, signInHref } from "@/shared/lib/navigation";
+import { themeSpread } from "@/shared/lib/themeSpread";
 
 const STATE_ENDPOINT = "/api/state";
 // A failed save is tried again after this long
@@ -252,13 +252,13 @@ const StoreProvider = ({ children }: { children: ReactNode }) => {
     };
   }, [sync]);
 
-  // The account's theme, crossfaded in, and in a cookie for the next load
+  // The account's theme, spread from the picker, and in a cookie for the next load
   const theme = state.settings.theme;
   useEffect(() => {
     if (!hydrated) return;
     const root = document.documentElement;
     if (root.dataset.theme !== theme) {
-      crossfade(() => {
+      themeSpread(() => {
         root.dataset.theme = theme;
       });
     }

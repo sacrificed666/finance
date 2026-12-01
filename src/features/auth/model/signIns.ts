@@ -19,7 +19,7 @@ interface SignInRecord {
   ip: string;
 }
 
-export interface SignInEntry extends SignInRecord {
+interface SignInEntry extends SignInRecord {
   id: string;
   at: string;
 }

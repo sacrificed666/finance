@@ -48,7 +48,7 @@ const YearlyTableCard = ({ f, withDebts }: YearlyTableCardProps) => {
                 <td className={styles.right}>
                   <span className={styles.total}>
                     <span aria-hidden className={styles.bar}>
-                      <span className={styles.fill} style={{ width: `${String(row.share)}%` }} />
+                      <span className={styles.fill} style={{ "--fill": `${String(row.share)}%` }} />
                     </span>
                     <span className={styles.net}>{money(row.net)}</span>
                   </span>

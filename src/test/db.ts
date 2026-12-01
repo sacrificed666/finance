@@ -1,6 +1,6 @@
 import type { Mock } from "vitest";
 
-export interface QueryResult {
+interface QueryResult {
   rows: unknown[];
   rowCount: number;
 }

@@ -22,7 +22,7 @@ import {
 import SubscriptionSheet from "@/features/transactions/ui/SubscriptionSheet/SubscriptionSheet";
 import { usePersistentState } from "@/shared/hooks/usePersistentState";
 import { useI18n } from "@/shared/i18n/useI18n";
-import { formatMonth, formatMonthText } from "@/shared/lib/date";
+import { formatMonthText } from "@/shared/lib/date";
 import { oneOf, sortItems, type SortDirection, LIST_TOOLS_AT } from "@/shared/lib/listing";
 import { formatMoney } from "@/shared/lib/money";
 import AddButton from "@/shared/ui/AddButton/AddButton";
@@ -30,6 +30,7 @@ import Card from "@/shared/ui/Card/Card";
 import EmptyState from "@/shared/ui/EmptyState/EmptyState";
 import FilterPills from "@/shared/ui/FilterPills/FilterPills";
 import Icon from "@/shared/ui/Icon/Icon";
+import { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 import SortSelect from "@/shared/ui/SortSelect/SortSelect";
 import SummaryPanel from "@/shared/ui/SummaryPanel/SummaryPanel";
 import Toolbar from "@/shared/ui/Toolbar/Toolbar";
@@ -90,7 +91,6 @@ const SubscriptionsCard = ({ month }: SubscriptionsCardProps) => {
   return (
     <Card
       title={t("tx.subs")}
-      subtitle={t("tx.subs.subtitle")}
       icon="device"
       action={
         state.subscriptions.length > 0 ? <AddButton size="sm" onClick={add} label={t("common.add")} /> : undefined
@@ -114,7 +114,7 @@ const SubscriptionsCard = ({ month }: SubscriptionsCardProps) => {
                 <Unit>{t("common.perMonth")}</Unit>
               </>
             }
-            meta={`${formatMonth(month)} · ${t("tx.subs.countOf", { n: billed.length, total: state.subscriptions.length })}`}
+            meta={t("tx.subs.countOf", { n: billed.length, total: state.subscriptions.length })}
           >
             <p className={styles.perYear}>
               {t("tx.subs.perYear", { amount: formatMoney(total * 12, base, { compact: true }) })}
@@ -143,7 +143,7 @@ const SubscriptionsCard = ({ month }: SubscriptionsCardProps) => {
               {view === "now" ? t("tx.subs.noneThisMonth", { month: formatMonthText(month) }) : t("filter.noMatches")}
             </p>
           ) : (
-            <ul className={styles.rows}>
+            <ItemList>
               {visible.map((subscription) => (
                 <SubscriptionRow
                   key={subscription.id}
@@ -153,7 +153,7 @@ const SubscriptionsCard = ({ month }: SubscriptionsCardProps) => {
                   onOpen={setTarget}
                 />
               ))}
-            </ul>
+            </ItemList>
           )}
         </>
       )}

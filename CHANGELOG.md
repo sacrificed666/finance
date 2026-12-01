@@ -4,6 +4,57 @@ All notable changes to Finance are documented here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Changed
+
+- 🟢 One lime button per view, as the Von Restorff effect asks: beside a page's own main action, such as **Add** on Expenses, the top bar's **New entry** goes quiet; elsewhere it stays lime.
+- 🧭 Empty states always offer a way forward (NN/g): the recent entries, where the money went and the health score now offer **Add an expense**.
+- 🔔 Toasts are announced from a live region the page has from the start, so screen readers hear each one, and a toast holds while the pointer is over it or the focus is in it.
+- 📝 Forms follow the NN/g and Baymard advice on errors: **Save** stays on, a blank form says nothing, a refused save names the problem under the form and takes the focus to the field to fix, and a change that brings a new problem names it at once. A state that is not a mistake, such as a balance that already matches, still shows at once.
+- 🎚️ Meters fill with a rounded clip instead of a width, so a new value never moves the layout.
+- ⌨️ Focus and jumps stop clear of the floating tab bar on phones and tablets (`scroll-padding`), and a picker's list no longer scrolls the page when it reaches its end.
+- 👆 A tap acts at once: `touch-action: manipulation` drops the double-tap zoom delay, and the press light marks a tap instead of the grey flash.
+- 📰 Headings break into even lines and paragraphs keep their last word company (`text-wrap: balance` and `pretty`), and the copy uses typographic apostrophes (’) in every language.
+- 🔎 The ledger's filters reach further: what an entry has (a note, tags, a receipt, a split across categories or a bank origin), an amount range in the base currency, from and up to, and the currency when entries come in more than one; saved views keep them too.
+- ⚙️ Settings read as rows, as in the DevOps platform: each setting's name and hint on the left and its control on the right, split by hairlines, and a narrow card puts the control under its name (`SettingRow`). The calendar link turns on and off with a switch, notifications are rows with their explanation in small print under them, and each exchange rate sits beside its currency.
+- 🧱 The settings cards run on in two columns on tablets, so a short card beside a tall one leaves no hole.
+- 📊 On phones the trend chart of a page's headline block is a short band, so the figures under it come into view sooner.
+- 📋 The reports' export menu stays beside the title on phones while the period switches wrap under it, and on tablets it stays at the end of their row.
+- 🔤 A card's name keeps room for a word or two: a long note beside it wraps first instead of squeezing the name to a letter (German "Man schuldet dir" on accounts at 1024 px).
+- ⏳ A deposit or bond that is still running shows its term as a bar from the day it opened to the day it ends, with how long is left, instead of two separate date facts; four facts share one row.
+- 🧱 The rows of data actions, sign-in methods, recent sign-ins, passkeys and matured investments are the same rows as every list, with their button or state at the end and moving under the words on a narrow card; a destructive row is tinted red.
+- 🚦 CI skips the build, the browser tests and the image when only the docs change, cancels older runs of `development`, installs quicker, and the browser tests start the build of the build job instead of building it twice more; the hourly monitor checks out only its check and skips the weekly Lighthouse run, and a release build of the image starts from the layers CI already built.
+- ⬆️ Every package on its latest version: Next.js 16.4.6, PGlite 0.6 for the throwaway databases, SimpleWebAuthn 14.1, Vite 8.4, Vitest 5.1, jsdom 31, jest-dom 8, Node types 26, Playwright 1.65, Lighthouse 13.6, Sass 1.108, oxlint 1.96 and oxfmt 0.81 (the code is formatted again with it); Auth.js stays on its newest 5 beta.
+- 🧭 A glass side panel replaces the top bar on laptops: pages in groups with their keys, the open page on a capsule of its colour that glides to the next one, the account and a way out at its foot, and a rail of icons on narrower laptops; a capsule of glass over the page holds search, the save, hiding amounts, **New entry** and the settings.
+- 🪟 Tiles are glass: a rim of light, a corner lit in the colour of their subject and a glint under the pointer, over a backdrop whose light follows the mouse; fields are wells, what is chosen is ink on light and lime glass on dark, and sheets open as a tile in the middle of the screen.
+- 🔤 Page titles, the sign-in headline and the figure a page leads with are set in Unbounded, with a lime line above each title.
+- 🌊 Blocks rise as a page opens, charts grow every time, figures count up, a press sends a ring of light, switches stretch their knob and a new theme spreads as a circle from the picker.
+- 📱 The tab bar wears each page's colour, and **More** on phones can sign out.
+- 📅 Month and period switchers are one capsule with steps; the month opens a list of the year back and the planned months with their figures, and <kbd>[</kbd> and <kbd>]</kbd> step through them.
+- 🗂️ Secondary header actions sit behind **More actions**: the first debt, loan and goal on Accounts, CSV and PDF on Reports.
+- 🗒️ Card heads are one line with a short note, and descriptive subtitles are gone; figure tiles count up and show a meter where they are a share; dates in rows say how far they are.
+- 📊 Monthly columns show each month's net over the bars and the average as a dashed line; summary bands lead with a larger tinted figure.
+- 🔎 Cards tell more: each account's change this month, each place's average and share, each large expense's share, what an income source brings a month, what tomorrow allows if nothing goes out today, and spending against last month by this day.
+- 🧱 Lists in cards share one row: subscriptions, recurring rules, budgets, places, coming up, goals, debts, instalments, money owed, income, events, wishes and the largest expenses each have a mark, a name with its status, a line of when, a figure with a line under it and a bar where there is a share; long names and lines wrap to two lines instead of being cut, budgets wear their category's disc, goals show the share saved, and instalments their progress.
+- 🗂️ A card too narrow for its name, note and action on one line puts the note under the name and keeps the action at the end; the month tile on the overview shows its labels whole, and the subscriptions summary no longer repeats the page's month.
+- 🧹 Fields, pickers, the date picker, the palette, chips, meters, sliders, tick boxes and calendar days share the glass treatment; unused styles, tokens, exports and messages are gone.
+
+### Added
+
+- ⌨️ <kbd>?</kbd> and the command palette list every keyboard shortcut, and a held finger shows the name of an icon-only button.
+
+### Fixed
+
+- 📱 Nothing scrolls a phone sideways down to 320 px: quick add, the ledger's kind filter, the profile level, restoring default categories and long achievement names stay inside their tiles.
+- 🎚️ Segmented controls keep equal segments while every word fits and give each its own width when one would be cut, with the thumb measured under the chosen one.
+- 🔢 A headline figure or summary figure too long for its line is set smaller instead of running into the chart beside it.
+- 🧷 What a press changes no longer moves what is next to it: **Select** and **Done**, **Copy** and **Copied**, **Add** and **Added**, and the arrows of the month and period switchers keep their place.
+- 🪟 Opening a sheet in development no longer plays a closing copy of it over the new one.
+- ✂️ Rows of sign-in methods and data actions, ledger day heads, the ledger summary and hero comparisons wrap as whole parts on narrow screens, and long names in narrow tiles are hyphenated.
+- 🧮 An amount over a trillion is refused instead of saved, and notes and debt names have a length limit.
+- 🌍 German and Polish month counts on the profile read correctly.
+- 🧾 The ledger no longer repeats its count and month in the head, which said "across every month" for a quarter or a year; the line over the list counts what is shown.
+- ⌨️ Single-key shortcuts are not held up by a closing sheet's leaving copy.
+
 ## [1.0.0] - 2026-11-01
 
 The first release.

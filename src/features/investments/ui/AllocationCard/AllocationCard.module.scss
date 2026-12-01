@@ -12,6 +12,7 @@
   @include text-xs;
   border-radius: var(--radius-full);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.25rem 0.625rem;
   font-weight: 600;
   color: var(--color-text-secondary);

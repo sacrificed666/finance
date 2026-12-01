@@ -16,6 +16,7 @@ import AddButton from "@/shared/ui/AddButton/AddButton";
 import Card from "@/shared/ui/Card/Card";
 import EmptyState from "@/shared/ui/EmptyState/EmptyState";
 import Icon from "@/shared/ui/Icon/Icon";
+import { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 import OptionPicker from "@/shared/ui/OptionPicker/OptionPicker";
 import SearchInput from "@/shared/ui/SearchInput/SearchInput";
 import SegmentedControl from "@/shared/ui/SegmentedControl/SegmentedControl";
@@ -81,7 +82,7 @@ const IncomeListCard = ({ onAdd, onEdit }: IncomeListCardProps) => {
   return (
     <Card
       title={t("income.all")}
-      subtitle={subtitle}
+      note={subtitle}
       icon="banknote"
       action={
         plannedCount > 0 ? (
@@ -142,11 +143,11 @@ const IncomeListCard = ({ onAdd, onEdit }: IncomeListCardProps) => {
           )}
           {visible.length === 0 && <p className={styles.none}>{t("filter.noMatches")}</p>}
           {visible.length > 0 && sort === "amount" && (
-            <ul className={styles.rows}>
+            <ItemList>
               {sortItems(visible, (tx) => incomeInBase(state, tx), direction).map((tx) => (
                 <IncomeRow key={tx.id} tx={tx} onEdit={onEdit} />
               ))}
-            </ul>
+            </ItemList>
           )}
           {visible.length > 0 && sort === "date" && (
             <div className={styles.months}>
@@ -164,11 +165,11 @@ const IncomeListCard = ({ onAdd, onEdit }: IncomeListCardProps) => {
                         <span className={styles.subtotal}>{formatMoney(subtotal, base, { sign: true })}</span>
                       )}
                     </h3>
-                    <ul className={styles.monthRows}>
+                    <ItemList>
                       {entries.map((tx) => (
                         <IncomeRow key={tx.id} tx={tx} onEdit={onEdit} />
                       ))}
-                    </ul>
+                    </ItemList>
                   </section>
                 );
               })}

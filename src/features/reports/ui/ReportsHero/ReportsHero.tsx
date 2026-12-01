@@ -71,6 +71,7 @@ const ReportsHero = ({ r, previous: previousName, action }: ReportsHeroProps) =>
         current.income > 0 && previous.income > 0
           ? { text: t("reports.pp", { delta: signed(rate - before) }), good: rate >= before }
           : undefined,
+      meter: current.income > 0 ? { value: Math.max(0, rate), max: 100 } : undefined,
     },
     {
       label: t("tx.stat.daily"),

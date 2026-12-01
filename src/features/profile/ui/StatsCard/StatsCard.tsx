@@ -68,7 +68,7 @@ const StatsCard = ({ facts }: StatsCardProps) => {
   ];
 
   return (
-    <Card title={t("profile.stats.title")} subtitle={t("profile.stats.subtitle")} icon="chart">
+    <Card title={t("profile.stats.title")} icon="chart">
       <dl className={styles.grid}>
         {tiles.map((tile) => (
           <div key={tile.label} className={styles.tile}>

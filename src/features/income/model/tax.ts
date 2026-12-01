@@ -8,7 +8,7 @@ interface YearFigures {
 }
 
 // The minimum wage and living minimum each tax year starts with
-export const TAX_YEARS: Readonly<Record<number, YearFigures>> = {
+const TAX_YEARS: Readonly<Record<number, YearFigures>> = {
   2025: { minimumWage: 8000, livingMinimum: 3028 },
   2026: { minimumWage: 8647, livingMinimum: 3328 },
 };
@@ -18,7 +18,7 @@ const KNOWN_YEARS = Object.keys(TAX_YEARS)
   .map(Number)
   .toSorted((a, b) => a - b);
 
-export interface TaxYearValues extends YearFigures {
+interface TaxYearValues extends YearFigures {
   year: number;
   known: boolean;
 }
@@ -43,14 +43,14 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 export const ESV_MIN_UAH = esvMinimum(CURRENT_YEAR);
 
-export interface TaxComponent {
+interface TaxComponent {
   id: string;
   labelKey: MessageKey;
   ratePct?: number;
   fixedUAH?: number;
 }
 
-export interface TaxRegime {
+interface TaxRegime {
   id: TaxRegimeId;
   labelKey: MessageKey;
   shortKey: MessageKey;
@@ -213,7 +213,7 @@ export const profileFromRegime = (id: TaxRegimeId, previous?: Partial<TaxProfile
   };
 };
 
-export interface TaxBreakdown {
+interface TaxBreakdown {
   gross: number;
   vat: number;
   taxable: number;

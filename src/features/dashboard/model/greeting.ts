@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import { fetchProfile } from "@/features/profile/api/profile";
 
-export type GreetingKey = "dash.greeting.morning" | "dash.greeting.afternoon" | "dash.greeting.evening";
+type GreetingKey = "dash.greeting.morning" | "dash.greeting.afternoon" | "dash.greeting.evening";
 
 // The greeting for an hour: morning from 5, afternoon from 12, evening from 18
 export const greetingKey = (hour: number): GreetingKey => {

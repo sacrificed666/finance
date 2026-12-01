@@ -27,6 +27,7 @@ import Callout from "@/shared/ui/Callout/Callout";
 import ConfirmDialog from "@/shared/ui/ConfirmDialog/ConfirmDialog";
 import PageBody from "@/shared/ui/PageBody/PageBody";
 import PageHeader from "@/shared/ui/PageHeader/PageHeader";
+import PopMenu, { PopMenuButton } from "@/shared/ui/PopMenu/PopMenu";
 import Split from "@/shared/ui/Split/Split";
 
 import styles from "./AccountsPage.module.scss";
@@ -91,18 +92,29 @@ const AccountsPage = () => {
     setDeleting(null);
   };
 
+  // The kinds of record the page has none of yet, offered behind More actions
+  const firstOnes = [
+    state.debts.length === 0 && { label: t("balance.addDebt"), start: () => setDebt("new") },
+    state.receivables.length === 0 && { label: t("receivables.add"), start: () => setReceivable("new") },
+    state.goals.length === 0 && { label: t("goals.add"), start: () => setGoal("new") },
+  ].filter((item) => item !== false);
+
   return (
     <>
       <PageHeader
         title={t("nav.accounts")}
         action={
           <div className={styles.actions}>
-            {state.debts.length === 0 && <AddButton onClick={() => setDebt("new")} label={t("balance.addDebt")} />}
-            {state.receivables.length === 0 && (
-              <AddButton onClick={() => setReceivable("new")} label={t("receivables.add")} />
-            )}
-            {state.goals.length === 0 && <AddButton onClick={() => setGoal("new")} label={t("goals.add")} />}
             <AddButton variant="primary" onClick={() => setAccount("new")} label={t("balance.addAccount")} />
+            {firstOnes.length > 0 && (
+              <PopMenu label={t("common.moreActions")}>
+                {firstOnes.map((item) => (
+                  <PopMenuButton key={item.label} icon="plus" onClick={item.start}>
+                    {item.label}
+                  </PopMenuButton>
+                ))}
+              </PopMenu>
+            )}
           </div>
         }
       />

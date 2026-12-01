@@ -1,6 +1,6 @@
 import type { InvestmentKind, Valuation } from "@/features/data/model/types";
 
-export interface InvestmentKindInfo {
+interface InvestmentKindInfo {
   value: InvestmentKind;
   icon: string;
   valuation: Valuation;

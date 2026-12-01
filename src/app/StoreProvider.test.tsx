@@ -231,7 +231,7 @@ describe("StoreProvider", () => {
     server.patchStatus = 401;
     addEntry(expense("t1"));
     await waitFor(() => expect(outbox.writeOutbox).toHaveBeenCalled());
-    expect(seen.sync?.sync).toBe("error");
+    await waitFor(() => expect(seen.sync?.sync).toBe("error"));
     const calls = fetchMock.mock.calls.length;
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
     await act(async () => {

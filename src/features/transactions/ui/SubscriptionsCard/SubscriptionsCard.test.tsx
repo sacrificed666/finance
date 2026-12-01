@@ -55,11 +55,11 @@ describe("SubscriptionsCard", () => {
     expect(screen.getByText("4,806 ₴ a year")).toBeInTheDocument();
     expect(screen.getByText("300 ₴")).toBeInTheDocument();
     expect(screen.getByText("100.50 ₴")).toBeInTheDocument();
-    expect(screen.getAllByRole("listitem").map((row) => row.querySelector("[class*=name]")?.textContent)).toEqual([
+    expect(screen.getAllByRole("listitem").map((row) => row.querySelector("[class*=title]")?.textContent)).toEqual([
       "Cloud",
       "Video",
     ]);
-    expect(screen.getByText("1,206 ₴ · every year on 20 Jan")).toBeInTheDocument();
+    expect(screen.getByText(/^1,206 ₴ · every year on 20 Jan · next in 3 months$/u)).toBeInTheDocument();
   });
 
   it("orders them by price on request once there are enough to sort", async () => {

@@ -24,7 +24,7 @@ import { isRecord, readString } from "@/shared/lib/guards";
 import { openRecord, sealedIn, sealRecord } from "@/shared/lib/secrets";
 import { mapInOrder } from "@/shared/lib/sequence";
 
-export interface StateEnvelope {
+interface StateEnvelope {
   state: AppState;
   revision: string;
 }
@@ -202,7 +202,7 @@ async function removeRecords(
   );
 }
 
-export interface SaveResult {
+interface SaveResult {
   revision: string;
   stale: boolean;
   written: number;

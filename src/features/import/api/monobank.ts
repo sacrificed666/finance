@@ -14,7 +14,7 @@ const CURRENCY_CODES: Partial<Record<number, Currency>> = { 980: "UAH", 840: "US
 export const MONO_SPACING_MS = 61_000;
 export const MONO_MAX_RANGE_S = 31 * 86_400 + 3_600;
 
-export interface MonoAccount {
+interface MonoAccount {
   id: string;
   kind: "card" | "jar";
   currency: Currency | null;

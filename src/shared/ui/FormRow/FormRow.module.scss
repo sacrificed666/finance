@@ -3,6 +3,7 @@
 // Stacked on phones; from small tablets in equal columns, or one a little wider
 .row {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 1rem 0.75rem;
 

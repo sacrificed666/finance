@@ -60,7 +60,7 @@ export const fetchBankStatus = async (): Promise<BankStatus | null> => {
   return bankStatusOf(await response.json().catch(() => null));
 };
 
-export type BankRefresh = { status: BankStatus } | { waitSeconds: string } | { failed: true };
+type BankRefresh = { status: BankStatus } | { waitSeconds: string } | { failed: true };
 
 // Asks the bank for fresh balances; Monobank answers once a minute
 export const refreshBankStatus = async (token?: string): Promise<BankRefresh> => {
@@ -91,7 +91,7 @@ const problemOf = (body: unknown): BankProblem => {
   return { kind: "failed" };
 };
 
-export type BankAnswer = { ok: true; status: BankStatus } | { ok: false; problem: BankProblem };
+type BankAnswer = { ok: true; status: BankStatus } | { ok: false; problem: BankProblem };
 
 // Sends JSON to a bank address and reads the linked bank back
 const sendBank = async (url: string, payload: object): Promise<BankAnswer> => {
@@ -138,7 +138,7 @@ const lineOf = (row: unknown): MonoLine | null => {
   };
 };
 
-export type StatementAnswer = { ok: true; items: MonoLine[] } | { ok: false; problem: BankProblem };
+type StatementAnswer = { ok: true; items: MonoLine[] } | { ok: false; problem: BankProblem };
 
 // One account's operations between two moments, in seconds
 export const fetchStatement = async (account: string, from: number, to: number): Promise<StatementAnswer> => {
@@ -163,7 +163,7 @@ export const lastDays = (days: number): { from: number; to: number } => {
 // Waits a second
 const second = () => new Promise((resolve) => setTimeout(resolve, 1000));
 
-export interface StatementHooks {
+interface StatementHooks {
   stopped: () => boolean;
   onLoad: () => void;
   onWait: (seconds: number) => void;

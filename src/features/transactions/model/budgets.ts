@@ -4,7 +4,7 @@ import { budgetLimit, movedIn, spentInBudget } from "@/features/transactions/mod
 import { addDays, addMonths, dateInMonth, daysBetween, daysInMonth, monthOf } from "@/shared/lib/date";
 import { convert, type Currency } from "@/shared/lib/money";
 
-export interface BudgetTotals {
+interface BudgetTotals {
   limit: number;
   spent: number;
   over: number;

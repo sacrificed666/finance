@@ -11,7 +11,7 @@ export interface CoinQuote {
   icon?: string;
 }
 
-export type CoinQuotes = Record<string, CoinQuote>;
+type CoinQuotes = Record<string, CoinQuote>;
 
 // Why CoinGecko could not price the coins
 export class CoinGeckoError extends Error {

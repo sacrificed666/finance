@@ -282,11 +282,15 @@ export interface SavedView {
   accountId: string;
   tag: string;
   timing: "all" | "posted" | "planned";
+  currency?: Currency;
+  trait?: "note" | "tags" | "receipt" | "split" | "bank";
+  least?: string;
+  most?: string;
 }
 
 export type ThemePref = "system" | "light" | "dark";
 
-export type RatesSource = "manual" | "nbu" | "monobank";
+type RatesSource = "manual" | "nbu" | "monobank";
 
 export interface Settings {
   baseCurrency: Currency;

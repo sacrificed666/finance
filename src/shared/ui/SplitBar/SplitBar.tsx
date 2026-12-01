@@ -2,7 +2,7 @@ import { cx } from "@/shared/lib/cx";
 
 import styles from "./SplitBar.module.scss";
 
-export interface SplitBarPart {
+interface SplitBarPart {
   id: string;
   value: number;
   color: string;

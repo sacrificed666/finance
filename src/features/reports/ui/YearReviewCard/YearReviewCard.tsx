@@ -23,7 +23,7 @@ const YearReviewCard = ({ year, period, currency }: YearReviewCardProps) => {
   // A short signed amount in the base currency
   const money = (amount: number) => formatMoney(amount, currency, { compact: true, sign: true });
   return (
-    <Card title={t("reports.review")} subtitle={period} icon="star">
+    <Card title={t("reports.review")} note={period} icon="star">
       <div className={styles.tiles}>
         <div className={styles.tile}>
           <p className={styles.caption}>{t("reports.bestMonth")}</p>

@@ -11,17 +11,10 @@
 
 // A card in the shape of the real one: its mark and name, then its body
 .card {
-  @include glass;
+  @include tile;
   display: flex;
-  min-width: 0;
   flex-direction: column;
   gap: 1rem;
-  border-radius: var(--radius-lg);
-  padding: var(--card-padding);
-
-  @include from(sm) {
-    padding: 1.25rem 1.375rem 1.375rem;
-  }
 }
 
 .head {
@@ -49,10 +42,10 @@
   height: 0.6875rem;
 }
 
-.subtitle {
-  width: 11rem;
-  max-width: 90%;
-  height: 0.5625rem;
+// A short note on the title's line, at its end
+.note {
+  width: 4.5rem;
+  height: 0.625rem;
 }
 
 .action {
@@ -119,7 +112,7 @@
   margin-inline: auto;
 }
 
-// Tiles inside a card, two a row on phones (or one, for tall cards) and their own count wider
+// Tiles inside a card, two a row on phones (one for tall cards), more when wider
 .tiles {
   display: grid;
   grid-template-columns: repeat(var(--phone-cols, 2), minmax(0, 1fr));
@@ -212,18 +205,11 @@
 }
 
 .heroTile {
-  @include glass;
-  @include glow;
+  @include ink-tile;
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 1.25rem;
-  border-radius: var(--radius-lg);
-  padding: 1.125rem 1.125rem 1.25rem;
-
-  @include from(sm) {
-    padding: 1.375rem 1.5rem 1.5rem;
-  }
 }
 
 .heroLabel {
@@ -300,7 +286,7 @@
   min-width: 0;
   align-content: start;
   gap: 0.75rem;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-tile);
   padding: 1rem;
 
   @include from(sm) {
@@ -350,5 +336,5 @@
 
 .insight {
   height: 3.75rem;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-tile);
 }

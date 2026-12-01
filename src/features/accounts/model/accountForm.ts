@@ -106,7 +106,7 @@ export const addHolding = (form: AccountForm, makeKey: () => string): AccountFor
 // The opening balance typed, an empty field counting as zero
 const openingOf = (form: AccountForm) => parseAmount(form.openingBalance.trim() === "" ? "0" : form.openingBalance);
 
-export interface AccountProblem {
+interface AccountProblem {
   key:
     | "balance.acc.problem.name"
     | "balance.acc.problem.opening"

@@ -1,40 +1,78 @@
 @use "@/shared/styles/mixins" as *;
 
-// Sticks under the top edge on phones; tablets have the top bar instead
-.header {
-  position: sticky;
-  top: max(0.5rem, env(safe-area-inset-top));
-  z-index: 40;
-  margin-bottom: 1rem;
+// One capsule of glass over the page, on screens that have the side panel
+.bar {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  inline-size: 100%;
+  max-inline-size: var(--content-width);
+  margin-inline: auto;
+  padding: 0.375rem;
+  border-radius: var(--radius-full);
+  @include glass;
 
-  @include from(md) {
-    display: none;
+  @include with-panel {
+    display: flex;
   }
 
   @include hide-in-print;
 }
 
-// The brand on its own and the search beside it; the brand reads its width
-.bar {
-  container: topbar / inline-size;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-// The eye opens the group at the right, the size of search
-.amounts {
-  margin-left: auto;
-  width: 2.75rem;
-  height: 2.75rem;
-}
-
-// A round pane with the magnifier, at the far end
+// The search look-alike fills what the rest leaves; it opens the palette
 .search {
-  @include glass-strong;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+// The round buttons at the end of the bar, as tall as the search
+.round,
+.settings {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+
+// The app's main action, in lime
+.add {
+  @include btn-gradient;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2.5rem;
+  padding-inline: 0.875rem 1.125rem;
+  border-radius: var(--radius-full);
+  font-size: var(--text-md);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+// One lime per view: beside a page's own main action the app's one goes quiet
+:global(body):has(main [data-main-action]) .add {
+  background-color: var(--color-fill);
+  box-shadow: var(--edge);
+  color: var(--color-text);
+
+  @include live-hover {
+    background-color: var(--hover-fill);
+    box-shadow: var(--hover-edge);
+  }
+}
+
+// The settings as a round button; it wears the chosen look while open
+.settings {
   @include icon-btn;
-  width: 2.75rem;
-  height: 2.75rem;
-  flex-shrink: 0;
+  flex: none;
+  background: var(--color-fill);
+  box-shadow: var(--edge);
   color: var(--color-text-secondary);
+
+  &[aria-current="page"] {
+    background: var(--chosen);
+    box-shadow: var(--chosen-edge);
+    color: var(--on-chosen);
+  }
+
+  @include forced-chosen;
 }

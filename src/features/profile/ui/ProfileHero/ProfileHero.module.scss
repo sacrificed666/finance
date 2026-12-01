@@ -104,12 +104,12 @@
   position: absolute;
   inset: 0.5rem;
   border-radius: var(--radius-full);
-  background-color: var(--glass-tint-strong);
+  background-color: var(--color-surface);
 }
 
 .ringLabel {
   position: relative;
-  font-size: 11px;
+  font-size: var(--text-3xs);
   font-weight: 600;
   letter-spacing: 0.025em;
   text-transform: uppercase;
@@ -124,9 +124,10 @@
   color: var(--color-text);
 }
 
+// Beside the ring while it has room, under it on the narrowest phones
 .levelText {
   min-width: 0;
-  flex: 1;
+  flex: 1 1 10rem;
 }
 
 .rank {
@@ -176,6 +177,7 @@
 .source {
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.5rem 0.75rem;
 }
 

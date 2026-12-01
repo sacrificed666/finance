@@ -6,7 +6,7 @@ import { convert, type Currency } from "@/shared/lib/money";
 
 export const HOUR_MS = 60 * 60 * 1000;
 
-export type PriceSource = "crypto" | "inzhur";
+type PriceSource = "crypto" | "inzhur";
 
 interface CoinWanted {
   coin: string;

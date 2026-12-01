@@ -17,6 +17,9 @@ const SERIES_COUNT = 14;
 // The custom property of a series colour, wrapping past the last one
 export const seriesColor = (slot: number): string => `var(--series-${String(((slot - 1) % SERIES_COUNT) + 1)})`;
 
+// The same colour as bare channels, for the lights of a tile tinted with it
+export const seriesChannels = (slot: number): string => `var(--series-${String(((slot - 1) % SERIES_COUNT) + 1)}-rgb)`;
+
 // Round axis steps from zero to the maximum: 1, 2, 2.5 or 5 times a power of 10
 export const niceTicks = (max: number, count = 4): number[] => {
   if (max <= 0) return [0, 1];

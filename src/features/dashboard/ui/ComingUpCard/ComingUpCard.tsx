@@ -6,11 +6,12 @@ import { useCategoryName } from "@/features/data/model/useCategoryName";
 import { usePeriodLabel } from "@/features/income/model/usePeriodLabel";
 import { useI18n } from "@/shared/i18n/useI18n";
 import { cx } from "@/shared/lib/cx";
-import { formatDateShort, monthNamesShort, todayISO } from "@/shared/lib/date";
+import { formatDateShort, formatRelativeDay, monthNamesShort, todayISO } from "@/shared/lib/date";
 import { formatMoney } from "@/shared/lib/money";
 import Card from "@/shared/ui/Card/Card";
 import CardLink from "@/shared/ui/CardLink/CardLink";
 import IconDisc from "@/shared/ui/IconDisc/IconDisc";
+import ItemRow, { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 
 import styles from "./ComingUpCard.module.scss";
 
@@ -59,33 +60,41 @@ const ComingUpCard = () => {
   return (
     <Card
       title={t("dash.coming")}
-      subtitle={t("dash.coming.subtitle")}
+      note={t("dash.coming.subtitle")}
       icon="calendar"
       action={<CardLink href="/calendar" />}
     >
       {items.length > 0 ? (
-        <ul className={styles.rows}>
+        <ItemList>
           {items.map((item) => {
             const figure = amount(item);
             const incoming = item.kind === "income" || item.kind === "receivable";
             return (
-              <li key={item.id} className={styles.row}>
-                <span className={cx(styles.date, item.overdue && styles.late)}>
-                  <span className={styles.day}>{Number(item.date.slice(8))}</span>
-                  <span className={styles.month}>{monthNamesShort()[Number(item.date.slice(5, 7)) - 1]}</span>
-                </span>
-                <IconDisc colorSlot={item.slot} size="sm">
-                  {item.icon}
-                </IconDisc>
-                <span className={styles.text}>
-                  <span className={styles.title}>{title(item)}</span>
-                  <span className={cx(styles.meta, item.overdue && styles.lateText)}>{meta(item)}</span>
-                </span>
-                {figure && <span className={cx(styles.amount, incoming && styles.in)}>{figure}</span>}
-              </li>
+              <ItemRow
+                key={item.id}
+                mark={
+                  <>
+                    <span className={cx(styles.date, item.overdue && styles.late)}>
+                      <span className={styles.day}>{Number(item.date.slice(8))}</span>
+                      <span className={styles.month}>{monthNamesShort()[Number(item.date.slice(5, 7)) - 1]}</span>
+                    </span>
+                    <IconDisc colorSlot={item.slot} size="sm">
+                      {item.icon}
+                    </IconDisc>
+                  </>
+                }
+                title={title(item)}
+                meta={
+                  <span className={cx(item.overdue && styles.lateText)}>
+                    {item.overdue ? meta(item) : `${formatRelativeDay(item.date, today)} · ${meta(item)}`}
+                  </span>
+                }
+                value={figure ?? undefined}
+                tone={incoming ? "income" : undefined}
+              />
             );
           })}
-        </ul>
+        </ItemList>
       ) : (
         <p className={styles.empty}>{t("dash.coming.empty")}</p>
       )}

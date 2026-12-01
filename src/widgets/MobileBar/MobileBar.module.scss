@@ -1,0 +1,41 @@
+@use "@/shared/styles/mixins" as *;
+
+// The phone's top strip, scrolling away with the page; the side panel replaces it
+.header {
+  @include with-panel {
+    display: none;
+  }
+
+  @include hide-in-print;
+}
+
+// The brand on its own and the round buttons beside it; the brand reads its width
+.bar {
+  container: topbar / inline-size;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+}
+
+// The eye opens the group at the right, the size of search
+.amounts {
+  margin-left: auto;
+  width: var(--control-md);
+  height: var(--control-md);
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-tile);
+}
+
+// A round pane of glass with the magnifier, at the far end
+.search {
+  @include icon-btn;
+  width: var(--control-md);
+  height: var(--control-md);
+  flex-shrink: 0;
+  background: var(--glass-strong);
+  box-shadow: var(--shadow-tile);
+  color: var(--color-text);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+}

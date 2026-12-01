@@ -1,31 +1,22 @@
 @use "@/shared/styles/mixins" as *;
 
-.body {
-  @include space-y(0.75rem);
-}
-
+// When the reminders come, in small print under the settings
 .hint {
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--color-text-secondary);
-}
-
-.reason {
-  @include text-sm;
-  border-radius: var(--radius-in-card);
-  background-color: var(--color-fill);
-  padding: 0.75rem;
-  color: var(--color-text-secondary);
-}
-
-// A switch with its title and what it does, under a hairline
-.line {
-  border-top: 1px solid var(--color-separator);
+  @include caption;
+  margin-top: 0.875rem;
   padding-top: 0.75rem;
+  box-shadow: inset 0 1px 0 var(--color-line);
+  text-wrap: pretty;
+}
+
+// Where a browser cannot take notifications, a quiet word in place of the switch
+.status {
+  @include chip(warning);
 }
 
 .note {
   @include text-sm;
+  margin-top: 0.75rem;
 }
 
 .ok {

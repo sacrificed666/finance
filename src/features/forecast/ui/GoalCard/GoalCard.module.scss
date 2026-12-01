@@ -80,14 +80,14 @@
 
 .missed {
   @include text-sm;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text);
 }
 
 // A part of the card under a hairline
 .section {
   margin-top: 1rem;
-  border-top: 1px solid var(--color-separator);
+  border-top: 1px solid var(--color-line);
   padding-top: 0.75rem;
 }
 
@@ -125,6 +125,6 @@
 }
 
 .when {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text);
 }

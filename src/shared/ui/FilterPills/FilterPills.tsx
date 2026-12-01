@@ -6,7 +6,7 @@ import { cx } from "@/shared/lib/cx";
 
 import styles from "./FilterPills.module.scss";
 
-export interface PillOption<T extends string> {
+interface PillOption<T extends string> {
   value: T;
   label: string;
   count?: number;

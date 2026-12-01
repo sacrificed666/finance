@@ -3,7 +3,7 @@ import type { AppState } from "@/features/data/model/types";
 import { addDays } from "@/shared/lib/date";
 import { convert, ratesAt } from "@/shared/lib/money";
 
-export interface WeekdaySpend {
+interface WeekdaySpend {
   weekday: number;
   average: number;
 }

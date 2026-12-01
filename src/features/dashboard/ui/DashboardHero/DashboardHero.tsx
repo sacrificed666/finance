@@ -26,7 +26,7 @@ const signed = (value: number, text: string) => `${value >= 0 ? "+" : "−"}${te
 
 // The overview's headline: net worth, safe to spend today and the month so far
 const DashboardHero = () => {
-  const { state, base, month, today, soFar } = useMonthSummary();
+  const { state, base, month, today, soFar, before } = useMonthSummary();
   const { t, tp } = useI18n();
   const { settings } = state;
   const worth = netWorth(state, today);
@@ -95,7 +95,7 @@ const DashboardHero = () => {
       side={
         <div className={styles.sides}>
           <SafeTile safe={safeToSpend(state, today)} base={base} />
-          <MonthTile current={soFar} base={base} />
+          <MonthTile current={soFar} before={before} base={base} />
         </div>
       }
     />

@@ -15,6 +15,7 @@ import { formatMoney } from "@/shared/lib/money";
 import AddButton from "@/shared/ui/AddButton/AddButton";
 import Button from "@/shared/ui/Button/Button";
 import Card from "@/shared/ui/Card/Card";
+import { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 import SortSelect from "@/shared/ui/SortSelect/SortSelect";
 import SummaryPanel from "@/shared/ui/SummaryPanel/SummaryPanel";
 import Unit from "@/shared/ui/Unit/Unit";
@@ -51,7 +52,7 @@ const DebtsCard = ({ onAdd, onEdit }: DebtsCardProps) => {
   return (
     <Card
       title={t("balance.debts")}
-      subtitle={tp("balance.debts.subtitle", state.debts.length + instalments.length)}
+      note={tp("balance.debts.subtitle", state.debts.length + instalments.length)}
       icon="debt"
       action={
         <div className={styles.actions}>
@@ -98,14 +99,14 @@ const DebtsCard = ({ onAdd, onEdit }: DebtsCardProps) => {
           )}
         </SummaryPanel>
       )}
-      <div className={styles.rows}>
+      <ItemList>
         {visible.map((debt) => (
           <DebtRow key={debt.id} debt={debt} month={month} onEdit={onEdit} />
         ))}
         {instalments.map((rule) => (
           <InstalmentRow key={rule.id} rule={rule} />
         ))}
-      </div>
+      </ItemList>
       {state.debts.length > 0 && (
         <Button variant="ghost" size="sm" className={styles.plan} onClick={() => setPlanning(true)}>
           {t("payoff.open")}

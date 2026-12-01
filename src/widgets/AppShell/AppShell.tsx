@@ -1,11 +1,12 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Fragment, type ReactNode, useEffect, ViewTransition } from "react";
+import { Fragment, type ReactNode, useEffect } from "react";
 
 import { useStore, useSyncStatus } from "@/app/hooks";
 import { useShortcuts } from "@/features/commands/model/useShortcuts";
 import CommandPalette from "@/features/commands/ui/CommandPalette/CommandPalette";
+import ShortcutsSheet from "@/features/commands/ui/ShortcutsSheet/ShortcutsSheet";
 import { useSnapshotRecorder } from "@/features/dashboard/model/useSnapshotRecorder";
 import { useAutoRefresh } from "@/features/market/model/useAutoRefresh";
 import { useHiddenAmounts } from "@/features/settings/model/hiddenAmounts";
@@ -15,7 +16,8 @@ import { setAmountsHidden } from "@/shared/lib/money";
 import { pageItem } from "@/shared/lib/navigation";
 import Toast from "@/shared/ui/Toast/Toast";
 import Footer from "@/widgets/Footer/Footer";
-import NavBar from "@/widgets/NavBar/NavBar";
+import MobileBar from "@/widgets/MobileBar/MobileBar";
+import Sidebar from "@/widgets/Sidebar/Sidebar";
 import TabBar from "@/widgets/TabBar/TabBar";
 import TopBar from "@/widgets/TopBar/TopBar";
 
@@ -28,7 +30,7 @@ interface AppShellProps {
   children: ReactNode;
 }
 
-// The signed-in frame: the top bar or phone bars, the footer, palette and toast
+// The signed-in frame: panel and top bar or phone bars, footer, palette, toast
 const AppShell = ({ children }: AppShellProps) => {
   const { hydrated, loadError, reload, undo, dismissUndo } = useStore();
   const { undoLabel, restored } = useSyncStatus();
@@ -48,7 +50,7 @@ const AppShell = ({ children }: AppShellProps) => {
     document.documentElement.dataset.page = pageItem(pathname)?.tone ?? "dashboard";
   }, [pathname]);
 
-  // Marks the app entered after its first animations, so later pages skip them
+  // Marks the app entered after its first page, so later ones count their figures up
   useEffect(() => {
     if (!hydrated) return;
     const id = setTimeout(() => {
@@ -68,19 +70,26 @@ const AppShell = ({ children }: AppShellProps) => {
         {t("app.skip")}
       </a>
       <CommandPalette />
-      <div className={styles.frame}>
+      <ShortcutsSheet />
+      <div className={styles.shell}>
+        <Sidebar />
         <div className={styles.column}>
-          <NavBar />
+          <MobileBar />
           <TopBar />
           <main id="main" tabIndex={-1} className={styles.main}>
-            <ViewTransition key={pathname} enter="page-in" exit="page-out" default="none">
-              <div className={styles.page}>{page}</div>
-            </ViewTransition>
+            {/* A new page comes in afresh, its blocks rising a step apart */}
+            <div key={pathname} className={styles.page}>
+              {page}
+            </div>
           </main>
           <Footer />
         </div>
       </div>
       <TabBar />
+      {/* Present from the start, so a screen reader hears every toast that comes */}
+      <output aria-live="polite" className={styles.announce}>
+        {toast ?? ""}
+      </output>
       {toast && (
         <Toast key={toast} message={toast} actionLabel={t("common.undo")} onAction={undo} onDismiss={dismissUndo} />
       )}

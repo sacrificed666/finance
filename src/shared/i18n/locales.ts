@@ -7,7 +7,7 @@ export const DEFAULT_LOCALE: Locale = "en";
 // The cookie that tells the server the language before the account's data arrives
 export const LOCALE_COOKIE = "finance-locale";
 
-export interface LocaleInfo {
+interface LocaleInfo {
   name: string;
   english: string;
   intl: string;

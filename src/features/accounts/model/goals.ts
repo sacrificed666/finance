@@ -39,7 +39,7 @@ const progressOf = (
 };
 
 // What a goal holds: the money put aside by hand and its accounts' balances
-export const goalHave = (state: AppState, goal: Goal, balances: ReadonlyMap<string, number>): number =>
+const goalHave = (state: AppState, goal: Goal, balances: ReadonlyMap<string, number>): number =>
   goal.saved +
   (goal.accountIds ?? []).reduce((sum, id) => {
     const account = state.savings.find((item) => item.id === id);
@@ -112,7 +112,7 @@ export const initialGoalForm = (target: Goal | "new", currency: Currency): GoalF
         accountIds: target.accountIds ?? [],
       };
 
-export type GoalProblem = "goals.problem.name" | "goals.problem.target" | "goals.problem.saved";
+type GoalProblem = "goals.problem.name" | "goals.problem.target" | "goals.problem.saved";
 
 // What stops a goal from being saved, the first problem only, or null
 export const goalProblem = (form: GoalForm): GoalProblem | null => {

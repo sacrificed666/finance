@@ -36,7 +36,7 @@ describe("AccountsSpentCard", () => {
       ["cash", 300],
       ["", 100],
     ]);
-    renderWithStore(<AccountsSpentCard byAccount={r.current.byAccount} period="October 2026" currency="UAH" />, {
+    renderWithStore(<AccountsSpentCard byAccount={r.current.byAccount} currency="UAH" />, {
       state,
     });
     expect(screen.getByRole("heading", { name: "Spent by account" })).toBeInTheDocument();
@@ -48,10 +48,9 @@ describe("AccountsSpentCard", () => {
   it("stays away while one account paid for everything", () => {
     const one = { ...state, transactions: [spent("a", 600, "card")] };
     const r = report(one, "month", "2026-10");
-    const { container } = renderWithStore(
-      <AccountsSpentCard byAccount={r.current.byAccount} period="October 2026" currency="UAH" />,
-      { state: one },
-    );
+    const { container } = renderWithStore(<AccountsSpentCard byAccount={r.current.byAccount} currency="UAH" />, {
+      state: one,
+    });
     expect(container).toBeEmptyDOMElement();
   });
 });

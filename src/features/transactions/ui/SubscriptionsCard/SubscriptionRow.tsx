@@ -1,19 +1,17 @@
 "use client";
 
-import { monthlyPrice } from "@/features/dashboard/model/subscriptionsDue";
+import { monthlyPrice, nextCharge } from "@/features/dashboard/model/subscriptionsDue";
 import type { SubscriptionStatus } from "@/features/data/model/finmath";
 import type { Subscription } from "@/features/data/model/types";
 import { scheduleWhen } from "@/features/transactions/model/scheduleText";
 import StatusBadge from "@/features/transactions/ui/StatusBadge/StatusBadge";
 import { useI18n } from "@/shared/i18n/useI18n";
-import { cx } from "@/shared/lib/cx";
-import { formatMonthText } from "@/shared/lib/date";
+import { formatMonthText, formatRelativeDay, todayISO } from "@/shared/lib/date";
 import { formatMoney } from "@/shared/lib/money";
 import IconDisc from "@/shared/ui/IconDisc/IconDisc";
+import ItemRow from "@/shared/ui/ItemRow/ItemRow";
 import Money from "@/shared/ui/Money/Money";
 import Unit from "@/shared/ui/Unit/Unit";
-
-import styles from "./SubscriptionsCard.module.scss";
 
 interface SubscriptionRowProps {
   subscription: Subscription;
@@ -26,11 +24,14 @@ interface SubscriptionRowProps {
 const SubscriptionRow = ({ subscription, status, colorSlot, onOpen }: SubscriptionRowProps) => {
   const { t } = useI18n();
   const monthly = subscription.period === "monthly";
+  const today = todayISO();
+  const next = status === "ended" ? null : nextCharge(subscription, today);
   // When it charges, then when it starts or ends if that matters this month
   const schedule = [
     monthly
       ? scheduleWhen(t, subscription)
       : `${formatMoney(subscription.price, subscription.currency)} · ${scheduleWhen(t, subscription)}`,
+    next ? t("tx.subs.nextIn", { when: formatRelativeDay(next, today) }) : null,
     status === "upcoming" ? t("tx.subs.from", { month: formatMonthText(subscription.startMonth) }) : null,
     subscription.endMonth && status === "ended"
       ? t("tx.subs.endedIn", { month: formatMonthText(subscription.endMonth) })
@@ -43,28 +44,24 @@ const SubscriptionRow = ({ subscription, status, colorSlot, onOpen }: Subscripti
     .join(" · ");
 
   return (
-    <li>
-      <button
-        type="button"
-        onClick={() => onOpen(subscription)}
-        className={cx(styles.row, status !== "active" && styles.idle)}
-      >
+    <ItemRow
+      onPress={() => onOpen(subscription)}
+      idle={status !== "active"}
+      mark={
         <IconDisc colorSlot={colorSlot} size="lg">
           {subscription.icon}
         </IconDisc>
-        <span className={styles.body}>
-          <span className={styles.title}>
-            <span className={styles.name}>{subscription.name}</span>
-            <StatusBadge status={status} />
-          </span>
-          <span className={styles.meta}>{schedule}</span>
-        </span>
-        <span className={styles.cost}>
-          <Money amount={monthlyPrice(subscription)} currency={subscription.currency} className={styles.price} />
+      }
+      title={subscription.name}
+      badge={<StatusBadge status={status} />}
+      meta={schedule}
+      value={
+        <>
+          <Money amount={monthlyPrice(subscription)} currency={subscription.currency} />
           <Unit>{t("common.perMonth")}</Unit>
-        </span>
-      </button>
-    </li>
+        </>
+      }
+    />
   );
 };
 

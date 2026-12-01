@@ -23,7 +23,7 @@ interface StoreOptions {
 }
 
 // What the store went through, for the assertions of a test
-export interface StoreProbe {
+interface StoreProbe {
   state: AppState;
   undoLabels: (string | undefined)[];
 }

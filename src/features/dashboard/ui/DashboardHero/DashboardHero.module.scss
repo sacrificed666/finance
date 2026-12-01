@@ -32,7 +32,7 @@
   display: flex;
   min-width: 0;
   flex-direction: column;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-tile);
   padding: 1.125rem 1.125rem 1.25rem;
 
   @include from(sm) {
@@ -91,7 +91,9 @@
 
 .today {
   background-color: var(--color-accent-fill);
-  box-shadow: 0 0 0 2px var(--color-accent-soft);
+  box-shadow:
+    var(--edge-lit),
+    0 0 14px -2px rgb(var(--rgb-accent) / 0.7);
 }
 
 .ahead {
@@ -130,19 +132,26 @@
 }
 
 // In, out and kept: a name, a bar on one scale and the figure
+// The three flows share their columns, the names as wide as the longest one
 .flows {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  gap: 0.375rem 0.75rem;
   margin-top: auto;
   padding-top: 0.875rem;
+
+  > li {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
 }
 
 .flow {
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
   align-items: center;
-  gap: 0.75rem;
   border-radius: var(--radius-in-card);
   padding: 0.25rem 0.375rem;
   margin-inline: -0.375rem;
@@ -153,7 +162,6 @@ a.flow {
 }
 
 .flowName {
-  @include truncate;
   @include text-sm;
   font-weight: 600;
   color: var(--color-text-secondary);
@@ -170,7 +178,9 @@ a.flow {
   height: 1.375rem;
   overflow: hidden;
   border-radius: 0.4375rem;
-  background-color: var(--color-fill);
+  background: var(--well);
+  box-shadow: var(--well-edge);
+  forced-color-adjust: none;
 }
 
 .barIn,
@@ -197,4 +207,30 @@ a.flow {
     color-mix(in oklab, var(--color-income) 60%, transparent) 0 6px,
     color-mix(in oklab, var(--color-income) 28%, transparent) 6px 12px
   );
+}
+
+// How this month's spending stands against last month's by this day
+.compare {
+  margin-top: 0.75rem;
+  font-weight: 600;
+
+  &.up {
+    color: var(--color-income);
+  }
+
+  &.down {
+    color: var(--color-expense);
+  }
+}
+
+// What tomorrow allows if nothing goes out today, under the strip of days
+.tomorrow {
+  margin-top: 0.625rem;
+  font-weight: 600;
+
+  strong {
+    @include tnum;
+    color: var(--color-text);
+    font-weight: 800;
+  }
 }

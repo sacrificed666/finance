@@ -13,12 +13,15 @@ import {
   type LedgerScope,
   type LedgerSort,
   type LedgerTiming,
+  type LedgerTrait,
+  LEDGER_TRAITS,
 } from "@/features/transactions/model/ledger";
 import { useCategoryGroups } from "@/features/transactions/model/useCategoryGroups";
 import { useI18n } from "@/shared/i18n/useI18n";
 import { cx } from "@/shared/lib/cx";
 import { formatMonthShort } from "@/shared/lib/date";
 import type { SortDirection } from "@/shared/lib/listing";
+import { CURRENCIES, CURRENCY_SYMBOL, type Currency } from "@/shared/lib/money";
 import Button from "@/shared/ui/Button/Button";
 import FilterPills from "@/shared/ui/FilterPills/FilterPills";
 import Icon from "@/shared/ui/Icon/Icon";
@@ -26,6 +29,7 @@ import OptionPicker from "@/shared/ui/OptionPicker/OptionPicker";
 import SearchInput from "@/shared/ui/SearchInput/SearchInput";
 import SegmentedControl from "@/shared/ui/SegmentedControl/SegmentedControl";
 import SortSelect from "@/shared/ui/SortSelect/SortSelect";
+import TextInput from "@/shared/ui/TextInput/TextInput";
 import Toolbar from "@/shared/ui/Toolbar/Toolbar";
 import ToolbarSlot from "@/shared/ui/ToolbarSlot/ToolbarSlot";
 
@@ -73,6 +77,16 @@ const LedgerToolbar = ({
   const tagGroups = [
     { items: [{ value: "", label: t("filter.allTags") }, ...tags.map((tag) => ({ value: tag, label: `#${tag}` }))] },
   ];
+  // The kinds of entry the panel narrows to: with a note, tags, a receipt, a split
+  const traitGroups = [
+    {
+      items: [
+        { value: "", label: t("filter.trait.any") },
+        ...LEDGER_TRAITS.map((trait: LedgerTrait) => ({ value: trait, label: t(`filter.trait.${trait}`) })),
+      ],
+    },
+  ];
+  const currencies = CURRENCIES.filter((currency) => state.transactions.some((tx) => tx.currency === currency));
   const panel = useId();
   const [more, setMore] = useState(false);
   const extra = extraFilters(filter);
@@ -189,6 +203,47 @@ const LedgerToolbar = ({
                   groups={tagGroups}
                 />
               </ToolbarSlot>
+            )}
+            <ToolbarSlot>
+              <OptionPicker
+                size="sm"
+                label={t("filter.trait")}
+                value={filter.trait}
+                onChange={(trait) => set({ trait: LEDGER_TRAITS.find((entry) => entry === trait) ?? "" })}
+                groups={traitGroups}
+              />
+            </ToolbarSlot>
+            <fieldset className={styles.range}>
+              <legend className={styles.rangeName}>{t("filter.amount")}</legend>
+              <TextInput
+                size="sm"
+                inputMode="decimal"
+                prefix={CURRENCY_SYMBOL[state.settings.baseCurrency]}
+                aria-label={`${t("filter.amount")}, ${t("filter.amount.from")}`}
+                placeholder={t("filter.amount.from")}
+                value={filter.least}
+                onChange={(event) => set({ least: event.target.value })}
+              />
+              <TextInput
+                size="sm"
+                inputMode="decimal"
+                prefix={CURRENCY_SYMBOL[state.settings.baseCurrency]}
+                aria-label={`${t("filter.amount")}, ${t("filter.amount.to")}`}
+                placeholder={t("filter.amount.to")}
+                value={filter.most}
+                onChange={(event) => set({ most: event.target.value })}
+              />
+            </fieldset>
+            {currencies.length > 1 && (
+              <FilterPills<Currency | "">
+                label={t("filter.currency")}
+                options={[
+                  { value: "", label: t("filter.all") },
+                  ...currencies.map((currency) => ({ value: currency, label: CURRENCY_SYMBOL[currency] })),
+                ]}
+                value={filter.currency}
+                onChange={(currency) => set({ currency })}
+              />
             )}
             {showTiming && (
               <FilterPills<LedgerTiming>

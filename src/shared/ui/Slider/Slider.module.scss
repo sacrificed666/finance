@@ -1,78 +1,102 @@
+@use "@/shared/styles/mixins" as *;
+
+// A native slider: a well filled in lime up to its thumb, a lime disc with a halo
 .slider {
+  --thumb: 1.375rem;
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 28px;
+  height: 1.75rem;
   background: transparent;
   cursor: pointer;
   touch-action: pan-y;
 
-  // The track: accent up to the thumb, a well after it
+  // The rail: lime up to the thumb, a well after it
   &::-webkit-slider-runnable-track {
-    height: 8px;
+    height: 0.375rem;
     border-radius: var(--radius-full);
-    background: linear-gradient(
-      to right,
-      var(--color-accent) 0%,
-      var(--color-accent-strong) var(--fill, 50%),
-      var(--color-fill-strong) var(--fill, 50%),
-      var(--color-fill-strong) 100%
-    );
+    background: linear-gradient(to right, var(--color-accent-bright) var(--fill, 50%), var(--well) var(--fill, 50%));
+    box-shadow: var(--well-edge);
   }
 
   &::-moz-range-track {
-    height: 8px;
+    height: 0.375rem;
     border-radius: var(--radius-full);
-    background: var(--color-fill-strong);
+    background: var(--well);
+    box-shadow: var(--well-edge);
   }
 
   &::-moz-range-progress {
-    height: 8px;
+    height: 0.375rem;
     border-radius: var(--radius-full);
-    background: linear-gradient(to right, var(--color-accent), var(--color-accent-strong));
+    background: var(--color-accent-bright);
   }
 
-  // A white thumb ringed with the accent
+  // The thumb: a lime disc with a lit edge and a soft halo of its light
   &::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    margin-top: -6px;
-    height: 20px;
-    width: 20px;
+    margin-top: calc(0.1875rem - var(--thumb) / 2);
+    height: var(--thumb);
+    width: var(--thumb);
+    border: 0;
     border-radius: var(--radius-full);
-    background: #fff;
-    border: 2px solid var(--color-accent);
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.28);
-    transition: transform 120ms ease;
+    background: var(--color-accent-fill);
+    box-shadow:
+      var(--edge-lit),
+      0 0 0 0.25rem rgb(var(--rgb-accent) / 0.18),
+      0 4px 12px -4px rgb(var(--rgb-accent) / 0.6);
+    transition: box-shadow var(--duration-hover) var(--ease-hover);
   }
 
   &::-moz-range-thumb {
-    height: 20px;
-    width: 20px;
-    border: 2px solid var(--color-accent);
+    height: var(--thumb);
+    width: var(--thumb);
+    border: 0;
     border-radius: var(--radius-full);
-    background: #fff;
-    box-shadow: 0 2px 8px rgb(0 0 0 / 0.28);
+    background: var(--color-accent-fill);
+    box-shadow:
+      var(--edge-lit),
+      0 0 0 0.25rem rgb(var(--rgb-accent) / 0.18),
+      0 4px 12px -4px rgb(var(--rgb-accent) / 0.6);
   }
 
+  // Under the pointer or the keys the thumb's halo grows
   &:hover::-webkit-slider-thumb,
-  &:active::-webkit-slider-thumb {
-    transform: scale(1.12);
+  &:focus-visible::-webkit-slider-thumb {
+    box-shadow:
+      var(--edge-lit),
+      0 0 0 0.4375rem rgb(var(--rgb-accent) / 0.22),
+      0 4px 12px -4px rgb(var(--rgb-accent) / 0.6);
   }
 
+  &:hover::-moz-range-thumb,
+  &:focus-visible::-moz-range-thumb {
+    box-shadow:
+      var(--edge-lit),
+      0 0 0 0.4375rem rgb(var(--rgb-accent) / 0.22),
+      0 4px 12px -4px rgb(var(--rgb-accent) / 0.6);
+  }
+
+  // The keys' ring sits round the thumb, not the whole rail
   &:focus-visible {
     outline: none;
+    animation: none;
   }
 
   &:focus-visible::-webkit-slider-thumb {
-    box-shadow:
-      0 0 0 4px var(--color-accent-soft),
-      0 2px 8px rgb(0 0 0 / 0.28);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
   }
 
   &:focus-visible::-moz-range-thumb {
-    box-shadow:
-      0 0 0 4px var(--color-accent-soft),
-      0 2px 8px rgb(0 0 0 / 0.28);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  @media (forced-colors: active) {
+    &::-webkit-slider-thumb {
+      background: Highlight;
+    }
   }
 }

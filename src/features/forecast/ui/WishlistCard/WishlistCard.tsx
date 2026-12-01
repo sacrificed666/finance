@@ -12,6 +12,7 @@ import { formatMoney } from "@/shared/lib/money";
 import AddButton from "@/shared/ui/AddButton/AddButton";
 import Card from "@/shared/ui/Card/Card";
 import IconDisc from "@/shared/ui/IconDisc/IconDisc";
+import ItemRow, { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 import SummaryPanel from "@/shared/ui/SummaryPanel/SummaryPanel";
 
 import styles from "./WishlistCard.module.scss";
@@ -34,7 +35,6 @@ const WishlistCard = () => {
   return (
     <Card
       title={t("wish.title")}
-      subtitle={t("wish.subtitle")}
       icon="star"
       action={<AddButton size="sm" onClick={() => setSheet("new")} label={t("common.add")} />}
     >
@@ -49,22 +49,22 @@ const WishlistCard = () => {
           >
             <p className={styles.count}>{tp("wish.count", items.length)}</p>
           </SummaryPanel>
-          <ul className={styles.rows}>
+          <ItemList>
             {items.map((wish) => (
-              <li key={wish.id}>
-                <button type="button" onClick={() => setSheet(wish)} className={styles.row}>
+              <ItemRow
+                key={wish.id}
+                onPress={() => setSheet(wish)}
+                mark={
                   <IconDisc colorSlot={WISH_SLOT[wish.priority]} size="md">
                     {wish.icon}
                   </IconDisc>
-                  <span className={styles.text}>
-                    <span className={styles.name}>{wish.name}</span>
-                    <span className={styles.when}>{whenOf(wish)}</span>
-                  </span>
-                  <span className={styles.price}>{formatMoney(wish.price, wish.currency, { compact: true })}</span>
-                </button>
-              </li>
+                }
+                title={wish.name}
+                meta={whenOf(wish)}
+                value={formatMoney(wish.price, wish.currency, { compact: true })}
+              />
             ))}
-          </ul>
+          </ItemList>
         </>
       )}
       {sheet && <WishSheet key={sheet === "new" ? "new" : sheet.id} target={sheet} onClose={() => setSheet(null)} />}

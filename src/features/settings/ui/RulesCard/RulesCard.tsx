@@ -44,7 +44,7 @@ const RulesCard = () => {
   };
 
   return (
-    <Card id="rules" title={t("rules.title")} subtitle={t("rules.subtitle")} icon="sliders">
+    <Card id="rules" title={t("rules.title")} icon="sliders">
       <div className={styles.form}>
         <TextInput
           value={match}

@@ -7,6 +7,7 @@ import { readQr } from "@/features/transactions/model/qrReader";
 import { useI18n } from "@/shared/i18n/useI18n";
 import Button from "@/shared/ui/Button/Button";
 import Icon from "@/shared/ui/Icon/Icon";
+import SwapText from "@/shared/ui/SwapText/SwapText";
 
 import styles from "./TransactionSheet.module.scss";
 
@@ -37,7 +38,7 @@ const ScanReceipt = ({ onFound }: ScanReceiptProps) => {
     <div className={styles.scan}>
       <Button variant="ghost" size="sm" disabled={busy} onClick={() => input.current?.click()}>
         <Icon name="qr" size={14} />
-        {busy ? t("tx.scan.busy") : t("tx.scan")}
+        <SwapText words={[t("tx.scan"), t("tx.scan.busy")]} shown={busy ? 1 : 0} />
       </Button>
       {note && <output className={styles.scanNote}>{note}</output>}
       <input

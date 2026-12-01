@@ -4,7 +4,7 @@ import { taxObligations, type TaxObligation } from "@/features/income/model/taxC
 import { dateInMonth, daysInMonth, monthOf, todayISO } from "@/shared/lib/date";
 import { convert, ratesAt, type Currency } from "@/shared/lib/money";
 
-export type EventKind = "expense" | "income" | "transfer" | "tax" | "maturity" | "receivable" | "grace" | "wish";
+type EventKind = "expense" | "income" | "transfer" | "tax" | "maturity" | "receivable" | "grace" | "wish";
 
 export interface DayEvent {
   id: string;

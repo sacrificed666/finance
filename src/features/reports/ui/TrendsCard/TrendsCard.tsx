@@ -43,7 +43,7 @@ const TrendsCard = ({ r, spent, currency }: TrendsCardProps) => {
   };
 
   return (
-    <Card title={t("reports.trends")} subtitle={t("reports.trends.subtitle")} icon="trend">
+    <Card title={t("reports.trends")} icon="trend">
       <ul className={styles.grid} style={{ "--cols": columns, ...stretch }}>
         {shown.map((entry) => {
           const trend = r.trendOf(entry.id);

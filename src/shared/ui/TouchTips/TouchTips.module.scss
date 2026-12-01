@@ -1,0 +1,18 @@
+@use "@/shared/styles/mixins" as *;
+
+// A held icon's name in a small ink capsule over it
+.tip {
+  @include float-in;
+  --rise: 0.25rem;
+  position: fixed;
+  z-index: 100;
+  max-inline-size: min(16rem, calc(100vw - 1rem));
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--inverse);
+  color: var(--on-inverse);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}

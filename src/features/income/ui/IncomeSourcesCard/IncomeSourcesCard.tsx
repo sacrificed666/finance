@@ -46,10 +46,26 @@ const IncomeSourcesCard = () => {
     colorSlot: CURRENCY_SLOT[entry.currency],
   }));
   const showCurrency = view === "currency" && byCurrency.length > 1;
-  // The amount in its own currency under a foreign currency's row
+  // The months of the year that brought any income, for what a source gives a month
+  const from = addMonths(month, -11);
+  const incomeMonths = new Set(
+    state.transactions
+      .filter((tx) => tx.type === "income" && monthOf(tx.date) >= from && monthOf(tx.date) <= month)
+      .map((tx) => monthOf(tx.date)),
+  ).size;
+  // Under a source, what it brings a month; under a foreign currency, its own amount
   const native = (id: string) => {
+    if (!showCurrency) {
+      const source = sources.find((entry) => entry.id === id);
+      if (!source || incomeMonths < 2) return null;
+      return (
+        <p className={styles.native}>
+          {t("income.perMonth", { amount: formatMoney(source.value / incomeMonths, base, { compact: true }) })}
+        </p>
+      );
+    }
     const row = byCurrency.find((entry) => entry.currency === id);
-    if (!showCurrency || !row || row.currency === base) return null;
+    if (!row || row.currency === base) return null;
     return <p className={styles.native}>{formatMoney(row.native, row.currency)}</p>;
   };
 
@@ -58,7 +74,7 @@ const IncomeSourcesCard = () => {
   return (
     <Card
       title={t("income.bySource")}
-      subtitle={`${t("common.last12")} · ${tp("income.sources", sources.length)}`}
+      note={`${t("common.last12")} · ${tp("income.sources", sources.length)}`}
       icon="pie"
       action={
         byCurrency.length > 1 ? (

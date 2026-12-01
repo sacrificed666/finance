@@ -1,6 +1,15 @@
 "use client";
 
-import { type FormEvent, type ReactNode, useEffect, useEffectEvent, useId, useLayoutEffect, useRef } from "react";
+import {
+  type FormEvent,
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
 
 import { useScrollLock } from "@/shared/hooks/useScrollLock";
 import { useI18n } from "@/shared/i18n/useI18n";
@@ -20,6 +29,8 @@ interface SheetProps {
   onSubmit?: () => void;
   problem?: string | null;
   wide?: boolean;
+  // A problem that is a state, such as nothing to change: shown at once
+  eager?: boolean;
 }
 
 // Submits closer together than this count as one
@@ -34,12 +45,46 @@ const focusStart = (dialog: HTMLDialogElement) => {
   (field ?? dialog).focus();
 };
 
+// A text field to fix: one marked invalid, else the first field one types into
+const TEXT_FIELD =
+  'input:not([type="hidden"]):not([type="radio"]):not([type="checkbox"]):not([disabled]),textarea:not([disabled])';
+
+// Takes the focus to the field a refused save asks to fix
+const focusProblem = (dialog: HTMLDialogElement | null) => {
+  const field =
+    dialog?.querySelector<HTMLElement>('[aria-invalid="true"]') ?? dialog?.querySelector<HTMLElement>(TEXT_FIELD);
+  field?.focus();
+};
+
 // A native modal: a bottom sheet on phones, a card from tablets up, maybe a form
-const Sheet = ({ open, onClose, title, children, footer, onSubmit, problem, wide = false }: SheetProps) => {
+const Sheet = ({
+  open,
+  onClose,
+  title,
+  children,
+  footer,
+  onSubmit,
+  problem,
+  wide = false,
+  eager = false,
+}: SheetProps) => {
   const titleId = useId();
   const ref = useRef<HTMLDialogElement>(null);
   const lastSubmit = useRef(0);
   const { t } = useI18n();
+  // Whether a save was tried since the sheet opened
+  const [tried, setTried] = useState(false);
+  const [wasOpen, setWasOpen] = useState(open);
+  // The problem of the form as it opened, which a blank form keeps quiet about
+  const [first, setFirst] = useState(problem);
+  // Opened again, the sheet starts quiet
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setTried(false);
+      setFirst(problem);
+    }
+  }
 
   useScrollLock(open);
 
@@ -63,8 +108,10 @@ const Sheet = ({ open, onClose, title, children, footer, onSubmit, problem, wide
     focusStart(dialog);
     return () => {
       if (dialog.open && dialog.childElementCount > 0) {
-        ghostDim(styles.ghostDim);
-        ghostOut(dialog, styles.ghostPanel);
+        // A dialog opened again at once, as a remount in development does, never left
+        const reopened = () => dialog.isConnected && dialog.open;
+        ghostDim(styles.ghostDim, reopened);
+        ghostOut(dialog, styles.ghostPanel, reopened);
       }
       if (dialog.open) dialog.close();
       if (restoreTo?.isConnected) restoreTo.focus();
@@ -86,20 +133,28 @@ const Sheet = ({ open, onClose, title, children, footer, onSubmit, problem, wide
   // Submits once, even when Enter and a click arrive together
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    setTried(true);
+    // A refused save names the problem and takes the focus to the field to fix
+    if (problem) {
+      focusProblem(ref.current);
+      return;
+    }
     const now = Date.now();
     if (now - lastSubmit.current < DOUBLE_SUBMIT_MS) return;
     lastSubmit.current = now;
     onSubmit?.();
   };
+  // A problem shows after a save was tried, or once a change brought a new one
+  const shown = eager || tried || !onSubmit || problem !== first ? problem : null;
 
   const body = (
     <>
       <div className={styles.content}>{children}</div>
-      {(Boolean(footer) || Boolean(problem)) && (
+      {(Boolean(footer) || Boolean(shown)) && (
         <div className={styles.footer}>
-          {problem && (
+          {shown && (
             <p aria-live="polite" className={styles.problem}>
-              {problem}
+              {shown}
             </p>
           )}
           {footer && <div className={styles.actions}>{footer}</div>}

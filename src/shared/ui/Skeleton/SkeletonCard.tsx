@@ -9,16 +9,15 @@ interface SkeletonCardProps {
   action?: boolean;
 }
 
-// A card while it loads: mark, name, subtitle, maybe an action, then its body
+// A card while it loads: mark, name and note on one line, then its body
 const SkeletonCard = ({ shape, action = false }: SkeletonCardProps) => (
   <div className={styles.card}>
     <div className={styles.head}>
       <span className={cx(styles.bone, styles.mark)} />
       <span className={styles.titles}>
         <span className={cx(styles.bone, styles.title)} />
-        <span className={cx(styles.bone, styles.subtitle)} />
       </span>
-      {action && <span className={cx(styles.bone, styles.action)} />}
+      {action ? <span className={cx(styles.bone, styles.action)} /> : <span className={cx(styles.bone, styles.note)} />}
     </div>
     <SkeletonBody shape={shape} />
   </div>

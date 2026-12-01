@@ -21,11 +21,11 @@
   @include truncate;
   max-width: 100%;
   font-size: 0.6875rem;
-  font-weight: 650;
+  font-weight: 700;
   color: var(--color-text-secondary);
 }
 
-// The room a bar grows in; positive bars stand on the line, negative ones hang from it
+// The room a bar grows in; positive bars stand on the line, negative ones hang
 .track {
   position: relative;
   width: 100%;

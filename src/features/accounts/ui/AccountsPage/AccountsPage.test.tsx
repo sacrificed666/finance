@@ -37,8 +37,8 @@ describe("AccountsPage", () => {
 
   it("adds debts and loans from their cards once there are some", () => {
     renderWithStore(<AccountsPage />, { state });
-    expect(screen.queryByRole("button", { name: "Debt" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Lent" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Debt", hidden: true })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Lent", hidden: true })).not.toBeInTheDocument();
   });
 
   it("opens the sheets for a new account, debt and loan", async () => {
@@ -46,10 +46,10 @@ describe("AccountsPage", () => {
     await user.click(screen.getByRole("button", { name: "Account" }));
     expect(screen.getByRole("dialog", { name: "New account" })).toBeInTheDocument();
     await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cancel" }));
-    await user.click(screen.getByRole("button", { name: "Debt" }));
+    await user.click(screen.getByRole("button", { name: "Debt", hidden: true }));
     expect(screen.getByRole("dialog", { name: "New debt" })).toBeInTheDocument();
     await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cancel" }));
-    await user.click(screen.getByRole("button", { name: "Lent" }));
+    await user.click(screen.getByRole("button", { name: "Lent", hidden: true }));
     expect(screen.getByRole("dialog", { name: "Money lent" })).toBeInTheDocument();
     await user.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cancel" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

@@ -8,6 +8,7 @@ import {
   flowStart,
   niceRange,
   niceTicks,
+  seriesChannels,
   seriesColor,
   TONE_COLOR,
   trendStart,
@@ -70,6 +71,7 @@ describe("chart", () => {
   it("wraps series colours past the palette", () => {
     expect(seriesColor(1)).toBe("var(--series-1)");
     expect(seriesColor(15)).toBe("var(--series-1)");
+    expect(seriesChannels(16)).toBe("var(--series-2-rgb)");
     expect(TONE_COLOR.expense).toBe("var(--color-expense)");
   });
 });

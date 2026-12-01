@@ -73,6 +73,31 @@ describe("ledgerMatcher", () => {
     expect(passing({ tag: "home" })).toEqual(["milk"]);
   });
 
+  it("narrows by currency, by what an entry has and by its size in the base currency", () => {
+    const mixed: AppState = {
+      ...state,
+      transactions: [
+        ...state.transactions,
+        entry({ id: "usd", date: "2026-10-03", amount: 10, currency: "USD", attachmentIds: ["a1"] }),
+        entry({ id: "part", date: "2026-10-04", amount: 50, splitId: "s1", externalId: "bank-1" }),
+      ],
+    };
+    // The ids of the mixed entries that pass a filter
+    const pass = (over: Partial<typeof NO_FILTER>) =>
+      mixed.transactions
+        .filter(ledgerMatcher("all", { ...NO_FILTER, ...over }, mixed, "2026-10-10", texts))
+        .map((tx) => tx.id);
+    expect(pass({ currency: "USD" })).toEqual(["usd"]);
+    expect(pass({ trait: "note" })).toEqual(["milk"]);
+    expect(pass({ trait: "tags" })).toEqual(["milk"]);
+    expect(pass({ trait: "receipt" })).toEqual(["usd"]);
+    expect(pass({ trait: "split" })).toEqual(["part"]);
+    expect(pass({ trait: "bank" })).toEqual(["part"]);
+    expect(pass({ least: "1000", most: "12 000" })).toEqual(["move", "rent"]);
+    expect(pass({ least: "300" })).toEqual(["salary", "move", "rent", "old", "usd"]);
+    expect(pass({ most: "  " })).toHaveLength(mixed.transactions.length);
+  });
+
   it("searches the texts and the digits of the amount", () => {
     expect(passing({ query: " MILK " })).toEqual(["milk"]);
     expect(passing({ query: "12 000" })).toEqual(["rent"]);
@@ -85,6 +110,9 @@ describe("isFiltering", () => {
     expect(isFiltering(NO_FILTER)).toBe(false);
     expect(isFiltering({ ...NO_FILTER, query: "  " })).toBe(false);
     expect(isFiltering({ ...NO_FILTER, tag: "home" })).toBe(true);
+    expect(isFiltering({ ...NO_FILTER, currency: "EUR" })).toBe(true);
+    expect(isFiltering({ ...NO_FILTER, trait: "split" })).toBe(true);
+    expect(isFiltering({ ...NO_FILTER, most: "500" })).toBe(true);
   });
 });
 
@@ -159,5 +187,14 @@ describe("the review queue and saved views", () => {
     const saved = saveView(saveView(state, view), { ...view, id: "v2", name: "coffee", tag: "" });
     expect(saved.settings.ledgerViews?.map((item) => item.id)).toEqual(["v2"]);
     expect(removeView(saved, "v2").settings.ledgerViews).toBeUndefined();
+  });
+
+  it("keeps the currency, what entries have and the amount range in a view", () => {
+    const filter = { ...NO_FILTER, currency: "USD" as const, trait: "receipt" as const, least: " 100 ", most: "" };
+    const view = viewOf("v3", "Receipts", "all", "all", filter);
+    expect(view).toMatchObject({ currency: "USD", trait: "receipt", least: "100" });
+    expect(view).not.toHaveProperty("most");
+    expect(showsView(view, "all", "all", filter)).toBe(true);
+    expect(showsView(view, "all", "all", { ...filter, trait: "" })).toBe(false);
   });
 });

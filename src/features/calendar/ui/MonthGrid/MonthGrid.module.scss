@@ -9,9 +9,9 @@
 
 .weekday {
   padding-bottom: 0.25rem;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.025em;
+  font-size: var(--text-3xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-text-tertiary);
 }
@@ -27,31 +27,39 @@
   border-radius: var(--radius-in-card);
   padding: 0.375rem;
   text-align: left;
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-hover) var(--ease-hover),
+    box-shadow var(--duration-hover) var(--ease-hover);
 
   @include from(sm) {
     min-height: 5rem;
   }
 }
 
+// The chosen day: a breath of lime with its edge, as a hovered row has it
 .picked {
-  background-color: var(--color-accent-soft);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-accent) 50%, transparent);
+  background-color: var(--hover-fill);
+  box-shadow: var(--hover-edge);
 }
 
+// A day gone by is a quiet veil; one ahead stands raised with a lit edge
 .past {
-  background-color: color-mix(in oklab, var(--color-fill) 60%, transparent);
+  background-color: color-mix(in srgb, var(--color-fill) 60%, transparent);
 
-  @include hover {
-    background-color: var(--color-fill-hover);
+  @include live-hover {
+    background-color: var(--hover-fill);
+    box-shadow: var(--hover-edge);
   }
 }
 
 .ahead {
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
 
-  @include hover {
-    background-color: var(--color-fill-hover);
+  @include live-hover {
+    background-color: var(--hover-fill);
+    box-shadow: var(--hover-edge);
   }
 }
 
@@ -109,7 +117,7 @@
   position: relative;
   margin-top: 0.125rem;
   display: none;
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 600;
 
   @include from(sm) {

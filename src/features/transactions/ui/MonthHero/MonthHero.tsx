@@ -1,6 +1,7 @@
 "use client";
 
 import { useStore } from "@/app/hooks";
+import { monthTotals } from "@/features/data/model/finmath";
 import { monthlyBudgets } from "@/features/transactions/model/budgets";
 import { monthSummary } from "@/features/transactions/model/monthSummary";
 import { spendingPace } from "@/features/transactions/model/pace";
@@ -89,6 +90,7 @@ const MonthHero = ({ month, switcherMonth = month, onMonthChange }: MonthHeroPro
       tone: left < 0 ? "expense" : undefined,
       delta: budget.over > 0 ? { text: tp("dash.budgets.overCount", budget.over), good: false } : undefined,
       hint: t("tx.budgets.of", { spent: money(budget.spent), limit: money(budget.limit) }),
+      meter: { value: budget.spent, max: budget.limit, tone: "budget" },
     });
   }
 
@@ -96,7 +98,13 @@ const MonthHero = ({ month, switcherMonth = month, onMonthChange }: MonthHeroPro
     <PageHero
       icon="spend"
       label={t("hero.spent")}
-      action={<MonthSwitcher month={switcherMonth} onChange={onMonthChange} />}
+      action={
+        <MonthSwitcher
+          month={switcherMonth}
+          onChange={onMonthChange}
+          detail={(shown) => money(monthTotals(state.transactions, shown, state.settings).expense)}
+        />
+      }
       value={<CountUp value={totals.expense} format={(amount) => formatMoney(amount, base)} />}
       sub={
         stillAhead(totals.expense, summary.plannedExpense) ??

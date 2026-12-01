@@ -1,15 +1,16 @@
 @use "@/shared/styles/mixins" as *;
 
+// A capsule with a knob that slides to the right when on
 .switch {
   position: relative;
   width: 2.75rem;
-  height: 1.5rem;
+  height: 1.625rem;
   flex-shrink: 0;
   border-radius: var(--radius-full);
-  outline: none;
-  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 200ms;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
 
   // A larger hit area around the track
   &::before {
@@ -17,43 +18,76 @@
     position: absolute;
     inset: -0.5rem;
   }
-}
 
-.on {
-  background-color: var(--color-accent-fill);
-  box-shadow: inset 0 1px 2px var(--glass-rim-shade);
-
-  &:focus-visible {
-    box-shadow:
-      0 0 0 4px var(--color-accent-soft),
-      inset 0 1px 2px var(--glass-rim-shade);
+  // System colours for the track and the knob, on or off
+  @media (forced-colors: active) {
+    border: 1px solid ButtonText;
+    forced-color-adjust: none;
+    background: ButtonFace;
   }
 }
 
-.off {
-  @include glass-well;
+// On: lime with a breath of its light
+.on {
+  background-color: var(--color-accent-fill);
+  box-shadow:
+    var(--edge-lit),
+    0 0 18px -6px rgb(var(--rgb-accent) / 0.6);
 
-  &:focus-visible {
-    box-shadow:
-      0 0 0 4px var(--color-accent-soft),
-      inset 0 1px 2px var(--glass-rim-shade);
+  @media (forced-colors: active) {
+    background: Highlight;
+  }
+}
+
+// Off: a quiet well
+.off {
+  background-color: var(--color-fill-hover);
+  box-shadow: var(--well-edge);
+
+  @include hover {
+    background-color: color-mix(in srgb, var(--color-fill-hover), var(--color-text) 15%);
   }
 }
 
 .knob {
   position: absolute;
-  top: 0.25rem;
-  left: 0.25rem;
-  width: 1rem;
-  height: 1rem;
+  top: 3px;
+  left: 3px;
+  width: 1.25rem;
+  height: 1.25rem;
   border-radius: var(--radius-full);
   background-color: #fff;
-  box-shadow: 0 1px 4px rgb(10 20 16 / 0.3);
-  transition-property: left;
-  transition-timing-function: $ease;
-  transition-duration: 200ms;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: translate var(--duration-base) var(--ease-out);
 
   .on & {
-    left: 1.5rem;
+    translate: 1.125rem 0;
+  }
+
+  // Flipped by hand, the knob stretches toward where it goes, then settles
+  [data-flip="on"] & {
+    transform-origin: left center;
+    animation: knob-stretch var(--duration-base) var(--ease-out);
+  }
+
+  [data-flip="off"] & {
+    transform-origin: right center;
+    animation: knob-stretch var(--duration-base) var(--ease-out);
+  }
+
+  @media (forced-colors: active) {
+    background: ButtonText;
+    box-shadow: none;
+
+    .on & {
+      background: HighlightText;
+    }
+  }
+}
+
+// The knob a step longer halfway, as a drop of glass would be on its way
+@keyframes knob-stretch {
+  45% {
+    scale: 1.35 1;
   }
 }

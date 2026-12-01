@@ -65,7 +65,7 @@ const CalendarPage = () => {
           side={
             <>
               <DayCard day={day} today={today} currency={base} onAdd={() => setSheet("new")} onOpen={setSheet} />
-              <KeyDatesCard month={month} dates={keyDates} onPick={setPicked} />
+              <KeyDatesCard dates={keyDates} onPick={setPicked} />
               <WeeksCard weeks={monthWeeks(days)} today={today} currency={base} onPick={setPicked} />
             </>
           }

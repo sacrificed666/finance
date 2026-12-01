@@ -16,8 +16,23 @@ const copyFields = (from: Element, to: Element) => {
   });
 };
 
+// Whether an element is still on the page after the change, so it never left
+type Stays = () => boolean;
+
+// Plays an exit after the change, unless the element came straight back
+const afterLeaving = (stays: Stays, play: () => void) => {
+  queueMicrotask(() => {
+    if (!stays()) play();
+  });
+};
+
 // A frozen copy of a removed element where it stood, playing the class's exit
-export const ghostOut = (element: Element | null, className?: string, layer = 2_147_483_000): void => {
+export const ghostOut = (
+  element: Element | null,
+  className?: string,
+  stays: Stays = () => element?.isConnected === true,
+  layer = 2_147_483_000,
+): void => {
   if (!element || !className || prefersStillness()) return;
   const box = element.getBoundingClientRect();
   if (box.width === 0 || box.height === 0) return;
@@ -39,23 +54,27 @@ export const ghostOut = (element: Element | null, className?: string, layer = 2_
     pointerEvents: "none",
     zIndex: String(layer),
   });
-  document.body.append(ghost);
-  // Takes the copy away once its animation is over
-  const remove = () => ghost.remove();
-  ghost.addEventListener("animationend", remove, { once: true });
-  setTimeout(remove, GHOST_MS);
+  afterLeaving(stays, () => {
+    document.body.append(ghost);
+    // Takes the copy away once its animation is over
+    const remove = () => ghost.remove();
+    ghost.addEventListener("animationend", remove, { once: true });
+    setTimeout(remove, GHOST_MS);
+  });
 };
 
 // A full-screen dim that fades out where a dialog's backdrop was
-export const ghostDim = (className?: string, layer = 2_147_482_999): void => {
+export const ghostDim = (className?: string, stays: Stays = () => false, layer = 2_147_482_999): void => {
   if (!className || prefersStillness()) return;
   const dim = document.createElement("div");
   dim.className = className;
   dim.setAttribute("aria-hidden", "true");
   Object.assign(dim.style, { position: "fixed", inset: "0", pointerEvents: "none", zIndex: String(layer) });
-  document.body.append(dim);
-  // Takes the dim away once it has faded
-  const remove = () => dim.remove();
-  dim.addEventListener("animationend", remove, { once: true });
-  setTimeout(remove, GHOST_MS);
+  afterLeaving(stays, () => {
+    document.body.append(dim);
+    // Takes the dim away once it has faded
+    const remove = () => dim.remove();
+    dim.addEventListener("animationend", remove, { once: true });
+    setTimeout(remove, GHOST_MS);
+  });
 };

@@ -40,10 +40,9 @@
   opacity: 0.55;
 }
 
+// The app's own round tick box, lime once ticked
 .tick {
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--color-accent);
+  @include checkbox;
 }
 
 .what {
@@ -96,7 +95,8 @@
   @include text-sm;
   @include under-on-phones;
   text-align: right;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .income {
@@ -113,7 +113,7 @@
 
 .toAmount {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-3xs);
   font-weight: 500;
   color: var(--color-text-tertiary);
 }

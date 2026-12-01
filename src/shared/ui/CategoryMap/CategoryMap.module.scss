@@ -6,7 +6,7 @@
   margin-inline: -3px;
 }
 
-// A cell: its series colour in dark, a tint of it in light, inset by a hairline gap
+// A cell: its series colour in dark, a tint in light, inset by a hairline gap
 .cell {
   @include cell-in;
   position: absolute;
@@ -16,7 +16,7 @@
   overflow: hidden;
   border: 3px solid transparent;
   border-radius: calc(var(--radius-in-card) + 3px);
-  background: color-mix(in oklab, var(--cell) var(--series-fill-mix), var(--glass-tint-content)) padding-box;
+  background: color-mix(in oklab, var(--cell) var(--series-fill-mix), var(--color-surface)) padding-box;
   padding: 0.625rem 0.75rem;
   color: var(--color-on-series);
 

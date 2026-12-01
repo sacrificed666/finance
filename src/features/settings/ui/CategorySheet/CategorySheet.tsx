@@ -76,9 +76,7 @@ const CategorySheet = ({ editing, parentId, kind, onClose, onAddedChild }: Categ
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button type="submit" disabled={problem !== null}>
-            {t("common.save")}
-          </Button>
+          <Button type="submit">{t("common.save")}</Button>
         </>
       }
     >

@@ -50,18 +50,21 @@ const ProfileHero = ({ profile, g, onEdit }: ProfileHeroProps) => {
       icon: "sparkle",
       value: `${String(g.facts.activeDays30)}/30`,
       hint: t("profile.stats.activeDays.sub"),
+      meter: { value: g.facts.activeDays30, max: 30 },
     },
     {
       label: t("profile.stats.weekStreak"),
       icon: "flame",
       value: tp("profile.stats.weeksValue", g.facts.weekStreak),
       hint: t("profile.stats.best", { value: tp("profile.stats.weeksValue", g.facts.bestWeekStreak) }),
+      meter: g.facts.bestWeekStreak > 0 ? { value: g.facts.weekStreak, max: g.facts.bestWeekStreak } : undefined,
     },
     {
       label: t("profile.stats.streak"),
       icon: "trend",
       value: tp("profile.stats.monthsValue", g.facts.positiveStreak),
       hint: t("profile.stats.best", { value: tp("profile.stats.monthsValue", g.facts.bestStreak) }),
+      meter: g.facts.bestStreak > 0 ? { value: g.facts.positiveStreak, max: g.facts.bestStreak } : undefined,
     },
   ];
 

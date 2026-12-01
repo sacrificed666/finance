@@ -46,7 +46,7 @@ describe("CategoriesCard", () => {
 
   it("restores the default categories once and says when they are all there", async () => {
     const { user, probe } = renderWithStore(<CategoriesCard />, { state });
-    await user.click(screen.getByRole("button", { name: "Restore default categories" }));
+    await user.click(screen.getByRole("button", { name: "Restore defaults" }));
     expect(screen.getByText(/^Added \d+ categories and grouped 0 existing ones\.$/u)).toBeInTheDocument();
     expect(probe.state.categories.length).toBeGreaterThan(state.categories.length);
     expect(probe.undoLabels).toHaveLength(1);
@@ -54,7 +54,7 @@ describe("CategoriesCard", () => {
 
   it("says when the defaults are already there", async () => {
     const { user } = renderWithStore(<CategoriesCard />);
-    await user.click(screen.getByRole("button", { name: "Restore default categories" }));
+    await user.click(screen.getByRole("button", { name: "Restore defaults" }));
     expect(screen.getByText("All default categories are already here.")).toBeInTheDocument();
   });
 
@@ -133,7 +133,8 @@ describe("CategoriesCard", () => {
     await chooseValue(user, within(sheet).getByRole("combobox", { name: /^Parent category/u }), "food");
     const name = within(sheet).getByDisplayValue("Fun");
     await user.clear(name);
-    expect(within(sheet).getByRole("button", { name: "Save" })).toBeDisabled();
+    await user.click(within(sheet).getByRole("button", { name: "Save" }));
+    expect(name).toHaveFocus();
     await user.type(name, "Snacks");
     await user.click(within(sheet).getByRole("button", { name: "Save" }));
     expect(probe.state.categories.find((entry) => entry.id === "fun")).toMatchObject({

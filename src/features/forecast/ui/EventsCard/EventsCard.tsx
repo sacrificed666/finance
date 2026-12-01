@@ -53,7 +53,6 @@ const EventsCard = ({ f, events, onChange }: EventsCardProps) => {
   return (
     <Card
       title={t("forecast.events")}
-      subtitle={t("forecast.events.subtitle")}
       icon="calendar"
       action={<AddButton size="sm" onClick={() => setSheet("new")} label={t("common.add")} />}
     >

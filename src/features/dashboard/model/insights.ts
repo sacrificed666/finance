@@ -26,7 +26,7 @@ export type Insight =
   | { kind: "review"; count: number };
 
 // How many the overview shows at once
-export const INSIGHTS_SHOWN = 3;
+const INSIGHTS_SHOWN = 3;
 
 // A tax counts once it is overdue or due within this many days
 const TAX_DAYS = 7;

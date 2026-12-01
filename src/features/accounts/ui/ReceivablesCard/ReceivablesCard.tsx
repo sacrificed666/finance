@@ -9,6 +9,7 @@ import { sortItems } from "@/shared/lib/listing";
 import { formatMoney } from "@/shared/lib/money";
 import AddButton from "@/shared/ui/AddButton/AddButton";
 import Card from "@/shared/ui/Card/Card";
+import { ItemList } from "@/shared/ui/ItemRow/ItemRow";
 import SummaryPanel from "@/shared/ui/SummaryPanel/SummaryPanel";
 
 import ReceivableRow from "./ReceivableRow";
@@ -38,7 +39,7 @@ const ReceivablesCard = ({ onAdd, onEdit }: ReceivablesCardProps) => {
   return (
     <Card
       title={t("receivables.title")}
-      subtitle={t("receivables.subtitle", { amount: formatMoney(outstanding, base, { compact: true }) })}
+      note={t("receivables.subtitle", { amount: formatMoney(outstanding, base, { compact: true }) })}
       icon="user"
       action={<AddButton size="sm" onClick={onAdd} label={t("common.add")} />}
     >
@@ -54,11 +55,11 @@ const ReceivablesCard = ({ onAdd, onEdit }: ReceivablesCardProps) => {
           }
         />
       )}
-      <ul className={styles.rows}>
+      <ItemList>
         {rows.map((item) => (
           <ReceivableRow key={item.id} receivable={item} today={today} onEdit={onEdit} />
         ))}
-      </ul>
+      </ItemList>
     </Card>
   );
 };

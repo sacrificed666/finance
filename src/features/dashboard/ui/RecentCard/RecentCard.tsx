@@ -12,6 +12,7 @@ import Card from "@/shared/ui/Card/Card";
 import CardLink from "@/shared/ui/CardLink/CardLink";
 import EmptyState from "@/shared/ui/EmptyState/EmptyState";
 import Icon from "@/shared/ui/Icon/Icon";
+import LinkButton from "@/shared/ui/LinkButton/LinkButton";
 
 import styles from "./RecentCard.module.scss";
 
@@ -42,6 +43,11 @@ const RecentCard = () => {
             icon={<Icon name="receipt" />}
             title={t("dash.recent.empty")}
             hint={t("dash.recent.empty.hint")}
+            action={
+              <LinkButton href="?add=expense" variant="ghost">
+                {t("dash.addExpense")}
+              </LinkButton>
+            }
           />
         )}
       </Card>

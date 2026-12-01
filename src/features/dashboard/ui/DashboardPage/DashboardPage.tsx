@@ -74,7 +74,7 @@ const DashboardPage = () => {
     <>
       <PageHeader
         title={name ? `${greeting}, ${name}` : greeting}
-        subtitle={formatDay(todayISO())}
+        eyebrow={formatDay(todayISO())}
         action={
           <div className={styles.actions}>
             <SegmentedControl<Currency>

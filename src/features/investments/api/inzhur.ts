@@ -15,7 +15,7 @@ export interface InzhurQuote {
   income: InzhurIncome;
 }
 
-export interface InzhurQuotesResponse {
+interface InzhurQuotesResponse {
   quotes: InzhurQuote[];
   fetchedAt: string;
   partial: boolean;

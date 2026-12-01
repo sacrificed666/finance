@@ -119,7 +119,7 @@ test.describe("when the server refuses a save", () => {
     await expect.poll(() => pending(page)).toBe(true);
     await page.unroute("**/api/state");
     await page.reload();
-    await expect(page.getByText("Restored 1 change that had not reached the server")).toBeVisible();
+    await expect(page.getByText("Restored 1 change that had not reached the server").last()).toBeVisible();
     await expect(page.getByRole("button", { name: /^Kept offline/u })).toBeVisible();
     await page.getByRole("button", { name: "Undo" }).click();
     await expect(page.getByRole("button", { name: /^Kept offline/u })).toHaveCount(0);

@@ -93,6 +93,8 @@ describe("TransactionSheet", () => {
     const { user, probe } = renderWithStore(<TransactionSheet target="new" month="2026-10" onClose={onClose} />, {
       state,
     });
+    expect(screen.queryByText("Enter an amount greater than zero.")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Save" }));
     expect(screen.getByText("Enter an amount greater than zero.")).toBeInTheDocument();
     await user.type(screen.getAllByPlaceholderText("0")[0]!, "250");
     await user.type(screen.getByPlaceholderText("e.g. trip, work, gift…"), "trip{Enter}");

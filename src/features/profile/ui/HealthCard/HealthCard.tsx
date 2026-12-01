@@ -9,6 +9,7 @@ import { formatNumber, formatPercent } from "@/shared/lib/money";
 import Card from "@/shared/ui/Card/Card";
 import EmptyState from "@/shared/ui/EmptyState/EmptyState";
 import Icon from "@/shared/ui/Icon/Icon";
+import LinkButton from "@/shared/ui/LinkButton/LinkButton";
 import ProgressMeter from "@/shared/ui/ProgressMeter/ProgressMeter";
 
 import ScoreRing from "./ScoreRing";
@@ -49,18 +50,23 @@ const HealthCard = ({ health, facts }: HealthCardProps) => {
 
   if (!health.hasData) {
     return (
-      <Card title={t("profile.health.title")} subtitle={t("profile.health.subtitle")} icon="heart">
+      <Card title={t("profile.health.title")} icon="heart">
         <EmptyState
           icon={<Icon name="heart" />}
           title={t("profile.health.empty")}
           hint={t("profile.health.empty.hint")}
+          action={
+            <LinkButton href="?add=expense" variant="ghost">
+              {t("dash.addExpense")}
+            </LinkButton>
+          }
         />
       </Card>
     );
   }
 
   return (
-    <Card title={t("profile.health.title")} subtitle={t("profile.health.subtitle")} icon="heart">
+    <Card title={t("profile.health.title")} icon="heart">
       <div className={styles.head}>
         <ScoreRing score={health.score} tone={tone} />
         <div className={styles.grade}>

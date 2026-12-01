@@ -87,7 +87,7 @@ const KEYS: { [K in CollectionName]: (item: ItemOf<K>) => string } = {
 // The key of an item in its collection
 export const keyOf = <K extends CollectionName>(name: K, item: ItemOf<K>): string => KEYS[name](item);
 
-export interface CollectionChange<T> {
+interface CollectionChange<T> {
   upsert: T[];
   remove: string[];
   // The fields of each edited item by its key; an item left out is sent whole

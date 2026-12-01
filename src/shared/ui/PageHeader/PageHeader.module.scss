@@ -1,26 +1,73 @@
 @use "@/shared/styles/mixins" as *;
 
+// The title on the left, the actions at its foot on the right; they wrap under it
 .header {
-  margin-bottom: 1.25rem;
-  padding-top: 0.75rem;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 0.75rem 1rem;
+  margin-bottom: var(--gap);
+  padding: clamp(0.25rem, 0.8vw, 0.625rem) 0.25rem 0.125rem;
 }
 
 .titles {
-  min-width: 0;
+  display: flex;
+  min-inline-size: 0;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.eyebrow {
+  @include eyebrow;
 }
 
 .title {
   @include page-title;
 }
 
-.subtitle {
-  margin-top: 0.375rem;
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--color-text-secondary);
+// One height for every control in a page's header, small ones included
+.actions {
+  --control-sm: var(--control-md);
+  display: flex;
+  min-inline-size: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+// The actions and the menu wrap under the title together, the menu at their end
+.end {
+  display: flex;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+
+  // On phones the menu stays on the title's row and the actions wrap under both
+  &:has(> .menu) {
+    @include below(md) {
+      display: contents;
+    }
+  }
+}
+
+.menu {
+  --control-sm: var(--control-md);
+  display: flex;
+  flex: none;
+  @include hide-in-print;
+
+  @include below(md) {
+    order: 1;
+    margin-inline-start: auto;
+  }
+}
+
+// On phones the actions follow the menu onto the next row
+.end:has(> .menu) > .actions {
+  @include below(md) {
+    order: 2;
+  }
 }

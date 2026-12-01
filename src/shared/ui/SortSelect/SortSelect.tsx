@@ -9,7 +9,7 @@ import Select from "../Select/Select";
 
 import styles from "./SortSelect.module.scss";
 
-export interface SortOption<T extends string> {
+interface SortOption<T extends string> {
   value: T;
   label: string;
 }

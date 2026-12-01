@@ -38,7 +38,7 @@ const ServerErrorsCard = () => {
   return (
     <Card
       title={t("errors.title")}
-      subtitle={tp("errors.subtitle", data.total)}
+      note={tp("errors.subtitle", data.total)}
       icon="warning"
       action={
         <Button variant="ghost" size="sm" onClick={() => void clear()}>

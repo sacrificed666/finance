@@ -8,25 +8,30 @@ import { useI18n } from "@/shared/i18n/useI18n";
 import { cx } from "@/shared/lib/cx";
 import { monthNames } from "@/shared/lib/date";
 import { formatMoney, formatPercent, type Currency } from "@/shared/lib/money";
+import { subjectTone } from "@/shared/lib/subjectTone";
 import SubjectMark from "@/shared/ui/SubjectMark/SubjectMark";
 
 import styles from "./DashboardHero.module.scss";
 
 interface MonthTileProps {
   current: MonthFigures;
+  // Last month up to the same day
+  before?: MonthFigures;
   base: Currency;
 }
 
 // This month so far as three bars: what came in, what went out and the share kept
-const MonthTile = ({ current, base }: MonthTileProps) => {
+const MonthTile = ({ current, before, base }: MonthTileProps) => {
   const { t } = useI18n();
+  // How far this month's spending is from last month's by this day, in whole percent
+  const change = before && before.expense > 0 ? Math.round((current.expense / before.expense - 1) * 100) : null;
   const scale = Math.max(current.income, current.expense, 1);
   const rate = current.income > 0 ? savingsRate(current) : 0;
   const name = monthNames()[Number(current.month.slice(5)) - 1] ?? current.month;
   // A short amount in the base currency
   const money = (amount: number) => formatMoney(amount, base, { compact: true });
   return (
-    <section className={styles.side}>
+    <section style={subjectTone("calendar")} className={styles.side}>
       <h2 className={styles.sideLabel}>
         <SubjectMark icon="calendar" />
         {t("dash.month.soFar", { month: name })}
@@ -69,6 +74,15 @@ const MonthTile = ({ current, base }: MonthTileProps) => {
           </span>
         </li>
       </ul>
+      {change !== null && current.expense > 0 && (
+        <p className={cx(styles.sideHint, styles.compare, change > 0 ? styles.down : styles.up)}>
+          {change === 0
+            ? t("dash.month.sameAs")
+            : t(change > 0 ? "dash.month.moreThan" : "dash.month.lessThan", {
+                pct: formatPercent(Math.abs(change), 0),
+              })}
+        </p>
+      )}
     </section>
   );
 };

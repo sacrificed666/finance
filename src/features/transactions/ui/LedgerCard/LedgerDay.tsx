@@ -7,7 +7,7 @@ import type { Transaction } from "@/features/data/model/types";
 import { netOf } from "@/features/transactions/model/ledger";
 import { useI18n } from "@/shared/i18n/useI18n";
 import { cx } from "@/shared/lib/cx";
-import { formatDate, formatDateShort, formatWeekday } from "@/shared/lib/date";
+import { daysBetween, formatDate, formatDateShort, formatRelativeDay, formatWeekday } from "@/shared/lib/date";
 import { formatMoney } from "@/shared/lib/money";
 
 import styles from "./LedgerCard.module.scss";
@@ -34,6 +34,7 @@ const LedgerDay = ({ day, entries, spanning, today, children }: LedgerDayProps) 
             <span className={styles.weekday}>{formatWeekday(day)}</span>
             <span className={styles.date}>, {spanning ? formatDate(day) : formatDateShort(day)}</span>
           </span>
+          {daysBetween(day, today) <= 1 && <span className={styles.relative}>{formatRelativeDay(day, today)}</span>}
           {planned && <span className={styles.plannedBadge}>{t("tx.planned")}</span>}
         </span>
         {entries.length > 1 && (

@@ -8,6 +8,9 @@ import { readString } from "@/shared/lib/guards";
 import Button from "@/shared/ui/Button/Button";
 import Card from "@/shared/ui/Card/Card";
 import LinkButton from "@/shared/ui/LinkButton/LinkButton";
+import { SettingRows } from "@/shared/ui/SettingRow/SettingRow";
+import SwapText from "@/shared/ui/SwapText/SwapText";
+import SwitchRow from "@/shared/ui/SwitchRow/SwitchRow";
 import TextInput from "@/shared/ui/TextInput/TextInput";
 
 import styles from "./CalendarFeedCard.module.scss";
@@ -63,11 +66,20 @@ const CalendarFeedCard = () => {
   };
 
   return (
-    <Card id="calendar" title={t("calendarFeed.title")} subtitle={t("calendarFeed.subtitle")} icon="calendar">
-      <div className={styles.body}>
-        <p className={styles.hint}>{t("calendarFeed.hint")}</p>
-        {on ? (
-          <>
+    <Card id="calendar" title={t("calendarFeed.title")} icon="calendar">
+      <SettingRows>
+        <SwitchRow
+          title={t("calendarFeed.link")}
+          hint={t("calendarFeed.hint")}
+          checked={on}
+          onChange={(next) =>
+            next
+              ? setLink({ feed: feed + 1, on: true }, t("calendarFeed.made"))
+              : setLink({ feed, on: false }, t("calendarFeed.stopped"))
+          }
+        />
+        {on && (
+          <div className={styles.body}>
             <TextInput
               id={LINK_FIELD}
               readOnly
@@ -77,7 +89,7 @@ const CalendarFeedCard = () => {
             />
             <div className={styles.actions}>
               <Button size="sm" disabled={!url} onClick={() => void copy()}>
-                {copied ? t("calendarFeed.copied") : t("calendarFeed.copy")}
+                <SwapText words={[t("calendarFeed.copy"), t("calendarFeed.copied")]} shown={copied ? 1 : 0} />
               </Button>
               {url && (
                 <LinkButton href={url.replace(/^https?:/u, "webcal:")} variant="ghost" size="sm">
@@ -91,18 +103,11 @@ const CalendarFeedCard = () => {
               >
                 {t("calendarFeed.renew")}
               </Button>
-              <Button size="sm" variant="ghost" onClick={() => setLink({ feed, on: false }, t("calendarFeed.stopped"))}>
-                {t("calendarFeed.off")}
-              </Button>
             </div>
             <p className={styles.note}>{t("calendarFeed.where")}</p>
-          </>
-        ) : (
-          <Button onClick={() => setLink({ feed: feed + 1, on: true }, t("calendarFeed.made"))}>
-            {t("calendarFeed.make")}
-          </Button>
+          </div>
         )}
-      </div>
+      </SettingRows>
     </Card>
   );
 };

@@ -208,9 +208,7 @@ const TransactionSheet = ({ target: opened, month, date, type, onClose }: Transa
             <Button variant="ghost" onClick={onClose}>
               {t("common.cancel")}
             </Button>
-            <Button type="submit" disabled={problem !== null}>
-              {t("common.save")}
-            </Button>
+            <Button type="submit">{t("common.save")}</Button>
           </>
         }
       >
@@ -288,6 +286,7 @@ const TransactionSheet = ({ target: opened, month, date, type, onClose }: Transa
             <TextInput
               placeholder={t("common.optional")}
               value={form.note}
+              maxLength={300}
               onChange={(event) => change({ note: event.target.value })}
             />
           </Field>

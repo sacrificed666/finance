@@ -20,11 +20,13 @@
   min-width: 0;
   border-radius: var(--radius-in-card);
   background-color: var(--color-fill);
+  box-shadow: var(--edge);
   padding: 0.75rem;
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background-color 150ms var(--ease-hover);
 
   @include hover {
-    background-color: var(--color-fill-hover);
+    background-color: var(--hover-fill);
+    box-shadow: var(--hover-edge);
   }
 }
 
@@ -39,7 +41,7 @@
 
 // The arrow nudges forward while the tile is hovered
 .arrow {
-  transition: translate 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: translate 150ms var(--ease-hover);
 
   @include hover-within(".tile") {
     translate: 0.125rem 0;

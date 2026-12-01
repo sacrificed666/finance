@@ -1,29 +1,8 @@
 @use "@/shared/styles/mixins" as *;
 
-// A panel sliding in from the right edge, and out the same way
-@keyframes drawer-in {
-  from {
-    opacity: 0;
-    transform: translateX(2.5rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes drawer-out {
-  to {
-    opacity: 0;
-    transform: translateX(2.5rem);
-  }
-}
-
-// The native dialog is the panel: a bottom sheet on phones, a drawer on the right from tablets
+// A bottom sheet on phones, a centred tile from tablets up
 .sheet {
   @include sheet-panel;
-  @include glass-solid;
   position: fixed;
   inset: auto 0 0;
   width: 100%;
@@ -33,29 +12,35 @@
   margin: 0 auto;
   padding: 0;
   overflow: visible;
-  border-top-left-radius: var(--radius-xl);
-  border-top-right-radius: var(--radius-xl);
+  border-top-left-radius: var(--radius-hero);
+  border-top-right-radius: var(--radius-hero);
+  // Solid, so the title and the actions that stay in view match the scrolling form
+  background: var(--color-surface);
+  box-shadow: var(--shadow-float);
   color: inherit;
   outline: none;
+  timeline-scope: --sheet-scroll;
+  @include veil-controls;
+  @include forced-edge;
 
   &[open] {
     display: flex;
   }
 
-  // The dim behind the dialog, a plain colour so nothing blurs under typing
+  // The page under it dims and softens a little, so the dialog reads first
   &::backdrop {
     @include overlay-in;
-    background-color: color-mix(in oklab, #000 45%, transparent);
+    background-color: rgb(0 0 0 / 0.36);
+    -webkit-backdrop-filter: blur(10px) saturate(1.4);
+    backdrop-filter: blur(10px) saturate(1.4);
   }
 
-  // Beside the page at the top right, as tall as its fields and scrolling past the screen
   @include from(md) {
-    inset: 0.625rem 0.625rem auto auto;
-    height: auto;
-    max-height: calc(100dvh - 1.25rem);
-    margin: 0;
-    border-radius: var(--radius-xl);
-    animation: drawer-in 0.3s cubic-bezier(0.22, 0.68, 0.24, 1) both;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    max-height: calc(100dvh - 2rem);
+    border-radius: var(--radius-hero);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -66,27 +51,23 @@
 // A copy of a closed sheet leaving the way it came, over a fading dim
 .ghostPanel {
   @include sheet-panel-out;
-
-  @include from(md) {
-    animation: drawer-out 0.2s cubic-bezier(0.4, 0, 1, 1) both;
-  }
 }
 
 .ghostDim {
   @include overlay-out;
-  background-color: color-mix(in oklab, #000 50%, transparent);
+  background-color: rgb(0 0 0 / 0.36);
 }
 
 .narrow {
-  @include from(sm) {
-    max-width: 28rem;
+  @include from(md) {
+    max-width: min(32rem, calc(100vw - 2rem));
   }
 }
 
 // Room for previews and tables
 .wide {
-  @include from(sm) {
-    max-width: 48rem;
+  @include from(md) {
+    max-width: min(48rem, calc(100vw - 2rem));
   }
 }
 
@@ -95,29 +76,41 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 1rem 1rem 0.75rem;
+  padding: var(--tile-padding) var(--tile-padding) 0.75rem;
+  // A hairline under the title once the form moves beneath it
+  animation: sheet-head-edge linear both;
+  animation-timeline: --sheet-scroll;
+  animation-range: 0 1.5rem;
+}
 
-  @include from(sm) {
-    padding-inline: 1.25rem;
-    padding-top: 1.25rem;
+@keyframes sheet-head-edge {
+  from {
+    box-shadow: inset 0 -1px 0 transparent;
+  }
+
+  to {
+    box-shadow: inset 0 -1px 0 var(--color-line);
   }
 }
 
 .title {
   @include truncate;
   min-width: 0;
-  @include text-lg;
-  font-weight: 700;
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
   color: var(--color-text);
 }
 
 .close {
   @include icon-btn;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: var(--control-md);
+  height: var(--control-md);
   flex-shrink: 0;
   background-color: var(--color-fill);
-  color: var(--color-text-tertiary);
+  box-shadow: var(--edge);
+  color: var(--color-text-secondary);
 }
 
 .body {
@@ -132,22 +125,25 @@
   min-height: 0;
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-timeline: --sheet-scroll block;
   // A little room on top, so the focus ring of a first tile is not cut off
-  padding: 0.25rem 1rem 1rem;
-
-  @include from(sm) {
-    padding-inline: 1.25rem;
-    padding-bottom: 1.25rem;
-  }
+  padding: 0.25rem var(--tile-padding) var(--tile-padding);
 }
 
 // Actions that never scroll away, clear of the home indicator
 .footer {
-  border-top: 1px solid var(--color-separator);
-  padding: 0.875rem 1rem max(0.875rem, env(safe-area-inset-bottom));
+  padding: 0.875rem var(--tile-padding) max(var(--tile-padding), env(safe-area-inset-bottom));
+  box-shadow: inset 0 1px 0 var(--color-line);
+  // The hairline over the actions fades once the form has nothing more below
+  animation: sheet-foot-edge linear both;
+  animation-timeline: --sheet-scroll;
+  animation-range: calc(100% - 1.5rem) 100%;
+}
 
-  @include from(sm) {
-    padding-inline: 1.25rem;
+@keyframes sheet-foot-edge {
+  to {
+    box-shadow: inset 0 1px 0 transparent;
   }
 }
 

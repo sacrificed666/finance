@@ -1,6 +1,6 @@
-export type StrengthLevel = "weak" | "fair" | "good" | "strong";
+type StrengthLevel = "weak" | "fair" | "good" | "strong";
 
-export interface PasswordStrength {
+interface PasswordStrength {
   rules: { length: boolean; mix: boolean; symbol: boolean };
   score: number;
   level: StrengthLevel;

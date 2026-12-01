@@ -27,23 +27,19 @@
   color: #fff;
   cursor: pointer;
   transition:
-    scale 150ms cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    scale 150ms var(--ease-hover),
+    box-shadow 150ms var(--ease-hover);
 
+  // The chosen colour wears a ring of ink, set apart by the sheet's colour
   &:has(:checked) {
     box-shadow:
-      0 0 0 2px var(--glass-tint-strong),
+      0 0 0 2px var(--color-surface),
       0 0 0 4px var(--color-text);
   }
 
   &:has(:focus-visible) {
-    box-shadow: 0 0 0 4px var(--color-accent-soft);
-  }
-
-  &:has(:checked:focus-visible) {
-    box-shadow:
-      0 0 0 2px var(--glass-tint-strong),
-      0 0 0 6px var(--color-accent-soft);
+    outline: 2px solid var(--color-focus);
+    outline-offset: 5px;
   }
 
   &:active {

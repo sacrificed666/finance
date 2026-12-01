@@ -14,8 +14,8 @@ import { useI18n } from "@/shared/i18n/useI18n";
 import { cx } from "@/shared/lib/cx";
 import Button from "@/shared/ui/Button/Button";
 import Card from "@/shared/ui/Card/Card";
-import FieldSet from "@/shared/ui/FieldSet/FieldSet";
 import SegmentedControl from "@/shared/ui/SegmentedControl/SegmentedControl";
+import SettingRow, { SettingRows } from "@/shared/ui/SettingRow/SettingRow";
 import SwitchRow from "@/shared/ui/SwitchRow/SwitchRow";
 
 import styles from "./NotificationsCard.module.scss";
@@ -111,47 +111,50 @@ const NotificationsCard = () => {
   else if (status === "on") standing = t("settings.push.on");
 
   return (
-    <Card id="notifications" title={t("settings.push.title")} subtitle={t("settings.push.subtitle")} icon="bell">
-      <div className={styles.body}>
-        <p className={styles.hint}>{t("settings.push.hint", { hour: String(hour) })}</p>
+    <Card id="notifications" title={t("settings.push.title")} icon="bell">
+      <SettingRows>
         {reason ? (
-          <p className={styles.reason}>{reason}</p>
+          <SettingRow label={t("settings.push.switch")} hint={reason}>
+            <span className={styles.status}>{t("settings.push.unavailable")}</span>
+          </SettingRow>
         ) : (
           <SwitchRow
-            className={styles.line}
             title={t("settings.push.switch")}
             hint={standing}
             checked={status === "on"}
             onChange={(on) => void toggle(on)}
           />
         )}
+        {status === "on" &&
+          KINDS.map((kind) => (
+            <SwitchRow
+              key={kind}
+              title={t(`settings.push.${kind}`)}
+              hint={t(`settings.push.${kind}.hint`)}
+              checked={notify[kind] !== false}
+              onChange={(on) => setKind(kind, on)}
+            />
+          ))}
         {status === "on" && (
-          <>
-            {KINDS.map((kind) => (
-              <SwitchRow
-                key={kind}
-                className={styles.line}
-                title={t(`settings.push.${kind}`)}
-                hint={t(`settings.push.${kind}.hint`)}
-                checked={notify[kind] !== false}
-                onChange={(on) => setKind(kind, on)}
-              />
-            ))}
-            <FieldSet label={t("settings.push.summary")} hint={t("settings.push.summary.hint")}>
-              <SegmentedControl<SummaryChoice>
-                label={t("settings.push.summary")}
-                options={SUMMARIES.map((value) => ({ value, label: t(`settings.push.summary.${value}`) }))}
-                value={notify.summary ?? "off"}
-                onChange={setSummary}
-              />
-            </FieldSet>
+          <SettingRow label={t("settings.push.summary")} hint={t("settings.push.summary.hint")}>
+            <SegmentedControl<SummaryChoice>
+              label={t("settings.push.summary")}
+              options={SUMMARIES.map((value) => ({ value, label: t(`settings.push.summary.${value}`) }))}
+              value={notify.summary ?? "off"}
+              onChange={setSummary}
+            />
+          </SettingRow>
+        )}
+        {status === "on" && (
+          <SettingRow label={t("settings.push.testTitle")}>
             <Button variant="ghost" size="sm" disabled={busy} onClick={() => void test()}>
               {t("settings.push.test")}
             </Button>
-          </>
+          </SettingRow>
         )}
-        {note && <p className={cx(styles.note, note.ok ? styles.ok : styles.failed)}>{note.text}</p>}
-      </div>
+      </SettingRows>
+      {note && <p className={cx(styles.note, note.ok ? styles.ok : styles.failed)}>{note.text}</p>}
+      <p className={styles.hint}>{t("settings.push.hint", { hour: String(hour) })}</p>
     </Card>
   );
 };

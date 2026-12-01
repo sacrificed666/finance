@@ -25,7 +25,7 @@ const ProgressMeter = ({ value, max, tone = "accent", label }: ProgressMeterProp
   else if (tone === "expense") fill = styles.over;
   return (
     <span className={styles.track}>
-      <span aria-hidden="true" className={cx(styles.fill, fill)} style={{ width: `${String(clamped * 100)}%` }} />
+      <span aria-hidden="true" className={cx(styles.fill, fill)} style={{ "--fill": `${String(clamped * 100)}%` }} />
       <meter aria-label={label} min={0} max={100} value={Math.round(clamped * 100)} className={styles.value} />
     </span>
   );

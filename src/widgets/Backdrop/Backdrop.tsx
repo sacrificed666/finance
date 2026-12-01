@@ -1,10 +1,11 @@
 import styles from "./Backdrop.module.scss";
 
-// An aurora of lime and the page's colour, a dot grid that fades out
+// The light behind the glass, the dot grid and the light under the pointer
 const Backdrop = () => (
   <div className={styles.backdrop} aria-hidden="true">
     <div className={styles.glow} />
     <div className={styles.grid} />
+    <div className={styles.pointer} />
   </div>
 );
 

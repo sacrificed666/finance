@@ -2,6 +2,7 @@
 
 import { useStore } from "@/app/hooks";
 import { monthFigures, runningNet, type DaySummary } from "@/features/calendar/model/monthEvents";
+import { monthTotals } from "@/features/data/model/finmath";
 import type { TaxObligation } from "@/features/income/model/taxCalendar";
 import MonthSwitcher from "@/features/transactions/ui/MonthSwitcher/MonthSwitcher";
 import { useI18n } from "@/shared/i18n/useI18n";
@@ -96,6 +97,7 @@ const CalendarHero = ({ month, chosen, days, obligations, onMonth }: CalendarHer
       label: t("calendar.busiest"),
       icon: "flame",
       value: formatDateShort(figures.busiest.date),
+      still: true,
       hint: top ? `${money(figures.busiest.spent)} · ${top.title}` : money(figures.busiest.spent),
     });
   }
@@ -105,6 +107,7 @@ const CalendarHero = ({ month, chosen, days, obligations, onMonth }: CalendarHer
       icon: "sparkle",
       value: String(figures.daysWithoutSpend),
       hint: tp("calendar.noSpend.hint", figures.daysGone),
+      meter: { value: figures.daysWithoutSpend, max: figures.daysGone },
     });
   }
 
@@ -112,7 +115,15 @@ const CalendarHero = ({ month, chosen, days, obligations, onMonth }: CalendarHer
     <PageHero
       icon="calendar"
       label={t("tx.stat.net")}
-      action={<MonthSwitcher month={chosen} onChange={onMonth} />}
+      action={
+        <MonthSwitcher
+          month={chosen}
+          onChange={onMonth}
+          detail={(shown) =>
+            formatMoney(monthTotals(state.transactions, shown, state.settings).net, base, { sign: true, compact: true })
+          }
+        />
+      }
       value={<CountUp value={figures.net} format={(amount) => formatMoney(amount, base, { sign: true })} />}
       sub={t("calendar.net")}
       note={tp("common.entries", figures.entries)}

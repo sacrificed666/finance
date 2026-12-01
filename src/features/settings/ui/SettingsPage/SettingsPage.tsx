@@ -41,6 +41,7 @@ const SettingsPage = () => {
         <SettingsHero />
         <Split
           sideFirst
+          flow
           main={
             <>
               <CategoriesCard />

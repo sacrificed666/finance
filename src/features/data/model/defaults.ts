@@ -89,7 +89,7 @@ export const LEGACY_DEFAULT_NAMES: Record<string, string> = {
   "cat-clothes": "Clothes",
 };
 
-export const DEFAULT_RATES = { USD: 44.6, EUR: 50.8 };
+const DEFAULT_RATES = { USD: 44.6, EUR: 50.8 };
 
 export const DEFAULT_STATE: AppState = {
   version: 1,

@@ -1,6 +1,6 @@
 @use "@/shared/styles/mixins" as *;
 
-// A position as a card in its kind's colour, like the accounts: its value and facts
+// A position as a card in its kind's colour, like accounts: value and facts
 .card {
   @include tinted-card;
   display: flex;
@@ -117,6 +117,11 @@
     > * {
       grid-column: auto;
     }
+
+    // Four facts share one row rather than leaving the fourth alone
+    &:has(> :nth-child(4):last-child) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 }
 
@@ -127,4 +132,39 @@
 // Editing sits beside the name, as Add does in a card's header
 .edit {
   flex-shrink: 0;
+}
+
+// How far the end of the term is, quiet after its date
+.when {
+  color: var(--color-text-tertiary);
+  font-weight: 600;
+}
+
+// A running term: how far it has come, with its start and end under the bar
+.term {
+  margin-top: 0.875rem;
+}
+
+.termHead,
+.termEnds {
+  @include text-xs;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  color: var(--color-text-tertiary);
+}
+
+.termHead {
+  margin-bottom: 0.375rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.termLeft {
+  color: var(--color-text);
+}
+
+.termEnds {
+  @include tnum;
+  margin-top: 0.3125rem;
 }

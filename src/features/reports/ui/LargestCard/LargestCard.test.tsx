@@ -34,7 +34,6 @@ describe("LargestCard", () => {
             base: 300,
           },
         ]}
-        period="October"
       />,
     );
     expect(screen.getByText("October rent")).toBeInTheDocument();

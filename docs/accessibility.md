@@ -4,14 +4,14 @@ The goal is **WCAG 2.2 AA**: every page works with a keyboard, reads well with a
 
 ## 🧭 Structure
 
-| Element      | Implementation                                                                                                                       |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
-| 🏠 Landmarks | The top bar is a `header` with the pages `nav`, the phone's top bar a `header` and its tab bar a `nav`, then `main` and the `footer` |
-| ⏭️ Skip link | **Skip to content** appears on the first <kbd>Tab</kbd> and moves focus to `main`                                                    |
-| 🏷️ Headings  | One `h1` per page from `PageHeader`, an `h2` for the hero and for every card                                                         |
-| 🗂️ Sections  | The hero and every card are a `section` with that heading                                                                            |
-| 🌍 Language  | `<html lang>` follows the language of the account; the native name of every language in the picker carries its own `lang`            |
-| 📋 Lists     | Entries, accounts, budgets and achievements are real `ul` lists, and tables are real `table` elements with headers                   |
+| Element      | Implementation                                                                                                                                                                   |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🏠 Landmarks | The side panel is an `aside` named "Side panel" with the pages `nav`, the top bar beside it or the phone's top bar a `header`, the tab bar a `nav`, then `main` and the `footer` |
+| ⏭️ Skip link | **Skip to content** appears on the first <kbd>Tab</kbd> and moves focus to `main`                                                                                                |
+| 🏷️ Headings  | One `h1` per page from `PageHeader`, an `h2` for the hero and for every card                                                                                                     |
+| 🗂️ Sections  | The hero and every card are a `section` with that heading                                                                                                                        |
+| 🌍 Language  | `<html lang>` follows the language of the account; the native name of every language in the picker carries its own `lang`                                                        |
+| 📋 Lists     | Entries, accounts, budgets and achievements are real `ul` lists, and tables are real `table` elements with headers                                                               |
 
 ## ⌨️ Keyboard
 
@@ -64,10 +64,23 @@ The layout reflows down to **320 px**, the width of a 1280 px window zoomed to 4
 
 - 🧱 Every grid and flex column that holds a card can shrink (`min-width: 0`), and the side column stacks under the main one below 80 rem.
 - 🔤 Long names wrap to two lines instead of being cut off, and the labels of the tab bar may use the full width of their tab.
+- ✂️ A long name in a narrow tile, such as an achievement or a figure's label on the profile, is hyphenated in the page's language (`hyphens: auto`, with `lang` on the page), and a row's action drops below its words when they would be squeezed under a few characters.
+- 🎚️ A segmented control gives each segment its own width when equal ones would cut a word, and a headline figure is set smaller to fit its column.
 - 📊 Wide tables scroll inside their card, and only sideways.
 
 > [!WARNING]
 > `visually-hidden` elements are `position: absolute`. Inside a scroll container that is not positioned itself, they are laid out relative to an ancestor outside the scroller, escape its clipping and widen the whole page. Give every scroll container `position: relative`, and put a hidden table in a hidden wrapper rather than hiding the table itself.
+
+## 📐 Guidelines followed
+
+The interface is held to a few published guidelines beyond the automated checks:
+
+- ♿ [WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) AA: targets of at least 24 px (2.5.8), stretched toward a finger's 44 px on touch screens with an invisible `touch-reach` area; focus never hidden under a fixed or sticky bar (2.4.11), kept clear by `scroll-padding`.
+- 📝 Errors in forms as [NN/g](https://www.nngroup.com/articles/errors-forms-design-guidelines/) and [Baymard](https://baymard.com/blog/inline-form-validation) advise: nothing is called wrong before it could be finished, a save is never greyed out, and a refused save says what is missing next to the form and takes the focus to the field.
+- 🧭 The [Web Interface Guidelines](https://vercel.com/design/guidelines): `touch-action: manipulation`, text fields of at least 16 px on touch screens so iOS does not zoom, `translate="no"` on names, an ellipsis (…) in fields that wait for typing, typographic apostrophes, balanced headings, and motion on `transform`, `translate`, `opacity` or a clip rather than on layout.
+- 🎚️ Meters fill with `clip-path` from `--fill`, so a new value never moves the layout.
+- 🧭 [NN/g empty states](https://www.nngroup.com/videos/empty-states-in-application-design-guidelines/) and the [Laws of UX](https://lawsofux.com/): every empty state names a next step, and a view keeps one lime main action (Von Restorff).
+- 🔔 Toasts follow the [live region advice](https://www.scottohara.me/blog/2019/07/08/a-toast-to-a11y-toasts.html): the region is there from the start, and a toast holds while hovered or focused.
 
 ## ✅ How it is checked
 

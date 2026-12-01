@@ -2,12 +2,11 @@
 
 @forward "lists";
 @forward "motion";
+@use "motion" as *;
 
-// The easing of every rise, slide and sweep
-$ease: cubic-bezier(0.22, 0.68, 0.24, 1);
-
-// Phone, small tablet, tablet, laptop and desktop widths
+// Large phone, small tablet, tablet, laptop and desktop widths
 $breakpoints: (
+  "xs": 24rem,
   "sm": 40rem,
   "md": 48rem,
   "lg": 64rem,
@@ -29,9 +28,31 @@ $breakpoints: (
   }
 }
 
+// The side panel: laptops with a mouse or keys, and every wide screen
+@mixin with-panel {
+  @media (width >= 80rem), (width >= 64rem) and (pointer: fine), (width >= 64rem) and (pointer: none) {
+    @content;
+  }
+}
+
+// The rail of icons: laptops with a mouse or keys below a wide screen
+@mixin rail {
+  @media (width >= 64rem) and (width < 80rem) and (pointer: fine),
+    (width >= 64rem) and (width < 80rem) and (pointer: none) {
+    @content;
+  }
+}
+
+// A short window packs the side panel tighter instead of making it scroll
+@mixin short {
+  @media (height < 50rem) {
+    @content;
+  }
+}
+
 // Hover styles only for a mouse or a trackpad
 @mixin hover {
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
       @content;
     }
@@ -40,8 +61,18 @@ $breakpoints: (
 
 // Styles while the given ancestor is hovered
 @mixin hover-within($ancestor) {
-  @media (hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     #{$ancestor}:hover & {
+      @content;
+    }
+  }
+}
+
+// Hover styles for a mouse, on a control that can still be pressed
+@mixin live-hover {
+  @media (hover: hover) and (pointer: fine) {
+    // What is chosen keeps its look under the pointer
+    &:hover:not(:disabled, [aria-disabled="true"], [aria-current="page"], [aria-pressed="true"]) {
       @content;
     }
   }
@@ -63,6 +94,28 @@ $breakpoints: (
   @media (prefers-color-scheme: dark) {
     &:where([data-theme="system"], [data-theme="system"] *) {
       @content;
+    }
+  }
+}
+
+// Typed text at 16 px on touch screens and phones, so Safari never zooms in
+@mixin typed-text($size: var(--text-base)) {
+  font-size: $size;
+
+  @media (width < 48rem), (pointer: coarse) {
+    font-size: var(--text-lg);
+  }
+}
+
+// A small link reaches a finger on touch screens without growing on screen
+@mixin touch-reach($block: 0.625rem, $inline: 0.375rem) {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * #{$block}) calc(-1 * #{$inline});
     }
   }
 }
@@ -91,29 +144,10 @@ $breakpoints: (
   line-height: var(--leading-lg);
 }
 
-// A larger heading
-@mixin text-xl {
-  font-size: 1.25rem;
-  line-height: var(--leading-xl);
-}
-
-// The largest heading
-@mixin text-2xl {
-  font-size: 1.5rem;
-  line-height: var(--leading-2xl);
-}
-
 // A gap under every child but the last, weaker than any class on the children
 @mixin space-y($gap) {
   :where(& > :not(:last-child)) {
     margin-bottom: $gap;
-  }
-}
-
-// A gap after each child but the last in a row, weaker than any child class
-@mixin space-x($gap) {
-  :where(& > :not(:last-child)) {
-    margin-inline-end: $gap;
   }
 }
 
@@ -154,20 +188,36 @@ $breakpoints: (
   line-clamp: $lines;
 }
 
-// The keyboard focus ring of a control
-@mixin focus-ring($width: 4px) {
+// The keyboard focus ring of a control, settling in like every other ring
+@mixin focus-ring($width: 2px) {
   &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 $width var(--color-accent-soft);
+    outline: $width solid var(--color-focus);
+    outline-offset: 2px;
   }
 }
 
-// The hairline edge lit a little brighter along the top, and the soft drop
-@mixin card-shadow {
-  box-shadow:
-    inset 0 1px 0 var(--glass-top),
-    inset 0 0 0 1px var(--glass-hairline),
-    var(--glass-shadow);
+// A segment or a menu row keeps its focus ring inside, where nothing cuts it
+@mixin inset-focus {
+  --focus-from: 1px;
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+// A tile's edge in the system colour, where forced colours drop its ring
+@mixin forced-edge {
+  @media (forced-colors: active) {
+    border: 1px solid CanvasText;
+  }
+}
+
+// A chosen option's ring in the system colour, where forced colours drop its fill
+@mixin forced-chosen {
+  @media (forced-colors: active) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 
 // A printed pane: plain white with a hairline border
@@ -178,106 +228,267 @@ $breakpoints: (
     box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
-  }
-}
 
-// A pane: a dense tint the backdrop's glow shows through, a hairline and a drop
-@mixin glass-surface($tint, $blur) {
-  position: relative;
-  background: $tint;
-  -webkit-backdrop-filter: blur($blur) saturate(var(--glass-saturate));
-  backdrop-filter: blur($blur) saturate(var(--glass-saturate));
-  @include card-shadow;
-
-  // Less transparency: a denser tint and no blur
-  @include opaque {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  @include print-plain;
-}
-
-// A card in its subject's colour (--tint): a gradient, a corner light and an edge
-@mixin tinted-card {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1.125rem;
-  background:
-    radial-gradient(circle at 100% 0%, color-mix(in oklab, var(--tint) 30%, transparent), transparent 55%),
-    linear-gradient(
-      140deg,
-      color-mix(in oklab, var(--tint) 20%, var(--glass-tint-content)),
-      color-mix(in oklab, var(--tint) 5%, var(--glass-tint-content))
-    );
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tint) 28%, transparent);
-
-  @media (forced-colors: active) {
-    border: 1px solid CanvasText;
-  }
-}
-
-// A content tile: flat and opaque, so it needs no blur
-@mixin glass {
-  position: relative;
-  background: var(--glass-tint-content);
-  @include card-shadow;
-  @include print-plain;
-}
-
-// A floating pane the page scrolls under: the top bar and the phone bars
-@mixin glass-strong {
-  @include glass-surface(var(--glass-tint-strong), var(--glass-blur-thick));
-}
-
-// A dialog, palette or tooltip pane: nearly opaque, no blur under typing
-@mixin glass-solid {
-  position: relative;
-  background: var(--glass-tint-overlay);
-  @include card-shadow;
-  @include print-plain;
-}
-
-// The one tile a page leads with: a hairline and a faint lime light under it
-@mixin glow {
-  box-shadow:
-    inset 0 0 0 1px var(--glass-hairline),
-    0 30px 70px -40px var(--color-accent-glow),
-    var(--glass-shadow);
-
-  @media print {
-    box-shadow: none !important;
-  }
-}
-
-// A card that lifts a little under the pointer
-@mixin glass-hover {
-  @media (hover: hover) {
-    transition:
-      translate 240ms $ease,
-      box-shadow 240ms ease;
-
-    &:hover {
-      translate: 0 -2px;
-      box-shadow:
-        inset 0 0 0 1px var(--glass-hairline),
-        0 22px 44px -24px rgb(0 0 0 / 0.35);
+    &::before,
+    &::after {
+      display: none !important;
     }
   }
 }
 
-// The surface of inputs, buttons and chips: a quiet fill, no edge light
-@mixin glass-el {
-  background: var(--color-fill);
+// Controls on glass are veils of ink
+@mixin veil-controls {
+  --color-fill: var(--veil);
+  --color-fill-hover: var(--veil-hover);
+  --color-fill-pressed: var(--veil-pressed);
+}
 
-  @include hover {
-    background: var(--color-fill-hover);
+// Controls on the bare page are capsules of glass, or they would fade into it
+@mixin page-controls {
+  --color-fill: var(--glass-strong);
+  --color-fill-hover: color-mix(in srgb, var(--glass-strong), var(--color-text) 7%);
+  --color-fill-pressed: color-mix(in srgb, var(--glass-strong), var(--color-text) 13%);
+}
+
+// A soft light that follows the pointer across a button
+@mixin sheen($color) {
+  background-image: radial-gradient(5.5rem circle at var(--lx, 50%) var(--ly, 50%), #{$color}, transparent 70%);
+}
+
+// Floating glass: a rim of light, its colour in the corner, the pointer's spot
+@mixin glass($tint: var(--block-tint, var(--glass))) {
+  position: relative;
+  box-shadow: var(--shadow-glass);
+  isolation: isolate;
+  @include veil-controls;
+  transition:
+    box-shadow var(--duration-hover) var(--ease-hover),
+    top var(--duration-hover) var(--ease-hover),
+    --rim-tone var(--duration-hover) var(--ease-hover);
+
+  // Under the pointer the rim takes the block's colour, with a breath of light
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      --rim-tone: 1;
+      box-shadow:
+        var(--shadow-glass),
+        0 0 26px -8px rgb(var(--tone-rgb) / 0.5);
+    }
+
+    // The rim and the glass light up where the pointer is, fixed to the window
+    &:hover::before {
+      --spot: radial-gradient(
+          16rem circle at var(--pointer-x, -999px) var(--pointer-y, -999px),
+          rgb(var(--tone-rgb) / calc(0.95 * var(--rim-tone))),
+          transparent 70%
+        )
+        fixed;
+    }
+
+    &:hover::after {
+      --glint: radial-gradient(
+          20rem circle at var(--pointer-x, -999px) var(--pointer-y, -999px),
+          rgb(var(--tone-rgb) / calc(0.1 * var(--rim-tone))),
+          transparent 65%
+        )
+        fixed;
+    }
+
+    // A link or button block rises by its offset, so the window's light stays put
+    &:is(a, button):hover {
+      top: -2px;
+    }
+  }
+
+  // The rim: a hairline ring cut out of a gradient of light
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+    background:
+      var(--spot, linear-gradient(transparent, transparent)),
+      linear-gradient(
+        135deg,
+        rgb(var(--tone-rgb) / calc(0.6 * var(--rim-tone))),
+        rgb(var(--tone-rgb) / calc(0.25 * var(--rim-tone))) 55%,
+        rgb(var(--tone-rgb) / calc(0.5 * var(--rim-tone)))
+      ),
+      var(--rim);
+    mask:
+      linear-gradient(#000000 0 0) content-box exclude,
+      linear-gradient(#000000 0 0);
+    pointer-events: none;
+
+    @media (prefers-reduced-transparency: reduce) {
+      display: none;
+    }
+  }
+
+  // The glass itself, under the rim: the glint, the corner's light and the tint
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    border-radius: inherit;
+    background:
+      var(--glint, linear-gradient(transparent, transparent)),
+      var(--corner, radial-gradient(70% 90% at 100% 0%, rgb(var(--tone-rgb) / var(--glow-strength)), transparent 68%)),
+      $tint;
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    pointer-events: none;
+
+    // Solid paper for people who ask for less transparency or more contrast
+    @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+      background: var(--color-surface);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @include forced-edge;
+  @include print-plain;
+}
+
+// A block stays dim while a raised part of it is lit: one edge at a time
+@mixin rim-yields($hovered) {
+  &:has(#{$hovered}) {
+    --rim-tone: 0;
+    box-shadow: var(--shadow-glass);
   }
 }
 
-// An inset area inside a card
+// A block in a colour: its tint, corner light and edge under the pointer
+@mixin tone($tone) {
+  $soft: var(--color-#{$tone}-soft);
+  --tone-rgb: var(--rgb-#{$tone});
+  --block-tint: linear-gradient(#{$soft}, #{$soft}), var(--glass-dense);
+  --hover-fill: rgb(var(--rgb-#{$tone}) / var(--hover-alpha));
+  --hover-edge:
+    inset 0 0 0 1px rgb(var(--rgb-#{$tone}) / var(--hover-edge-alpha)), 0 0 18px -8px rgb(var(--rgb-#{$tone}) / 0.4);
+  --press-fill: rgb(var(--rgb-#{$tone}) / var(--press-alpha));
+}
+
+// A glass tile that floats over the page
+@mixin tile {
+  min-inline-size: 0;
+  padding: var(--tile-padding);
+  border-radius: var(--radius-tile);
+  @include glass;
+}
+
+// The tile a page leads with: more of its corner's light than a plain tile has
+@mixin ink-tile {
+  position: relative;
+  min-inline-size: 0;
+  padding: clamp(1.125rem, 2.4vw, 1.625rem);
+  border-radius: var(--radius-hero);
+  --glow-strength: 0.3;
+  @include glass(color-mix(in srgb, var(--color-ink) 62%, transparent));
+}
+
+// The thick glass of a dialog or a menu that opens over the page
+@mixin float-glass {
+  position: relative;
+  background: var(--glass-float);
+  box-shadow: var(--shadow-float);
+  -webkit-backdrop-filter: var(--glass-filter);
+  backdrop-filter: var(--glass-filter);
+  @include veil-controls;
+  @include forced-edge;
+  @include print-plain;
+
+  @include opaque {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+// A tile in its subject's colour (--tint, channels in --tint-rgb)
+@mixin tinted-card {
+  --tone-rgb: var(--tint-rgb, var(--rgb-accent));
+  --glow-strength: 0.3;
+  border-radius: var(--radius-tile);
+  @include glass(
+    (
+      linear-gradient(
+        140deg,
+        color-mix(in oklab, var(--tint) 16%, transparent),
+        color-mix(in oklab, var(--tint) 4%, transparent)
+      ),
+      var(--glass-dense)
+    )
+  );
+}
+
+// A pane typed into or following the pointer: thick glass with no blur under it
+@mixin glass-solid {
+  position: relative;
+  background: var(--glass-float);
+  box-shadow: var(--shadow-float);
+  @include veil-controls;
+  @include forced-edge;
+  @include print-plain;
+}
+
+// The tile a page leads with: more of its corner's light
+@mixin glow {
+  --glow-strength: 0.32;
+}
+
+// Buttons and chips: a veil with a lit edge, lime under the pointer
+@mixin glass-el {
+  background-color: var(--color-fill);
+  box-shadow: var(--edge);
+
+  @include live-hover {
+    background-color: var(--hover-fill);
+    box-shadow: var(--hover-edge);
+  }
+}
+
+// An inset area inside a card: a well of paler glass
 @mixin glass-well {
-  background: var(--color-fill);
+  background: var(--well);
+  box-shadow: var(--well-edge);
+}
+
+// A field's well: brighter while hovered or typed in, red once invalid
+@mixin field-well($input: "input, textarea, select") {
+  background: var(--well);
+  box-shadow: var(--well-edge);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:focus-within, :has(:disabled)) {
+      background: var(--well-hover);
+    }
+  }
+
+  // The ring follows the typing; forced colours show the outline
+  &:has(:is(#{$input}):focus) {
+    background: var(--well-hover);
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--color-focus);
+  }
+
+  &:has(:is(#{$input}):user-invalid):not(:focus-within) {
+    background: var(--color-negative-soft);
+  }
+
+  &:has(:is(#{$input}):disabled) {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  @include forced-edge;
 }
 
 // The headline figure: large, solid ink
@@ -289,53 +500,83 @@ $breakpoints: (
   }
 }
 
-// The lime of primary buttons with ink text, and a sweep of light on hover
-@mixin btn-gradient {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--color-accent-gradient);
-  color: var(--color-on-accent);
-  box-shadow:
-    0 8px 22px -10px var(--color-accent-glow),
-    inset 0 1px 0 rgb(255 255 255 / 0.45);
-
-  &:hover {
-    box-shadow:
-      0 10px 28px -10px var(--color-accent-glow),
-      inset 0 1px 0 rgb(255 255 255 / 0.55);
+// Pressed with the given fill; waiting dimmed; closed as a plain grey capsule
+@mixin button-states {
+  // A step past the hover, felt under a finger as well as a mouse
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    @content;
   }
 
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: linear-gradient(115deg, transparent 34%, rgb(255 255 255 / 0.3) 50%, transparent 66%);
-    transform: translateX(-130%);
-    transition: transform 720ms $ease;
+  // Waiting for the server: the same face, dimmed, with the wait cursor
+  &[aria-busy="true"] {
+    opacity: 0.7;
+    cursor: progress;
   }
 
-  @media (hover: hover) {
-    &:hover::after {
-      transform: translateX(130%);
-    }
+  &:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+    background: var(--color-fill);
+    box-shadow: var(--edge);
+    color: var(--color-text-tertiary);
+    cursor: not-allowed;
   }
 }
 
-// A round icon button whose hit area reaches past the circle
+// Colours ease under the pointer and a press sinks it, as buttons do
+@mixin press-motion($press: 0.98) {
+  transition:
+    background-color var(--duration-hover) var(--ease-hover),
+    box-shadow var(--duration-hover) var(--ease-hover),
+    color var(--duration-hover) var(--ease-hover),
+    scale var(--duration-fast) var(--ease-out);
+
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    scale: $press;
+  }
+}
+
+// The lime main action with ink words, glowing under the pointer
+@mixin btn-gradient {
+  position: relative;
+  background-color: var(--color-accent-fill);
+  box-shadow: var(--edge-lit);
+  color: var(--color-on-accent);
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-hover) var(--ease-hover),
+    translate var(--duration-hover) var(--ease-hover),
+    scale var(--duration-fast) var(--ease-out);
+
+  @include live-hover {
+    background-color: var(--color-accent-fill-hover);
+    box-shadow: var(--edge-lit), var(--glow-accent);
+    translate: 0 -1px;
+    @include sheen(rgb(255 255 255 / 0.45));
+  }
+
+  @include button-states {
+    background-color: var(--color-accent-fill-pressed);
+    translate: 0 0;
+    scale: 0.98;
+  }
+
+  @media (forced-colors: active) {
+    border: 1px solid ButtonText;
+  }
+}
+
+// A round icon button with a hit area past the circle, lime when hovered
 @mixin icon-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-full);
-  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--glass-rim) 30%, transparent);
   transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    transform 120ms ease;
+    background-color var(--duration-hover) var(--ease-hover),
+    box-shadow var(--duration-hover) var(--ease-hover),
+    color var(--duration-hover) var(--ease-hover),
+    scale var(--duration-fast) var(--ease-out);
 
   &::before {
     content: "";
@@ -344,46 +585,43 @@ $breakpoints: (
     border-radius: inherit;
   }
 
-  @include hover {
-    background-color: var(--color-fill-press);
+  @include live-hover {
+    background-color: var(--hover-fill);
+    box-shadow: var(--hover-edge);
     color: var(--color-text);
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--glass-rim) 55%, transparent),
-      0 2px 6px var(--glass-rim-shade);
   }
 
-  &:active {
-    transform: scale(0.9);
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 4px var(--color-accent-soft);
+  &:active:not(:disabled) {
+    background-color: var(--press-fill);
+    scale: 0.92;
   }
 }
 
 // The red hover of an icon button that deletes
 @mixin icon-btn-danger {
-  @include hover {
-    background-color: color-mix(in oklab, var(--color-expense) 14%, transparent);
-    color: var(--color-expense);
+  @include live-hover {
+    background-color: var(--color-negative-soft);
+    box-shadow:
+      inset 0 0 0 1px rgb(var(--rgb-negative) / 0.4),
+      0 0 18px -8px rgb(var(--rgb-negative) / 0.45);
+    color: var(--color-negative);
   }
 }
 
-// A row that answers the pointer with a fill of the same radius
+// A row that answers the pointer with a breath of lime of the same radius
 @mixin row-tap {
   border-radius: var(--radius-in-card);
   transition:
-    background-color 160ms ease,
-    box-shadow 160ms ease,
-    color 160ms ease;
+    background-color var(--duration-hover) var(--ease-hover),
+    box-shadow var(--duration-hover) var(--ease-hover),
+    color var(--duration-hover) var(--ease-hover);
 
   @include hover {
-    background-color: var(--color-fill-hover);
+    background-color: var(--hover-fill);
   }
 
   &:active {
-    background-color: var(--color-fill-press);
+    background-color: var(--press-fill);
   }
 }
 
@@ -397,27 +635,33 @@ $breakpoints: (
   font-variant-numeric: tabular-nums;
 }
 
+// Figures in tabular digits, extra bold and a little tight
+@mixin num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
 // The shared shape of every figure size
 @mixin num-base {
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  @include num;
   line-height: 1.05;
 }
 
-// The page's headline figure, the largest type on the page
+// The page's headline figure, in the display face
 @mixin num-hero {
   @include num-base;
-  font-size: clamp(2.5rem, 1.6rem + 3vw, 3.75rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
+  font-family: var(--font-display);
+  font-size: var(--display-lead);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking-tight);
   line-height: 1;
 }
 
 // A large figure
 @mixin num-xl {
   @include num-base;
-  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+  font-size: var(--display-sm);
 }
 
 // A figure in a hero tile
@@ -439,20 +683,32 @@ $breakpoints: (
   letter-spacing: -0.015em;
 }
 
-// The title of a page: the largest words on it
+// The title of a page: the largest words on it, in the display face
 @mixin page-title {
-  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.045em;
+  font-family: var(--font-display);
+  font-size: var(--display-page);
+  font-weight: var(--display-weight);
+  line-height: 1.02;
+  letter-spacing: var(--display-tracking-tight);
   text-wrap: balance;
+  overflow-wrap: anywhere;
   color: var(--color-text);
 }
 
-// The label above a field
+// A short line in lime capitals above a title, such as the date
+@mixin eyebrow {
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+// The label above a field: bold, so the form reads in rows
 @mixin label {
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.35;
   color: var(--color-text-secondary);
 }
@@ -467,92 +723,246 @@ $breakpoints: (
 // Body text that carries weight
 @mixin body-strong {
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
-  color: var(--color-text);
-}
-
-// The title of a card or section: plain words, bold, in the ink of the text
-@mixin section-title {
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.3;
-  letter-spacing: -0.015em;
   color: var(--color-text);
 }
 
 // A tile's name: small, bold, spaced capitals
 @mixin tile-label {
-  font-size: 0.6875rem;
+  font-size: var(--text-xs);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-text-tertiary);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: var(--color-text-secondary);
 }
 
 // A tile's name beside its mark: the same small capitals on every tile
 @mixin tile-name {
   @include tile-label;
-  font-size: 0.75rem;
-  color: var(--color-text-secondary);
 }
 
 // A small caps label over a group inside a card or a menu
 @mixin card-title {
   @include tile-label;
+  font-size: var(--text-3xs);
+  color: var(--color-text-tertiary);
 }
 
-// The edge and focus of text inputs and selects: a capsule, like every control
-@mixin control {
-  @include glass-el;
-  width: 100%;
+// A small capsule of colour for a state or a count: a soft tint with its ink
+@mixin chip($tone: accent) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-block-size: 1.375rem;
+  padding: 0.0625rem 0.5rem;
   border-radius: var(--radius-full);
-  border: 1px solid var(--color-separator);
+  background: var(--color-#{$tone}-soft);
+  box-shadow: inset 0 0 0 1px rgb(var(--rgb-#{$tone}) / 0.22);
+  color: var(--color-#{$tone});
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+// The well and focus of text inputs and selects: a capsule, like every control
+@mixin control {
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-full);
   padding-inline: 1rem;
+  background-color: var(--well);
+  box-shadow: var(--well-edge);
   // A value or placeholder too long for the field ends in an ellipsis
   text-overflow: ellipsis;
   color: var(--color-text);
   outline: none;
-  transition-property: background-color, border-color, box-shadow;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
 
   &::placeholder {
     color: var(--color-text-tertiary);
   }
 
   @include hover {
-    border-color: color-mix(in oklab, var(--color-text-tertiary) 28%, var(--color-separator));
+    background-color: var(--well-hover);
   }
 
   &:focus {
-    border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-separator));
-    box-shadow: 0 0 0 4px var(--color-accent-soft);
+    background-color: var(--well-hover);
+    box-shadow: 0 0 0 2px var(--color-focus);
+  }
+
+  &:user-invalid:not(:focus) {
+    background-color: var(--color-negative-soft);
   }
 
   &:disabled {
     cursor: not-allowed;
-    opacity: 0.5;
+    opacity: 0.6;
   }
+
+  @include forced-edge;
 }
 
 // The height and text size of a control
 @mixin control-size($size: md) {
   padding-block: 0;
-  @include text-base;
 
   @if $size == md {
     height: var(--control-md);
-
-    @include from(sm) {
-      font-size: 15px;
-    }
+    @include typed-text(var(--text-base));
   } @else {
     height: var(--control-sm);
+    @include typed-text(var(--text-sm));
+  }
+}
 
-    @include from(sm) {
-      font-size: 13px;
+// Its own scroll: a thin thumb, no chaining, soft edges where rows go on
+@mixin scroller {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--color-scroll-thumb) transparent;
+  scrollbar-width: thin;
+
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(
+      #000000 0,
+      transparent 0,
+      #000000 var(--edge-start),
+      #000000 calc(100% - var(--edge-end)),
+      transparent 100%
+    );
+    animation: scroller-edges linear both;
+    animation-timeline: scroll(self);
+
+    @at-root {
+      @keyframes scroller-edges {
+        0% {
+          --edge-start: 0px;
+          --edge-end: 1.5rem;
+        }
+
+        8% {
+          --edge-start: 1.5rem;
+        }
+
+        92% {
+          --edge-end: 1.5rem;
+        }
+
+        100% {
+          --edge-start: 1.5rem;
+          --edge-end: 0px;
+        }
+      }
     }
   }
+}
+
+// The app's own round box, lime with an ink tick when ticked
+@mixin checkbox {
+  appearance: none;
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--well);
+  // An edge of 3:1 against the surface, as a control's boundary needs
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--color-text) 42%, var(--color-surface));
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+
+  // The tick, drawn from its start to its end, as a pen would
+  &::before {
+    content: "";
+    inline-size: 0.8125rem;
+    block-size: 0.8125rem;
+    background: var(--color-on-accent);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path var(--duration-base) var(--ease-out) 60ms;
+  }
+
+  @include hover {
+    box-shadow: inset 0 0 0 1.5px var(--color-text-secondary);
+  }
+
+  &:checked {
+    background: var(--color-accent-fill);
+    box-shadow: var(--edge-lit);
+
+    &::before {
+      clip-path: inset(0);
+    }
+  }
+
+  // Ticked by hand, a ring of lime light leaves the box
+  &[data-burst]:checked {
+    animation: tick-burst 0.55s var(--ease-out);
+
+    @at-root {
+      @keyframes tick-burst {
+        from {
+          box-shadow:
+            var(--edge-lit),
+            0 0 0 0 rgb(var(--rgb-accent) / 0.55);
+        }
+
+        to {
+          box-shadow:
+            var(--edge-lit),
+            0 0 0 0.625rem rgb(var(--rgb-accent) / 0);
+        }
+      }
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  // The system draws its own box where it sets the colours
+  @media (forced-colors: active) {
+    appearance: auto;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+// A meter's groove: a well in the glass whose colours forced colours keep
+@mixin meter-track {
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--well);
+  box-shadow: var(--well-edge);
+  forced-color-adjust: none;
+}
+
+// A meter's fill: lit along its top, grown from its start, easing to new values; the
+// share in --fill cuts it with a rounded clip, so a change never moves the layout
+@mixin meter-fill {
+  inline-size: 100%;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35);
+  clip-path: inset(0 calc(100% - var(--fill, 0%)) 0 0 round var(--radius-full));
+  transform-origin: 0 50%;
+  @include grow(x, 120ms);
+  transition:
+    clip-path var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out);
 }

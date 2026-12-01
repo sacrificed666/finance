@@ -1,6 +1,6 @@
 import type { AccountKind, DebtKind } from "@/features/data/model/types";
 
-export interface AccountKindInfo {
+interface AccountKindInfo {
   value: AccountKind;
   icon: string;
 }

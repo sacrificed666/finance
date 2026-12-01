@@ -38,7 +38,7 @@ const StartCard = ({ alone = false }: StartCardProps) => {
       glow
       icon="sparkle"
       title={t("dash.start")}
-      subtitle={t("dash.start.progress", { done, total: steps.length })}
+      note={t("dash.start.progress", { done, total: steps.length })}
       action={
         !alone && (
           <button type="button" aria-label={t("common.dismiss")} onClick={hide} className={styles.hide}>
@@ -56,7 +56,10 @@ const StartCard = ({ alone = false }: StartCardProps) => {
               <Link
                 href={step.href}
                 className={cx(styles.step, step.done && styles.done)}
-                style={{ "--tint": `var(--tone-${page?.tone ?? "dashboard"})` }}
+                style={{
+                  "--tint": `var(--tone-${page?.tone ?? "dashboard"})`,
+                  "--tint-rgb": `var(--tone-${page?.tone ?? "dashboard"}-rgb)`,
+                }}
               >
                 <span className={styles.top}>
                   {page && <ToneMark icon={page.icon} tone={page.tone} size="lg" />}

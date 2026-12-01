@@ -176,6 +176,8 @@ Records move to a new key by themselves the first time each account loads after 
 | 📡 `monitor`     | Hourly and on Mondays         | Once the repository variable `MONITOR_URL` points at a running server: the health check, the sign-in page, `security.txt` and `robots.txt` every hour, and Lighthouse every week                                       |
 | 🔗 `shared`      | Mondays and by hand           | Checks out tasks, weather and faceit-stats and compares the files the four apps share                                                                                                                                  |
 
+`ci` starts with a `changes` job that lists the files a run touches: when only `docs/`, the README, the licence or the issue forms changed, `build`, `e2e` and `docker` are skipped, which branch protection counts as passed. The `build` job uploads `.next` without its cache, and both `e2e` jobs start that build (`E2E_PREBUILT`) instead of building it twice more. Older runs of a pull request or of `development` are cancelled by a newer push, and every `npm ci` skips the audit and funding notices and prefers the npm cache.
+
 ## 🩺 Health and troubleshooting
 
 | Symptom                                       | Where to look                                                                                                        |

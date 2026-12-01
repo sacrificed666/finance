@@ -24,21 +24,20 @@
   gap: 0.375rem;
   white-space: nowrap;
   border-radius: var(--radius-full);
-  border: 1px solid;
   padding-inline: 0.75rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  cursor: default;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  cursor: pointer;
   user-select: none;
-  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  @include press-motion;
 }
 
+// The chosen filter wears the chosen look: ink on light, lime glass on dark
 .active {
-  border-color: var(--color-accent-fill);
-  background-color: var(--color-accent-soft);
-  color: var(--color-text);
+  background-color: var(--chosen);
+  box-shadow: var(--chosen-edge);
+  color: var(--on-chosen);
+  cursor: default;
 
   .count {
     background-color: var(--color-accent-fill);
@@ -48,7 +47,6 @@
 
 .idle {
   @include glass-el;
-  border-color: var(--color-separator);
   color: var(--color-text-secondary);
 
   @include hover {
@@ -58,7 +56,8 @@
 
 // The ring of the pill whose radio has the keyboard focus
 .pill:has(:focus-visible) {
-  box-shadow: 0 0 0 2px var(--color-accent-soft);
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 // The number of records behind a pill
@@ -67,6 +66,6 @@
   border-radius: var(--radius-full);
   background-color: var(--color-fill-strong);
   padding: 1px 0.375rem;
-  font-size: 10px;
+  font-size: 0.625rem;
   color: var(--color-text-tertiary);
 }

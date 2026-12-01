@@ -11,7 +11,6 @@ import CategoryBreakdown from "@/shared/ui/CategoryBreakdown/CategoryBreakdown";
 
 interface AccountsSpentCardProps {
   byAccount: ReadonlyMap<string, number>;
-  period: string;
   currency: Currency;
 }
 
@@ -19,7 +18,7 @@ interface AccountsSpentCardProps {
 const UNASSIGNED_SLOT = 0;
 
 // What each account paid for in the period, once more than one did
-const AccountsSpentCard = ({ byAccount, period, currency }: AccountsSpentCardProps) => {
+const AccountsSpentCard = ({ byAccount, currency }: AccountsSpentCardProps) => {
   const { state } = useStore();
   const { t } = useI18n();
   const segments: BreakdownSegment[] = [...byAccount]
@@ -37,7 +36,7 @@ const AccountsSpentCard = ({ byAccount, period, currency }: AccountsSpentCardPro
     });
   if (segments.length < 2) return null;
   return (
-    <Card title={t("reports.byAccount")} subtitle={period} icon="card" action={<CardLink href="/accounts" />}>
+    <Card title={t("reports.byAccount")} icon="card" action={<CardLink href="/accounts" />}>
       <CategoryBreakdown segments={segments} currency={currency} />
     </Card>
   );

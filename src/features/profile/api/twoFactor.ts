@@ -5,12 +5,12 @@ import { bodyOf } from "./profile";
 // The address of two-factor sign-in on the app's server
 const TWO_FACTOR_URL = "/api/profile/two-factor";
 
-export interface TwoFactorSetup {
+interface TwoFactorSetup {
   secret: string;
   uri: string;
 }
 
-export type TwoFactorAnswer = { ok: true; recovery: string[] } | { ok: false; reason: "wait" | "wrong" | "failed" };
+type TwoFactorAnswer = { ok: true; recovery: string[] } | { ok: false; reason: "wait" | "wrong" | "failed" };
 
 // Sends an action with an optional code and reads the answer
 const post = async (action: string, code?: string) => {

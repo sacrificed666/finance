@@ -5,7 +5,7 @@ import { isRecord, readArray, readNumber, readString } from "@/shared/lib/guards
 const PROFILE_URL = "/api/profile";
 
 // What a request that may fail came to: its data, or the server's reason if any
-export type Answer<T> = { ok: true; data: T } | { ok: false; error: string | null };
+type Answer<T> = { ok: true; data: T } | { ok: false; error: string | null };
 
 // A text of the answer, kept as it is, or null
 const textOf = (source: unknown, key: string): string | null => {
@@ -86,7 +86,7 @@ export const endAllSessions = async (): Promise<boolean> => {
 
 export type SignInMethod = "password" | "google" | "passkey";
 
-export interface SignIn {
+interface SignIn {
   id: string;
   at: string;
   method: SignInMethod;

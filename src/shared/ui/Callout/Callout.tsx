@@ -7,7 +7,7 @@ import type { IconName } from "../Icon/icons";
 
 import styles from "./Callout.module.scss";
 
-export type CalloutTone = "info" | "warning" | "success" | "danger" | "tip";
+type CalloutTone = "info" | "warning" | "success" | "danger" | "tip";
 
 interface CalloutProps {
   tone?: CalloutTone;

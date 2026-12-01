@@ -9,7 +9,7 @@ import { valuationOf } from "./kinds";
 export const oneYearFrom = (today: string): string =>
   dateInMonth(addMonths(monthOf(today), 12), Number(today.slice(8, 10)));
 
-export interface PositionReturns {
+interface PositionReturns {
   snap: InvestmentSnapshot;
   earned: number;
   gainPct: number;
@@ -42,7 +42,7 @@ export const positionReturns = (inv: Investment, today: string, yearOut: string)
   };
 };
 
-export interface KindTotal {
+interface KindTotal {
   kind: InvestmentKind;
   invested: number;
   value: number;
@@ -82,7 +82,7 @@ export const valueByCurrency = (state: AppState, today: string): { currency: Cur
   })).filter((entry) => entry.value > 0);
 };
 
-export interface InvestmentTotals {
+interface InvestmentTotals {
   invested: number;
   value: number;
   earned: number;

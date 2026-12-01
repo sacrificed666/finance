@@ -43,6 +43,8 @@ describe("SubscriptionSheet", () => {
     await user.click(screen.getByRole("radio", { name: "Yearly" }));
     await user.type(screen.getByRole("textbox", { name: /^Price per year/u }), "1200");
     expect(screen.getByText("charged once a year, 100.00 ₴/mo on average")).toBeInTheDocument();
+    expect(screen.queryByText("Name the service.")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Save" }));
     expect(screen.getByText("Name the service.")).toBeInTheDocument();
   });
 

@@ -101,7 +101,6 @@ const AccountsCard = ({ onAdd, onEdit }: AccountsCardProps) => {
   return (
     <Card
       title={t("balance.accounts")}
-      subtitle={t("balance.accounts.subtitle")}
       icon="bank"
       action={state.savings.length > 0 ? <AddButton size="sm" onClick={onAdd} label={t("common.add")} /> : undefined}
     >

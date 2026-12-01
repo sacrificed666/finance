@@ -19,17 +19,11 @@
 
 // The headline tile: the page's figure and its picture, lit from below
 .tile {
-  @include glass;
-  @include glow;
+  @include ink-tile;
+  @include rim-yields(":is(a, button):hover");
   display: flex;
   min-width: 0;
   flex-direction: column;
-  border-radius: var(--radius-lg);
-  padding: 1.125rem 1.125rem 1.25rem;
-
-  @include from(sm) {
-    padding: 1.375rem 1.5rem 1.5rem;
-  }
 }
 
 .head {
@@ -88,26 +82,29 @@
   align-self: stretch;
 }
 
+// The figure on one line; a figure too long for its column is set smaller to fit
 .value {
   @include hero-number;
   @include num-hero;
+  white-space: nowrap;
 }
 
 .sub {
   @include tnum;
   margin-top: 0.375rem;
-  font-size: 15px;
+  font-size: var(--text-base);
   color: var(--color-text-secondary);
 }
 
-// The change as a chip tinted by its own colour
+// The change as a chip in its own colour; a wrapped one keeps even lines
 .delta {
   @include tnum;
   @include text-sm;
   display: flex;
   width: fit-content;
   margin-top: 0.875rem;
-  border-radius: var(--radius-full);
+  border-radius: 0.875rem;
+  text-wrap: balance;
   background-color: color-mix(in oklab, currentColor 14%, transparent);
   padding: 0.25rem 0.75rem;
   font-weight: 700;
@@ -144,15 +141,7 @@
   }
 
   > li {
-    @include glass;
     min-width: 0;
-    overflow: hidden;
-    border-radius: var(--radius-lg);
-  }
-
-  // A figure that opens its page lifts under the pointer
-  > li:has(> a) {
-    @include glass-hover;
   }
 }
 
@@ -193,28 +182,20 @@
   }
 }
 
-// A figure in its tile
+// A figure in its own glass tile; one that opens a page rises when hovered
 .stat {
-  position: relative;
+  @include glass;
   display: flex;
   height: 100%;
   min-width: 0;
   flex-direction: column;
-  padding: 1rem;
-
-  @include from(sm) {
-    padding: 1.125rem 1.25rem;
-  }
+  padding: var(--tile-padding);
+  border-radius: var(--radius-tile);
+  container-type: inline-size;
 }
 
 .statLink {
-  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
-
-  @include hover {
-    background-color: var(--color-fill-hover);
-  }
+  color: inherit;
 }
 
 // The mark beside the name; on phones above it, so a long name keeps whole words
@@ -223,7 +204,11 @@
   display: flex;
   align-items: center;
   gap: 0.625rem;
-  padding-right: 1.25rem;
+
+  // Room for the arrow in the corner of a figure that opens its page
+  .statLink & {
+    padding-right: 1.25rem;
+  }
 
   @include below(sm) {
     flex-direction: column;
@@ -233,11 +218,17 @@
   }
 }
 
+// A long name wraps to a second line; a narrow tile sets it smaller
 .statName {
   @include clamp(2);
   min-width: 0;
   overflow-wrap: normal;
   word-break: normal;
+
+  @container (width < 12rem) {
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+  }
 }
 
 // The way to the figure's page, in the tile's corner
@@ -245,9 +236,10 @@
   position: absolute;
   top: 1.5rem;
   right: 1rem;
-  transition-property: transform, translate, scale, rotate;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  transition:
+    translate var(--duration-hover) var(--ease-hover),
+    rotate var(--duration-base) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
 
   @include from(sm) {
     top: 1.625rem;
@@ -263,9 +255,7 @@
 .statValue {
   @include num-md;
   margin-top: 0.75rem;
-  font-size: 1.625rem;
-  font-weight: 800;
-  letter-spacing: -0.035em;
+  font-size: var(--display-sm);
   text-wrap: balance;
   overflow-wrap: break-word;
 }
@@ -280,6 +270,13 @@
   @include text-xs;
   margin-top: 0.25rem;
   color: var(--color-text-tertiary);
+}
+
+// A share as a thin bar at the foot of the tile, level across a row of tiles
+.statMeter {
+  display: block;
+  margin-top: auto;
+  padding-top: 0.75rem;
 }
 
 // A hint right under a change sits closer

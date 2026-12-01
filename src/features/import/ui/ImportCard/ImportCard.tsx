@@ -77,7 +77,7 @@ const ImportCard = () => {
   };
 
   return (
-    <Card id="import" title={t("import.title")} subtitle={t("import.subtitle")} icon="card">
+    <Card id="import" title={t("import.title")} icon="card">
       <div className={styles.panels}>
         <MonobankPanel
           busy={status !== null}

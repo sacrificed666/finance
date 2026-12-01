@@ -8,7 +8,7 @@ import { convert, formatMoney, formatPercent, ratesAt } from "@/shared/lib/money
 
 import type { PushMessage } from "./reminders";
 
-export type SummaryKind = "weekly" | "monthly";
+type SummaryKind = "weekly" | "monthly";
 
 interface Span {
   from: string;

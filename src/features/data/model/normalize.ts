@@ -42,7 +42,7 @@ import { normalizeMonthRates } from "@/features/market/model/monthRates";
 import { LOCALES, type Locale } from "@/shared/i18n/locales";
 import { todayISO } from "@/shared/lib/date";
 import { isRecord, type UnknownRecord } from "@/shared/lib/guards";
-import type { Currency } from "@/shared/lib/money";
+import { CURRENCIES, type Currency } from "@/shared/lib/money";
 
 const CURRENCY_SET = new Set<unknown>(["UAH", "USD", "EUR"]);
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/u;
@@ -106,6 +106,11 @@ export const normalizeTags = (v: unknown): string[] | undefined => {
 const VIEW_KINDS: ReadonlyArray<SavedView["kind"]> = ["all", "expense", "income", "transfer"];
 const VIEW_SCOPES: ReadonlyArray<SavedView["scope"]> = ["month", "quarter", "year", "all"];
 const VIEW_TIMINGS: ReadonlyArray<SavedView["timing"]> = ["all", "posted", "planned"];
+const VIEW_TRAITS: ReadonlyArray<NonNullable<SavedView["trait"]>> = ["note", "tags", "receipt", "split", "bank"];
+
+// A typed amount bound of a view, kept only when it reads as a number
+const viewBound = (value: unknown): string | undefined =>
+  typeof value === "string" && /^\d[\d\s.,]{0,15}$/u.test(value.trim()) ? value.trim() : undefined;
 
 // The choice a value names from a list, or nothing
 const pick = <T extends string>(choices: readonly T[], value: unknown): T | undefined =>
@@ -120,6 +125,10 @@ const normalizeViews = (v: unknown): SavedView[] | undefined => {
     const scope = pick(VIEW_SCOPES, view.scope);
     const timing = pick(VIEW_TIMINGS, view.timing);
     if (!name || !kind || !scope || !timing) return [];
+    const currency = pick(CURRENCIES, view.currency);
+    const trait = pick(VIEW_TRAITS, view.trait);
+    const least = viewBound(view.least);
+    const most = viewBound(view.most);
     return [
       {
         id: view.id,
@@ -131,6 +140,10 @@ const normalizeViews = (v: unknown): SavedView[] | undefined => {
         accountId: typeof view.accountId === "string" ? view.accountId : "",
         tag: typeof view.tag === "string" ? view.tag.slice(0, 24) : "",
         timing,
+        ...(currency ? { currency } : {}),
+        ...(trait ? { trait } : {}),
+        ...(least ? { least } : {}),
+        ...(most ? { most } : {}),
       },
     ];
   });
@@ -212,7 +225,7 @@ const normalizeWishlist = (v: unknown): WishItem[] =>
   });
 
 // The goals money is put aside for, the accounts they count kept once each
-export const normalizeGoals = (v: unknown): Goal[] =>
+const normalizeGoals = (v: unknown): Goal[] =>
   asArray(v).flatMap((g): Goal[] => {
     if (!isRecord(g) || !isNonEmptyString(g.id) || !isCurrency(g.currency)) return [];
     const name = cleanText(g.name, 80);
@@ -824,7 +837,7 @@ export const normalizeState = (raw: unknown): AppState => {
 // The state as a pretty JSON backup
 export const exportBackup = (state: AppState): string => JSON.stringify(state, null, 2);
 
-export type BackupProblem = "settings.data.notJson" | "settings.data.notBackup";
+type BackupProblem = "settings.data.notJson" | "settings.data.notBackup";
 
 // The JSON of a text, or undefined when it is not JSON
 const jsonOf = (text: string): unknown => {

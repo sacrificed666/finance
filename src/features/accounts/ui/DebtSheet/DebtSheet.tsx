@@ -55,9 +55,7 @@ const DebtSheet = ({ target, onClose, onDelete }: DebtSheetProps) => {
           <Button variant="ghost" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button type="submit" disabled={problem !== null}>
-            {t("common.save")}
-          </Button>
+          <Button type="submit">{t("common.save")}</Button>
         </>
       }
     >
@@ -72,6 +70,7 @@ const DebtSheet = ({ target, onClose, onDelete }: DebtSheetProps) => {
       <Field label={t("common.name")}>
         <TextInput
           value={form.name}
+          maxLength={80}
           onChange={(event) => change({ name: event.target.value })}
           placeholder={t("common.example", { value: t("balance.debt.namePlaceholder") })}
         />

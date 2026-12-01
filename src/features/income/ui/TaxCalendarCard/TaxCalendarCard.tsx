@@ -41,7 +41,7 @@ const TaxCalendarCard = () => {
   };
 
   return (
-    <Card title={t("taxcal.title")} subtitle={tk(taxRegime(regime).labelKey, regime)} icon="receipt">
+    <Card title={t("taxcal.title")} note={tk(taxRegime(regime).labelKey, regime)} icon="receipt">
       {first ? (
         <SummaryPanel
           className={styles.summary}
