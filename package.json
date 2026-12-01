@@ -1,6 +1,6 @@
 {
   "name": "finance",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "A self-hosted personal finance tracker for money in more than one currency, built with Next.js, React and PostgreSQL, in ten languages.",
   "license": "MIT",

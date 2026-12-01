@@ -13,7 +13,7 @@ describe("Footer", () => {
       "href",
       "https://github.com/sacrificed666/finance",
     );
-    expect(screen.getByRole("link", { name: /^v1\.0\.0/u })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^v1\.1\.0/u })).toHaveAttribute(
       "href",
       "https://github.com/sacrificed666/finance/blob/main/CHANGELOG.md",
     );

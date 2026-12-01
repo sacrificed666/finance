@@ -4,6 +4,8 @@ All notable changes to Finance are documented here. The format follows [Keep a C
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
 ### Changed
 
 - 🟢 One lime button per view, as the Von Restorff effect asks: beside a page's own main action, such as **Add** on Expenses, the top bar's **New entry** goes quiet; elsewhere it stays lime.
@@ -90,5 +92,6 @@ The first release.
 - 🪝 Git hooks and CI checks for formatting, one-line comments, em and en dashes, Conventional Commits and pull request titles.
 - 🛠️ A Makefile with a coloured, grouped `make help`: setup that creates `.env` with fresh keys, the dev server on Docker or on a throwaway database, checks, end-to-end tests, every Docker environment, backups and restores, and a sync of the files the four apps share.
 
-[Unreleased]: https://github.com/sacrificed666/finance/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/sacrificed666/finance/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/sacrificed666/finance/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/sacrificed666/finance/releases/tag/v1.0.0

@@ -2,9 +2,10 @@ import "server-only";
 import type { InzhurQuote, YieldCurrency } from "@/features/investments/api/inzhur";
 import { INZHUR_FUNDS } from "@/features/investments/model/inzhur";
 import { log } from "@/shared/lib/log";
+import { SITE } from "@/shared/lib/site";
 
 const ORIGIN = "https://www.inzhur.reit";
-const USER_AGENT = "Mozilla/5.0 (compatible; finance/1.0.0; +https://github.com/sacrificed666/finance)";
+const USER_AGENT = `Mozilla/5.0 (compatible; finance/${SITE.version}; +${SITE.repository})`;
 const TIMEOUT_MS = 12_000;
 const CACHE_TTL_MS = 10 * 60 * 1000;
 
