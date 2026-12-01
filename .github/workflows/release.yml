@@ -101,7 +101,10 @@ jobs:
           outputs: type=image,name=ghcr.io/${{ github.repository }},push-by-digest=true,name-canonical=true,push=true
           provenance: mode=max
           sbom: true
-          cache-from: type=gha,scope=release-${{ matrix.arch }}
+          # The layers of the image CI checks are a head start for the same platform
+          cache-from: |
+            type=gha,scope=release-${{ matrix.arch }}
+            type=gha,scope=runtime
           cache-to: type=gha,scope=release-${{ matrix.arch }},mode=max
 
       - name: 🧾 Docker | Keep the digest for the manifest

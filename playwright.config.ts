@@ -3,6 +3,8 @@ import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
 
 const CI = Boolean(process.env.CI);
+// CI builds once in its build job; the browser tests then only start the build
+const PREBUILT = process.env.E2E_PREBUILT === "true";
 // WebKit service workers skip page.route, so they stay off to keep stubs
 const WEBKIT = { serviceWorkers: "block" as const };
 // Screenshots are compared on the Linux runners of CI only, see docs/testing.md
@@ -51,7 +53,7 @@ export default defineConfig({
       reuseExistingServer: !CI,
     },
     {
-      command: `npm run build && npm run start -- --port ${PORT}`,
+      command: `${PREBUILT ? "" : "npm run build && "}npm run start -- --port ${PORT}`,
       url: `${BASE_URL}/login`,
       env: {
         DATABASE_URL: `postgresql://postgres@127.0.0.1:${DB_PORT}/postgres`,

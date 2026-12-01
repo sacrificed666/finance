@@ -12,16 +12,44 @@ on:
 permissions:
   contents: read
 
-# One run per branch; a new push to a pull request cancels the older one
+# One run per branch; a new push to a pull request or to development cancels the older one
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/development' }}
 
 # No usage reports from Next.js
 env:
   NEXT_TELEMETRY_DISABLED: 1
 
 jobs:
+  # Which parts of the code a run touches; a change to the docs alone skips the heavy jobs
+  changes:
+    name: 🧭 Changes | What the run touches
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - name: 📥 Git | Checkout repository with its history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Anything beyond the docs, the licence and the issue forms counts as code
+      - name: 🧭 Git | Find changes beyond the docs
+        id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BASE" HEAD | grep -qvE '^(docs/|README\.md$|LICENSE$|\.github/ISSUE_TEMPLATE/)'; then
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          fi
+
   verify:
     name: 🔍 Verify | Lint, format, types and tests
     runs-on: ubuntu-latest
@@ -39,7 +67,7 @@ jobs:
           cache: npm
 
       - name: 📦 NPM | Install dependencies
-        run: npm ci
+        run: npm ci --prefer-offline --no-audit --no-fund
 
       - name: 🔏 NPM | Verify registry signatures
         run: npm audit signatures
@@ -76,6 +104,8 @@ jobs:
 
   build:
     name: 🛠️ Build | Production bundle
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -91,7 +121,7 @@ jobs:
           cache: npm
 
       - name: 📦 NPM | Install dependencies
-        run: npm ci
+        run: npm ci --prefer-offline --no-audit --no-fund
 
       - name: 🗃️ Next.js | Cache the Turbopack build
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -106,8 +136,22 @@ jobs:
       - name: 📏 Build | Verify output and report bundle size
         run: node scripts/build-report.mjs >> "$GITHUB_STEP_SUMMARY"
 
+      # The browser tests start this build instead of building it twice more
+      - name: 📤 Build | Upload the build for the browser tests
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: next-build
+          path: |
+            .next
+            !.next/cache
+            !.next/standalone
+          include-hidden-files: true
+          retention-days: 1
+
   e2e:
     name: 🎭 E2E | ${{ matrix.name }}
+    needs: [changes, build]
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # Chromium with Lighthouse and WebKit run side by side
@@ -134,14 +178,13 @@ jobs:
           cache: npm
 
       - name: 📦 NPM | Install dependencies
-        run: npm ci
+        run: npm ci --prefer-offline --no-audit --no-fund
 
-      - name: 🗃️ Next.js | Cache the Turbopack build
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: 📥 Build | Download the build of the build job
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          path: .next/cache/turbopack
-          key: turbopack-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/**', 'public/**', 'next.config.ts') }}
-          restore-keys: turbopack-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+          name: next-build
+          path: .next
 
       # A browser fits one Ubuntu, so its cache key names the runner image
       - name: 🎭 Playwright | Read the version and the runner image
@@ -172,6 +215,7 @@ jobs:
       - name: 🧪 Playwright | Run against a throwaway database
         run: npm run test:e2e -- --project="$PROJECT"
         env:
+          E2E_PREBUILT: "true"
           PROJECT: ${{ matrix.project }}
 
       - name: 📤 Playwright | Upload report
@@ -184,6 +228,8 @@ jobs:
 
   docker:
     name: 🐳 Docker | Build and start the runtime image
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
