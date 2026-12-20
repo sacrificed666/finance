@@ -23,7 +23,7 @@ COPY . .
 RUN npm run build
 
 # Nightly dumps with the tools for offsite copies built in, see docker/backup.sh
-FROM postgres:18-alpine@sha256:77f585114c32fbca283dc835b0596f4e52b51b4c6662d7810b2f4084f60a1873 AS backup
+FROM postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f AS backup
 RUN apk add --no-cache rclone age
 COPY docker/backup.sh /usr/local/bin/backup.sh
 ENTRYPOINT ["/bin/sh", "/usr/local/bin/backup.sh"]
